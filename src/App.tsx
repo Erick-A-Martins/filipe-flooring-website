@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router";
-import { Contact, Gallery, Home, Materials, Reviews, Services } from "./pages";
+import { Contact, Gallery, Materials, Reviews, Services } from "./pages";
 import { MainLayout } from "./layouts";
+import { Home } from "@/pages/Home";
 
 function App() {
     return (
