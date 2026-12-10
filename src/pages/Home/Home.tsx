@@ -1,10 +1,11 @@
-import { Hero, Services } from "@/pages/Home/components";
+import { Hero, Projects, Services } from "@/pages/Home/components";
 
 export function Home() {
     return (
-        <div>
+        <>
             <Hero />
             <Services />
-        </div>
+            <Projects />
+        </>
     );
 }

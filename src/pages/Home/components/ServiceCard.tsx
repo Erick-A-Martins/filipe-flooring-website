@@ -22,7 +22,7 @@ export function ServiceCard({ icon, title, description }: ServiceCardProps) {
                 {icon}
             </div>
             <div className="flex flex-col gap-1">
-                <span className="text-2xl font-semibold">{title}</span>
+                <span className="text-xl md:text-2xl font-semibold">{title}</span>
                 <span className="text-[#717171]">{description}</span>
             </div>
         </div>

@@ -35,11 +35,11 @@ export function Services() {
             relative z-10
             -mt-10
             bg-paper
-            pt-20 pb-20
+            pt-20 pb-20 px-6 md:px-12
             [clip-path:polygon(0_40px,100%_0,100%_100%,0_100%)]"
         >
             <div className="flex flex-col gap-3 text-center">
-                <h2 className="text-4xl font-semibold">Our Services</h2>
+                <h2 className="text-2xl md:text-4xl font-semibold">Our Services</h2>
                 <p className="text-[#717171]">High-quality flooring installation and finishing.</p>
 
                 <div className="flex items-center justify-center gap-2">
