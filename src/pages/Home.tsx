@@ -1,5 +1,5 @@
 export function Home() {
     return (
-        <>Home mesmo</>
+        <div className="flex items-center justify-center h-[500px]">Home mesmo</div>
     );
 }

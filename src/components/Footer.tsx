@@ -15,12 +15,12 @@ export function Footer() {
                     <div className="flex justify-center items-center gap-4">
                         <img src={logo} alt="Logo image" width={100} height={100}/>
                         <div>
-                        <span className="block text-3xl lg:text-4xl font-semibold">
-                            FILIPE
-                        </span>
-                            <span className="block text-sm font-medium tracking-[0.5rem] text-wood">
-                            FLOORING
-                        </span>
+                            <span className="block text-3xl lg:text-4xl font-semibold">
+                                FILIPE
+                            </span>
+                                <span className="block text-sm font-medium tracking-[0.5rem] text-wood">
+                                FLOORING
+                            </span>
                         </div>
                     </div>
 
