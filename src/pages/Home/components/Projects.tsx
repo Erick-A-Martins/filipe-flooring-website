@@ -33,10 +33,12 @@ export function Projects() {
                 </div>
 
                 <div className="flex items-end">
-                    <Button variant="outline" className="bg-white cursor-pointer border-brand-700" size="lg">
-                        View More Projects
-                        <FaLongArrowAltRight />
-                    </Button>
+                    <NavLink to="/gallery">
+                        <Button variant="outline" className="bg-white cursor-pointer border-brand-700" size="lg">
+                            View More Projects
+                            <FaLongArrowAltRight />
+                        </Button>
+                    </NavLink>
                 </div>
             </div>
 

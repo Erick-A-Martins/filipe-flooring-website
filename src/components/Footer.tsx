@@ -1,10 +1,10 @@
 import logo from "../assets/images/logo.webp";
 import { NavLink } from "react-router";
 import { VscLocation } from "react-icons/vsc";
-import { FaInstagram, FaLongArrowAltRight } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 import { LuMail } from "react-icons/lu";
 import { IconButton } from "./IconButton.tsx";
-import { Button } from "@/components/ui/button.tsx";
+import { ContactButton } from "@/components/ContactButton.tsx";
 
 export function Footer() {
     return (
@@ -82,10 +82,8 @@ export function Footer() {
                         </IconButton>
                     </div>
 
-                    <Button className="cursor-pointer shadow-md shadow-brand-700" size="lg">
-                        Get a Free Estimate
-                        <FaLongArrowAltRight />
-                    </Button>
+                    <ContactButton />
+
                 </div>
             </div>
 

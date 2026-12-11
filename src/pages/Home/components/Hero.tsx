@@ -1,13 +1,14 @@
 import heroImage from "@/assets/images/hero.webp";
-import { FaLongArrowAltRight, FaRegCheckCircle } from "react-icons/fa";
+import { FaRegCheckCircle } from "react-icons/fa";
 import { Button } from "@/components/ui/button.tsx";
 import { GrGallery } from "react-icons/gr";
+import { ContactButton } from "@/components";
 
 const features = [
-    { label: "Reliable" },
-    { label: "Experienced" },
-    { label: "Affordable" },
-    { label: "Local" },
+    { key: 1, label: "Reliable" },
+    { key: 2, label: "Experienced" },
+    { key: 3, label: "Affordable" },
+    { key: 4, label: "Local" },
 ];
 
 export function Hero() {
@@ -34,8 +35,11 @@ export function Hero() {
                 </div>
 
                 <div className="flex flex-wrap justify-center md:justify-start gap-4">
-                    {features.map(({label}) => (
-                        <div className="flex w-fit py-2 px-4 gap-2 border border-gray-muted rounded-full items-center text-paper bg-gray-translucent">
+                    {features.map(({key,label}) => (
+                        <div
+                            key={key}
+                            className="flex w-fit py-2 px-4 gap-2 border border-gray-muted rounded-full items-center text-paper bg-gray-translucent"
+                        >
                             <FaRegCheckCircle className="text-brand-400" />
                             {label}
                         </div>
@@ -43,10 +47,7 @@ export function Hero() {
                 </div>
 
                 <div className="flex flex-wrap gap-4 items-center justify-center md:justify-start">
-                    <Button className="cursor-pointer shadow-md shadow-brand-700" size="lg">
-                        Get a Free Estimate
-                        <FaLongArrowAltRight />
-                    </Button>
+                    <ContactButton />
 
                     <Button className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent" size="lg">
                         <GrGallery />

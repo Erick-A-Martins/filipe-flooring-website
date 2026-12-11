@@ -2,11 +2,11 @@ import { NavLink } from "react-router";
 import logo from "@/assets/images/logo.webp";
 import logoV2 from "@/assets/images/logo-v2.webp";
 import { Button } from "@/components/ui/button.tsx";
-import { FaLongArrowAltRight } from "react-icons/fa";
 import { LuMenu, LuMoon } from "react-icons/lu";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet.tsx";
 import { cn } from "@/lib/utils.ts";
+import { ContactButton } from "@/components/ContactButton.tsx";
 
 const links = [
     { to: "/", label: "Home" },
@@ -83,10 +83,7 @@ export function Header() {
                         <div className="inline-block border rounded-full p-3 border-[#6b6b6b]">
                             <LuMoon />
                         </div>
-                        <Button className="cursor-pointer shadow-md shadow-brand-700" size="lg">
-                            Get a Free Estimate
-                            <FaLongArrowAltRight />
-                        </Button>
+                        <ContactButton />
                     </div>
                 </SheetContent>
             </Sheet>
@@ -107,10 +104,8 @@ export function Header() {
                 <div className="inline-block border rounded-full p-3 border-[#6b6b6b]">
                     <LuMoon />
                 </div>
-                <Button className="cursor-pointer shadow-md shadow-brand-700" size="lg">
-                    Get a Free Estimate
-                    <FaLongArrowAltRight />
-                </Button>
+
+                <ContactButton />
             </div>
 
         </header>
