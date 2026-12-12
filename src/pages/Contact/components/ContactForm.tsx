@@ -142,7 +142,7 @@ export function ContactForm() {
                                             <Button
                                                 key={service}
                                                 type="button"
-                                                variant={selected ? "secondary" : "primary"}
+                                                variant={selected ? "primary" : "secondary"}
                                                 aria-pressed={selected}
                                                 onClick={() =>
                                                     field.onChange(

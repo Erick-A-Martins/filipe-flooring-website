@@ -1,9 +1,18 @@
-import { ContactCards, ContactForm, ContactHero, Features } from "@/pages/Contact/components";
+import { ContactCards, ContactForm, Features } from "@/pages/Contact/components";
+import { Hero } from "@/components";
 
 export function Contact() {
     return (
         <main className="bg-paper pb-12">
-            <ContactHero />
+            <Hero
+                label="Contact Us"
+                description="Have a project in mind? We're here to help! Contact us for a free estimate, ask questions,
+                        or schedule an in-person visit."
+                showExtraContent={false}
+            >
+                <span className="block font-bold">Get in Touch</span>
+                <span className="block font-bold">with <span className="text-wood">FILIPE Flooring</span> </span>
+            </Hero>
 
             <section className="
                 relative z-10
@@ -16,19 +25,15 @@ export function Contact() {
                 md:-mt-24
                 lg:-mt-26 lg:flex-row lg:gap-8 lg:px-10"
             >
-                {/*<div className="w-full lg:w-[430px] lg:shrink-0">*/}
-                    <ContactCards />
-                {/*</div>*/}
+                <ContactCards />
 
                 <div className="order-first min-w-0 lg:order-none lg:flex-1">
                     <ContactForm />
                 </div>
+
             </section>
 
-            {/*<section className="px-5">*/}
-                <Features />
-            {/*</section>*/}
-
+            <Features />
         </main>
     );
 }

@@ -62,13 +62,14 @@ export function ContactCards() {
                         </div>
                     </div>
 
-                    {link ?
+                    {link && (
                         <div className="cursor-pointer p-4 rounded-full mb-auto hover:bg-green-translucent transition-colors duration-400">
                             <a href="">
                                 <FaLocationArrow className="size-3 text-brand-500" />
                             </a>
                         </div>
-                        : <></>}
+                    )}
+
                 </div>
             ))}
         </div>
