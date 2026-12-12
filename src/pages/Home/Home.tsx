@@ -1,7 +1,7 @@
 import { Projects, Services } from "@/pages/Home/components";
 import { Hero } from "@/components";
 
-export function Home() {
+export default function Home() {
     return (
         <>
             <Hero

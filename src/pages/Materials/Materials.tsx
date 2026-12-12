@@ -1,4 +1,4 @@
-export function Materials() {
+export default function Materials() {
     return (
         <>Materials mesmo</>
     );

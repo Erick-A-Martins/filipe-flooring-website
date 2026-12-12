@@ -1,4 +1,5 @@
-export { Services } from "./Services";
-export { Gallery } from "./Gallery";
-export { Materials } from "./Materials";
-export { Reviews } from "./Reviews";
+export { default as Home } from "./Home";
+export { default as Materials } from "./Materials";
+export { default as Reviews } from "./Reviews";
+export { default as Gallery } from "./Gallery";
+export { default as Contact } from "./Contact";

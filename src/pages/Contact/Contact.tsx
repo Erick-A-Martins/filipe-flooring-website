@@ -1,7 +1,7 @@
 import { ContactCards, ContactForm, Features } from "@/pages/Contact/components";
 import { Hero } from "@/components";
 
-export function Contact() {
+export default function Contact() {
     return (
         <main className="bg-paper pb-12">
             <Hero

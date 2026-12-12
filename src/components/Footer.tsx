@@ -13,7 +13,10 @@ export function Footer() {
             <div className="flex flex-col lg:flex-row gap-16 lg:gap-32">
                 <div className="flex flex-col gap-6">
                     <div className="flex justify-center items-center gap-4">
-                        <img src={logo} alt="Logo image" width={100} height={100}/>
+                        <NavLink to="/">
+                            <img src={logo} alt="Logo image" width={100} height={100}/>
+                        </NavLink>
+
                         <div>
                             <span className="block text-3xl lg:text-4xl font-semibold">
                                 FILIPE
@@ -37,7 +40,6 @@ export function Footer() {
                             <span className="flex bg-wood w-[20px] h-[3px] rounded-full"></span>
                         </div>
                         <nav className="flex flex-col gap-3" aria-label="Main navigation">
-                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/services">Services</NavLink>
                             <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/gallery">Gallery</NavLink>
                             <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-materials">Our Materials</NavLink>
                             <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/reviews">Reviews</NavLink>

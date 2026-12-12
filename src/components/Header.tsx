@@ -10,7 +10,6 @@ import { ContactButton } from "@/components/ContactButton.tsx";
 
 const links = [
     { to: "/", label: "Home" },
-    { to: "/services", label: "Services" },
     { to: "/gallery", label: "Gallery" },
     { to: "/our-materials", label: "Our Materials" },
     { to: "/reviews", label: "Reviews" },
