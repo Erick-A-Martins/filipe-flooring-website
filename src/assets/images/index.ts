@@ -1,15 +1,3 @@
 export { default as logo } from "./logo.webp";
 export { default as logo_v2 } from "./logo-v2.webp";
 export { default as heroImage } from "./hero.webp";
-export { default as lvp_01_01 } from "./lvp-01-01.jpeg";
-export { default as lvp_01_02 } from "./lvp-01-02.jpeg";
-export { default as lvp_01_03 } from "./lvp-01-03.jpeg";
-export { default as lvp_02 } from "./lvp-02.jpeg";
-export { default as lvp_03 } from "./lvp-03.jpeg";
-export { default as lvp_04_01 } from "./lvp-04-01.jpeg";
-export { default as lvp_04_02 } from "./lvp-04-02.jpeg";
-export { default as lvp_05 } from "./lvp-05.jpeg";
-export { default as lvp_06 } from "./lvp-06.jpeg";
-export { default as lvp_07 } from "./lvp-07.jpeg";
-export { default as lvp_08 } from "./lvp-08.jpeg";
-export { default as lvp_09 } from "./lvp-09.jpeg";

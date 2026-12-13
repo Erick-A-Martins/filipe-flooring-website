@@ -1,23 +1,26 @@
 import { Button } from "@/components/ui/button.tsx";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { NavLink } from "react-router";
-
-import { lvp_01_01, lvp_02, lvp_03, lvp_04_01, lvp_05 } from "@/assets/images";
 import { SectionHeader } from "@/components";
+import teste1 from "@/assets/images/projects/project-01/01.webp";
+import teste2 from "@/assets/images/projects/project-02/01.webp";
+import teste3 from "@/assets/images/projects/project-03/01.webp";
+import teste4 from "@/assets/images/projects/project-04/01.webp";
+import teste5 from "@/assets/images/projects/project-05/01.webp";
 
 const data = [
     {
         // key: 1,
         // alt: "alt imagem",
-        image: lvp_01_01
+        image: teste1
     },
-    {image: lvp_02},
-    {image: lvp_03},
-    {image: lvp_04_01},
-    {image: lvp_05},
+    {image: teste2},
+    {image: teste3},
+    {image: teste4},
+    {image: teste5},
 ];
 
-export function Projects() {
+export function ProjectsPreview() {
     return (
         <section className="flex flex-col p-12 gap-12">
             <div className="flex flex-col items-center md:flex-row gap-8 justify-between">

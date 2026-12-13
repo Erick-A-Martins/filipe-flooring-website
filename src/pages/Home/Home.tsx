@@ -1,4 +1,4 @@
-import { Hero, Projects, Services } from "@/pages/Home/components";
+import { Hero, ProjectsPreview, Services } from "@/pages/Home/components";
 
 export default function Home() {
     return (
@@ -11,7 +11,7 @@ export default function Home() {
                 <span className="block text-wood font-bold">Built to Last.</span>
             </Hero>
             <Services />
-            <Projects />
+            <ProjectsPreview />
         </main>
     );
 }

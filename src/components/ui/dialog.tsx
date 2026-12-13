@@ -60,6 +60,7 @@ function DialogContent({
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close
+              className="bg-white/85"
             data-slot="dialog-close"
             render={
               <Button
