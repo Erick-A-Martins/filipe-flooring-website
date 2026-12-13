@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils.ts";
 import { ColorCard } from "@/pages/Materials/components/ColorCard.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { LuChevronDown } from "react-icons/lu";
+import { SectionHeader } from "@/components";
 
 const INITIAL_ROWS = 3;
 const STEP_ROWS = 3;
@@ -33,21 +34,13 @@ export function LvpColors() {
     }
 
     return (
-        <section aria-labelledby="lvp-colors-title" className="py-12 px-5">
-            <div className="text-center">
-                <h2 id="lvp-colors-title" className="text-3xl font-semibold text-brand-800 lg:text-4xl">
-                    Our LVP Colors
-                </h2>
+        <section aria-labelledby="lvp-colors-title" className="py-12 px-12">
 
-                <p className="mt-2 text-muted-foreground lg:text-lg">
-                    Explore our selection of premium LVP flooring. More colors available upon request.
-                </p>
-
-                <div className="mt-4 flex items-center justify-center gap-2">
-                    <span className="flex bg-brand-500 w-[30px] h-[3px] rounded-full"></span>
-                    <span className="flex bg-wood w-[15px] h-[3px] rounded-full"></span>
-                </div>
-            </div>
+            <SectionHeader
+                title="Our LVP Colors"
+                description="Explore our selection of premium LVP flooring. More colors available upon request."
+                className="flex flex-col gap-3 text-center"
+            />
 
             <div
                 role="group"

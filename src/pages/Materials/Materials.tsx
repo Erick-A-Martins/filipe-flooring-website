@@ -1,4 +1,4 @@
-import { LvpColors, WhyChoose } from "@/pages/Materials/components";
+import { LvpColors, WhyChooseLvp } from "@/pages/Materials/components";
 import { FeaturesCard } from "@/components";
 import { MdOutlineWaterDrop } from "react-icons/md";
 import { AiOutlineSafety } from "react-icons/ai";
@@ -35,7 +35,7 @@ export default function Materials() {
                 features={features}
             />
             <LvpColors />
-            <WhyChoose />
+            <WhyChooseLvp />
         </main>
     );
 }

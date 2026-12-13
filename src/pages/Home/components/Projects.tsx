@@ -3,6 +3,7 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 import { NavLink } from "react-router";
 
 import { lvp_01_01, lvp_02, lvp_03, lvp_04_01, lvp_05 } from "@/assets/images";
+import { SectionHeader } from "@/components";
 
 const data = [
     {
@@ -20,14 +21,12 @@ export function Projects() {
     return (
         <section className="flex flex-col p-12 gap-12">
             <div className="flex flex-col items-center md:flex-row gap-8 justify-between">
-                <div className="flex flex-col items-center md:items-start gap-3">
-                    <h2 className="text-2xl md:text-4xl font-semibold">Recent Projects</h2>
-                    <p className="text-[#717171]">Take a look at some of our latest flooring installations.</p>
-                    <div className="flex items-center justify-center gap-2">
-                        <span className="flex bg-brand-500 w-[30px] h-[3px] rounded-full"></span>
-                        <span className="flex bg-wood w-[15px] h-[3px] rounded-full"></span>
-                    </div>
-                </div>
+
+                <SectionHeader
+                    title="Recent Projects"
+                    description="Take a look at some of our latest flooring installations."
+                    className="flex flex-col items-center md:items-start gap-3"
+                />
 
                 <div className="flex items-end">
                     <NavLink to="/gallery">

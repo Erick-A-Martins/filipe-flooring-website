@@ -2,6 +2,7 @@ import { FiLayers } from "react-icons/fi";
 import { ServiceCard } from "@/pages/Home/components/ServiceCard.tsx";
 import { Gi3dStairs, GiWoodBeam } from "react-icons/gi";
 import { RxRulerSquare } from "react-icons/rx";
+import { SectionHeader } from "@/components";
 
 const services = [
     {
@@ -38,15 +39,11 @@ export function Services() {
             pt-20 pb-20 px-6 md:px-12
             [clip-path:polygon(0_40px,100%_0,100%_100%,0_100%)]"
         >
-            <div className="flex flex-col gap-3 text-center">
-                <h2 className="text-2xl md:text-4xl font-semibold">Our Services</h2>
-                <p className="text-[#717171]">High-quality flooring installation and finishing.</p>
-
-                <div className="flex items-center justify-center gap-2">
-                    <span className="flex bg-brand-500 w-[30px] h-[3px] rounded-full"></span>
-                    <span className="flex bg-wood w-[15px] h-[3px] rounded-full"></span>
-                </div>
-            </div>
+            <SectionHeader
+                title="Our Services"
+                description="High-quality flooring installation and finishing."
+                className="flex flex-col gap-3 text-center"
+            />
 
             <div className="flex flex-wrap h-full justify-center gap-6">
                 {services.map((s) => (
