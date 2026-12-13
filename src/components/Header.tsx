@@ -11,7 +11,7 @@ import { ContactButton } from "@/components/ContactButton.tsx";
 const links = [
     { to: "/", label: "Home" },
     { to: "/gallery", label: "Gallery" },
-    { to: "/our-materials", label: "Our Materials" },
+    { to: "/our-lvp-colors", label: "Our LVP Colors" },
     { to: "/reviews", label: "Reviews" },
     { to: "/contact", label: "Contact" },
 ]
@@ -21,7 +21,7 @@ export function Header() {
     const [open, setOpen] = useState(false);
 
     return (
-        <header className="flex justify-between px-8 lg:px-16 py-4">
+        <header className="flex justify-between px-8 lg:px-16 py-4  relative z-10 bg-white shadow-lg">
 
             <NavLink className="hidden lg:flex" to="/" aria-label="Filipe Flooring, home">
                 <img src={logo} alt="Logo image" width={80} height={80}/>

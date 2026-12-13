@@ -1,5 +1,5 @@
 export { Header } from "./Header";
 export { Footer } from "./Footer";
-export { Hero } from "./Hero";
 export { IconButton } from "./IconButton";
 export { ContactButton } from "./ContactButton";
+export { FeaturesCard } from "./FeaturesCard";

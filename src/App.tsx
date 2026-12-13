@@ -8,7 +8,7 @@ function App() {
             <Route element={<MainLayout />}>
                 <Route index element={<Home />} />
                 <Route path="gallery" element={<Gallery />} />
-                <Route path="our-materials" element={<Materials />} />
+                <Route path="our-lvp-colors" element={<Materials />} />
                 <Route path="reviews" element={<Reviews />} />
                 <Route path="contact" element={<Contact />} />
             </Route>
