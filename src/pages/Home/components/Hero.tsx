@@ -1,4 +1,4 @@
-import heroImage from "@/assets/images/hero.webp";
+import { heroImage } from "@/assets/images";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { Button } from "@/components/ui/button.tsx";
 import { GrGallery } from "react-icons/gr";

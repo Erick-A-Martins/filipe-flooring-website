@@ -1,22 +1,19 @@
 import { Button } from "@/components/ui/button.tsx";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { NavLink } from "react-router";
-import exemplo1 from "@/assets/images/exemplo-1.jpg";
-import exemplo2 from "@/assets/images/exemplo-2.jpg";
-import exemplo3 from "@/assets/images/exemplo-3.jpg";
-import exemplo4 from "@/assets/images/exemplo-4.jpg";
-import exemplo5 from "@/assets/images/exemplo-5.jpg";
+
+import { lvp_01_01, lvp_02, lvp_03, lvp_04_01, lvp_05 } from "@/assets/images";
 
 const data = [
     {
         // key: 1,
         // alt: "alt imagem",
-        image: exemplo1
+        image: lvp_01_01
     },
-    {image: exemplo2},
-    {image: exemplo3},
-    {image: exemplo4},
-    {image: exemplo5},
+    {image: lvp_02},
+    {image: lvp_03},
+    {image: lvp_04_01},
+    {image: lvp_05},
 ];
 
 export function Projects() {
