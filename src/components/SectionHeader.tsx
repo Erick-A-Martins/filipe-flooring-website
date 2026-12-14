@@ -11,7 +11,7 @@ export function SectionHeader({ title, description, className = "" }: SectionHea
                 {title}
             </h2>
 
-            <p className="text-muted-foreground lg:text-lg">
+            <p className="text-gray-muted-200 lg:text-lg">
                 {description}
             </p>
 

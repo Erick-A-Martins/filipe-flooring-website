@@ -78,7 +78,7 @@ export function LvpColors() {
             </div>
 
             <div className="mt-9 text-center">
-                <p aria-live="polite" className="text-[15px] text-muted-foreground">
+                <p aria-live="polite" className="text-[15px] text-gray-muted-200">
                     Showing <b className="text-brand-800">{shown.length}</b> of {filtered.length} colors
                 </p>
 

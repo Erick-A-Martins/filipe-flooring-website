@@ -58,7 +58,7 @@ export function ContactForm() {
         return (
             <div role="status" className="rounded-2xl bg-muted p-8 text-center">
                 <h3 className="text-2xl font-semibold">Thank you!</h3>
-                <p className="mt-2 text-muted-foreground">We received your message and will get back to you as soon as possible.</p>
+                <p className="mt-2 text-gray-muted-200">We received your message and will get back to you as soon as possible.</p>
             </div>
         )
     }
@@ -67,7 +67,7 @@ export function ContactForm() {
         <div className="flex flex-col gap-12 bg-white p-8 rounded-xl shadow-lg">
             <div className="flex flex-col gap-2">
                 <h2 className="text-2xl md:text-4xl font-semibold">Send Us a Message</h2>
-                <p className="text-[#717171]">Fill out the form below and we'll get back to you as soon as possible.</p>
+                <p className="text-gray-muted-200">Fill out the form below and we'll get back to you as soon as possible.</p>
             </div>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
                 <FieldGroup>

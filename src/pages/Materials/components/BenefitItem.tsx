@@ -1,14 +1,16 @@
-import type { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
+import type { IconType } from "react-icons";
 
 type BenefitItemProps = {
-    icon: ReactNode,
+    icon: IconType,
     title: string,
     description: string,
     className?: string,
 };
 
 export function BenefitItem({ icon, title, description, className }: BenefitItemProps) {
+    const Icon = icon;
+
     return (
         <li
             className={cn(
@@ -19,12 +21,12 @@ export function BenefitItem({ icon, title, description, className }: BenefitItem
             )}
         >
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-500/10 text-brand-700 [&>svg]:size-6">
-                {icon}
+                <Icon />
             </span>
 
             <div>
                 <h3 className="font-semibold text-brand-800">{title}</h3>
-                <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>
+                <p className="mt-0.5 text-sm text-gray-muted-200">{description}</p>
             </div>
         </li>
     );

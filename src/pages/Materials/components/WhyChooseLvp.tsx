@@ -1,42 +1,7 @@
 import { SectionHeader } from "@/components";
 import { LvpCta } from "@/pages/Materials/components/LvpCta.tsx";
-import { LuDroplets, LuLeaf, LuPawPrint } from "react-icons/lu";
-import { RiDiamondLine } from "react-icons/ri";
-import { TbHomeCheck } from "react-icons/tb";
 import { BenefitItem } from "@/pages/Materials/components/BenefitItem.tsx";
-
-const lvpBenefits = [
-    {
-        id: 1,
-        icon: <RiDiamondLine />,
-        title: "Modern Look",
-        description: "Beautiful, natural wood appearance.",
-    },
-    {
-        id: 2,
-        icon: <LuDroplets />,
-        title: "Moisture Resistant",
-        description: "Ideal for high-traffic and everyday areas.",
-    },
-    {
-        id: 3,
-        icon: <LuPawPrint />,
-        title: "Pet Friendly",
-        description: "Scratch-resistant and easy to maintain.",
-    },
-    {
-        id: 4,
-        icon: <LuLeaf />,
-        title: "Low Maintenance",
-        description: "No waxing or special treatments needed.",
-    },
-    {
-        id: 5,
-        icon: <TbHomeCheck />,
-        title: "Great for Any Space",
-        description: "Perfect for living rooms, bedrooms, hallways, and more.",
-    },
-];
+import { lvpBenefits } from "@/pages/Materials/data.ts";
 
 export function WhyChooseLvp() {
     return (

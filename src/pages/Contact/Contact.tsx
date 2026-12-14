@@ -1,31 +1,6 @@
-import { ContactCards, ContactForm } from "@/pages/Contact/components";
-import { LuClipboardCheck, LuHandshake } from "react-icons/lu";
-import { TbCalendarClock } from "react-icons/tb";
-import { AiOutlineSafety } from "react-icons/ai";
+import { ContactMethods, ContactForm } from "@/pages/Contact/components";
 import { FeaturesCard } from "@/components";
-
-const features = [
-    {
-        title: "Free Estimates",
-        description: "No obligation.",
-        icon: <LuClipboardCheck className="size-5 text-brand-800" />,
-    },
-    {
-        title: "Flexible Scheduling",
-        description: "We work around your needs.",
-        icon: <TbCalendarClock className="size-5 text-brand-800" />,
-    },
-    {
-        title: "Reliable & Professional",
-        description: "Quality work you can trust.",
-        icon: <AiOutlineSafety className="size-5 text-brand-800" />,
-    },
-    {
-        title: "Local & Trusted",
-        description: "Serving Metro Atlanta, GA.",
-        icon: <LuHandshake className="size-5 text-brand-800" />,
-    },
-];
+import { features } from "@/pages/Contact/data";
 
 export default function Contact() {
     return (
@@ -40,7 +15,7 @@ export default function Contact() {
                 sm:px-8
                 lg:flex-row lg:gap-8 lg:px-10"
             >
-                <ContactCards />
+                <ContactMethods />
 
                 <div className="order-first min-w-0 lg:order-none lg:flex-1">
                     <ContactForm />
@@ -49,8 +24,8 @@ export default function Contact() {
             </section>
 
             <FeaturesCard
-                className="mx-auto w-full max-w-[1200px] px-5 md:px-10"
                 features={features}
+                className="mx-auto w-full max-w-[1200px] px-5 md:px-10"
             />
         </main>
     );

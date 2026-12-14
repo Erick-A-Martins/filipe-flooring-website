@@ -11,10 +11,14 @@
     --color-brand-700: #0b4d1c;
     --color-brand-500: #1f9d2e;
     --color-brand-400: #64ff76;
+
     --color-green-translucent: rgb(8 228 0 / 0.11);
     --color-green-translucent-200: rgb(8 228 0 / 0.16);
+
     --color-gray-muted: rgb(136 136 136 / 0.6);
+    --color-gray-muted-200: #717171;
     --color-gray-translucent: rgb(250 250 250 / 0.15);
+
     --color-wood: #e9a850;
     --color-paper: #f7f5f0;
     --color-ink: #10241a;

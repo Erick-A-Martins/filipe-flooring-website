@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { GrGallery } from "react-icons/gr";
 import { ContactButton } from "@/components";
 import type { ReactNode } from "react";
+import { NavLink } from "react-router";
 
 const features = [
     {key: 1, label: "Reliable"},
@@ -55,12 +56,14 @@ export function Hero({ label, children, description }: HeroProps) {
                 <div className="flex flex-wrap gap-4 items-center justify-center md:justify-start">
                     <ContactButton/>
 
-                    <Button
-                        className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent"
-                        size="lg">
-                        <GrGallery/>
-                        View Our Work
-                    </Button>
+                    <NavLink to="/gallery">
+                        <Button
+                            className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent"
+                            size="lg">
+                            <GrGallery/>
+                            View Our Work
+                        </Button>
+                    </NavLink>
                 </div>
 
             </div>

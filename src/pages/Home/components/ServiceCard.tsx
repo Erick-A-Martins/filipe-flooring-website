@@ -1,12 +1,14 @@
-import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
 
 type ServiceCardProps = {
-    icon: ReactNode,
+    icon: IconType,
     title: string,
     description: string,
 }
 
 export function ServiceCard({ icon, title, description }: ServiceCardProps) {
+    const Icon = icon;
+
     return (
         <div className="
             flex flex-col
@@ -19,11 +21,11 @@ export function ServiceCard({ icon, title, description }: ServiceCardProps) {
             "
         >
             <div className="w-fit rounded-full p-6 bg-green-translucent">
-                {icon}
+                <Icon className="size-8 text-brand-800" />
             </div>
             <div className="flex flex-col gap-1">
                 <span className="text-xl md:text-2xl font-semibold">{title}</span>
-                <span className="text-[#717171]">{description}</span>
+                <span className="text-gray-muted-200">{description}</span>
             </div>
         </div>
     );

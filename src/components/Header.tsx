@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 import logo from "@/assets/images/logo.webp";
 import logoV2 from "@/assets/images/logo-v2.webp";
 import { Button } from "@/components/ui/button.tsx";
-import { LuMenu, LuMoon } from "react-icons/lu";
+import { LuMenu } from "react-icons/lu";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -79,10 +79,9 @@ export function Header() {
                     </nav>
 
                     <div className="flex justify-center items-center gap-4 px-4">
-                        <div className="inline-block border rounded-full p-3 border-[#6b6b6b]">
-                            <LuMoon />
-                        </div>
-                        <ContactButton />
+                        {/*<div className="inline-block border rounded-full p-3 border-[#6b6b6b]">*/}
+                        {/*    <LuMoon />*/}
+                        {/*</div>*/}
                     </div>
                 </SheetContent>
             </Sheet>
@@ -100,9 +99,9 @@ export function Header() {
             </NavLink>
 
             <div className="hidden sm:flex items-center gap-4 ">
-                <div className="inline-block border rounded-full p-3 border-[#6b6b6b]">
-                    <LuMoon />
-                </div>
+                {/*<div className="inline-block border rounded-full p-3 border-[#6b6b6b]">*/}
+                {/*    <LuMoon />*/}
+                {/*</div>*/}
 
                 <ContactButton />
             </div>

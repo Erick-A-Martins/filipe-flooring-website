@@ -1,31 +1,6 @@
-import { FiLayers } from "react-icons/fi";
 import { ServiceCard } from "@/pages/Home/components/ServiceCard.tsx";
-import { Gi3dStairs, GiWoodBeam } from "react-icons/gi";
-import { RxRulerSquare } from "react-icons/rx";
 import { SectionHeader } from "@/components";
-
-const services = [
-    {
-        icon: <RxRulerSquare className="size-8 text-brand-800" />,
-        title: "LVP Installation",
-        description: "Durable. Waterproof. Beautiful."
-    },
-    {
-        icon: <GiWoodBeam className="size-8 text-brand-800" />,
-        title: "Hardwood Flooring",
-        description: "Timeless. Classic. Elegant"
-    },
-    {
-        icon: <FiLayers className="size-8 text-brand-800" />,
-        title: "Laminate Flooring",
-        description: "Affordable. Stylish. Versatle."
-    },
-    {
-        icon: <Gi3dStairs className="size-8 text-brand-800" />,
-        title: "Stair Installation",
-        description: "Safe. Solid. Professionally Finished."
-    },
-];
+import { services } from "@/pages/Home/data.ts";
 
 export function Services() {
     return(
@@ -46,9 +21,9 @@ export function Services() {
             />
 
             <div className="flex flex-wrap h-full justify-center gap-6">
-                {services.map((s) => (
-                    <div key={s.title} className="flex-1 basis-56 max-w-[270px]">
-                        <ServiceCard {...s} />
+                {services.map(({ id, ...service}) => (
+                    <div key={id} className="flex-1 basis-56 max-w-[270px]">
+                        <ServiceCard {...service} />
                     </div>
                 ))}
             </div>
