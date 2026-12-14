@@ -84,7 +84,7 @@ export function LvpColors() {
 
                 <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-60 overflow-hidden rounded-full bg-border">
                     <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand-500 to-wood transition-[width] duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-brand-800 to-brand-400 transition-[width] duration-300"
                         style={{ width: `${(shown.length / filtered.length) * 100}%` }}
                     />
                 </div>
