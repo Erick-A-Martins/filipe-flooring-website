@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils.ts";
 import { ColorCard } from "@/pages/Materials/components/ColorCard.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { LuChevronDown } from "react-icons/lu";
-import { SectionHeader } from "@/components";
+import { FeaturesCard, SectionHeader } from "@/components";
+import { features } from "@/pages/Materials/data.ts";
 
 const INITIAL_ROWS = 3;
 const STEP_ROWS = 3;
@@ -40,6 +41,11 @@ export function LvpColors() {
                 title="Our LVP Colors"
                 description="Explore our selection of premium LVP flooring. More colors available upon request."
                 className="flex flex-col gap-3 text-center"
+            />
+
+            <FeaturesCard
+                className="mx-auto w-full max-w-[1400px] px-5 pt-12 md:px-10"
+                features={features}
             />
 
             <div
