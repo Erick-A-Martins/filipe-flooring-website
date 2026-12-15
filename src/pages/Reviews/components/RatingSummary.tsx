@@ -42,14 +42,14 @@ export function RatingSummary({ stats, onLeaveReview }: RatingSummaryProps) {
 
                         return (
                             <li key={n} className="flex items-center gap-2 text-sm text-gray-muted-200">
-                                <span className="'sr-only">{n} stars: {count} reviews</span>
+                                <span className="sr-only">{n} stars: {count} reviews</span>
                                 <span aria-hidden="true" className="flex w-8 shrink-0 items-center gap-1">
                                     {n}
                                     <FaStar className="size-3 text-amber-400" />
                                 </span>
-                                <span aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-gray-muted">
+                                <span aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-green-translucent">
                                     <span
-                                        className="block h-full rounded-full bg-primary"
+                                        className="block h-full rounded-full bg-gradient-to-r from-brand-700 to-brand-500"
                                         style={{ width: `${count > 0 ? Math.max(pct, 2) : 0}%` }}
                                     />
                                 </span>

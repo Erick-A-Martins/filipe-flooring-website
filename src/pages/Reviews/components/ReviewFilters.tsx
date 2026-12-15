@@ -26,7 +26,7 @@ export function ReviewFilters({ filters, active, onChange }: ReviewFiltersProps)
                         aria-pressed={isActive}
                         onClick={() => onChange?.(value)}
                         className={cn(
-                            "cursor-pointer inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors",
+                            "cursor-pointer inline-flex h-10 shrink-0 items-center gap-1 rounded-full border px-4 text-sm font-medium transition-colors",
                             isActive
                                 ? "border-brand-700 bg-brand-700 text-white"
                                 : "bg-white text-gray-muted-200 hover:border-primary",
@@ -34,7 +34,7 @@ export function ReviewFilters({ filters, active, onChange }: ReviewFiltersProps)
                     >
                         {label}
                         {star && <FaStar className={cn("size-3", isActive ? "text-amber-300" : "text-amber-400")} aria-hidden="true" />}
-                        <span className="opacity-60">{count}</span>
+                        <span className="opacity-60 pl-2.5">{count}</span>
                     </button>
                 );
             })}
