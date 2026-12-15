@@ -1,0 +1,43 @@
+import type { ReviewFilter, ReviewFilterValue } from "@/types/review.ts";
+import { FaStar } from "react-icons/fa";
+import { cn } from "@/lib/utils.ts";
+
+type ReviewFiltersProps = {
+    filters: ReviewFilter[];
+    active: ReviewFilterValue;
+    onChange?: (value: ReviewFilterValue) => void;
+};
+
+export function ReviewFilters({ filters, active, onChange }: ReviewFiltersProps) {
+    return (
+        <div
+            role="group"
+            aria-label="Filter reviews by rating"
+            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]
+                sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        >
+            {filters.map(({ value, label, star, count }) => {
+                const isActive = value === active;
+
+                return (
+                    <button
+                        key={value}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => onChange?.(value)}
+                        className={cn(
+                            "cursor-pointer inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors",
+                            isActive
+                                ? "border-brand-700 bg-brand-700 text-white"
+                                : "bg-white text-gray-muted-200 hover:border-primary",
+                        )}
+                    >
+                        {label}
+                        {star && <FaStar className={cn("size-3", isActive ? "text-amber-300" : "text-amber-400")} aria-hidden="true" />}
+                        <span className="opacity-60">{count}</span>
+                    </button>
+                );
+            })}
+        </div>
+    );
+}
