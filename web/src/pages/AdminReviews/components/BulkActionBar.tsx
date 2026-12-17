@@ -1,0 +1,46 @@
+import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@/components/ui/button";
+import { LuCheck, LuX } from "react-icons/lu";
+
+type BulkActionBarProps = {
+    selectedCount: number;
+    total: number;
+    onToggleAll: (checked: boolean) => void;
+    onApprove?: () => void;
+    onReject?: () => void;
+};
+
+export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, onReject }: BulkActionBarProps) {
+    if (selectedCount === 0 ) return null;
+
+    return (
+        <div
+            role="region"
+            aria-label="Bulk actions"
+            className="hidden items-center gap-3 rounded-xl bg-brand-800 px-4 py-3 text-white md:flex"
+        >
+            <Checkbox
+                checked={selectedCount === total}
+                indeterminate={selectedCount < total}
+                onCheckedChange={(checked) => onToggleAll(checked)}
+                aria-label="Select all pending reviews"
+                className="border-white/60"
+            />
+            <p aria-live="polite" className="font-medium">{selectedCount} selected</p>
+
+            <div className="ml-auto flex gap-3">
+                <Button className="bg-lime-400 text-brand-900 hover:bg-lime-300" onClick={onApprove}>
+                    <LuCheck /> Approve selected
+                </Button>
+
+                <Button
+                    variant="outline"
+                    className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                    onClick={onReject}
+                >
+                    <LuX /> Reject selected
+                </Button>
+            </div>
+        </div>
+    );
+}

@@ -1,0 +1,33 @@
+import type { AdminStats } from "@/types/moderation";
+import { cn } from "@/lib/utils";
+
+export function StatCards({ stats }: { stats: AdminStats }) {
+    const cards = [
+        { label: "Pending", value: String(stats.pending), caption: "Waiting for review", highlight: true },
+        { label: "Approved", value: String(stats.approved), caption: "Visible on the site" },
+        { label: "Rejected", value: String(stats.rejected), caption: "Hidden" },
+        { label: "Average rating", value: stats.average.toFixed(1), caption: "Approved only" },
+    ];
+
+    return (
+        <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]
+            sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0 xl:gap-5"
+        >
+            {cards.map(({ label, value, caption, highlight }) => (
+                <li
+                    key={label}
+                    className={cn(
+                        "min-w-40 shrink-0 snap-start rounded-2xl p-4 ring-1 md:min-w-0 md:p-6",
+                        highlight ? "bg-amber-50 ring-amber-200" : "bg-white ring-black/5",
+                    )}
+                >
+                    <p className="text-sm font-medium text-gray-muted-200">{label}</p>
+                    <p className={cn("mt-1 text-4xl font-bold md:text-5xl", highlight ? "text-amber-700" : "text-brand-800")}>
+                        {value}
+                    </p>
+                    <p className="mt-1 text-sm text-gray-muted-200">{caption}</p>
+                </li>
+            ))}
+        </ul>
+    );
+}

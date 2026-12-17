@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # IntelliJ IDEA
 .idea/
+
+# DynamoDB Local
+docker/dynamodb/*.db*

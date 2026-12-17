@@ -1,0 +1,101 @@
+import type { AdminReview, ModerationAction } from "@/types/moderation";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
+import { StarRating } from "@/pages/Reviews/components";
+import { StatusBadge } from "@/pages/AdminReviews/components/StatusBadge";
+import { timeAgo } from "@/lib/time";
+import { Button } from "@/components/ui/button";
+import { LuCheck, LuRotateCcw, LuX } from "react-icons/lu";
+
+const accent = {
+    pending: "border-l-amber-400",
+    approved: "border-l-primary",
+    rejected: "border-l-red-300",
+} as const;
+
+type ModerationCardProps = {
+    review: AdminReview;
+    selectable?: boolean;
+    selected?: boolean;
+    onSelect?: (checked: boolean) => void;
+    onAction?: (action: ModerationAction, id: string) => void;
+};
+
+export function ModerationCard({ review, selectable = false, selected = false, onSelect, onAction }: ModerationCardProps) {
+    const { id, name, rating, text, createdAt, status } = review;
+
+    return (
+        <article
+            className={cn(
+                "flex flex-col gap-4 rounded-2xl border-l-4 bg-white p-4 shadow-sm ring-1 ring-black/5 md:flex-row md:items-start md:gap-4 md:p-5",
+                accent[status],
+                selected && "bg-lime-50/70 ring-primary/30",
+            )}
+        >
+            {selectable && (
+                <Checkbox
+                    checked={selected}
+                    onCheckedChange={(checked) => onSelect?.(checked === true)}
+                    aria-label={`Select review by ${name}`}
+                    className="mt-1 hidden md:flex"
+                />
+            )}
+
+            <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <StarRating value={rating} className="order-1 text-lg" />
+                    <StatusBadge status={status} className="order-2 ml-auto md:order-3 md:ml-0" />
+                    <h3 className="order-3 basis-full text-lg font-bold text-brand-800 md:order-2 md:basis-auto">{name}</h3>
+                    <time dateTime={createdAt} className="order-4 basis-full text-sm text-gray-muted-200 md:hidden">
+                        {timeAgo(createdAt)}
+                    </time>
+                </div>
+
+                <p className="mt-2 leading-relaxed text-gray-muted-200/80">{text}</p>
+            </div>
+
+            <div className="flex flex-col gap-3 md:items-end">
+                <time dateTime={createdAt} className="hidden text-sm text-gray-muted-200 md:block">
+                    {timeAgo(createdAt)}
+                </time>
+
+                <div className="grid grid-cols-2 gap-3 md:flex">
+                    {status === "pending" && (
+                        <>
+                            <Button className="h-11 md:h-10" onClick={() => onAction?.("approve", id)}>
+                                <LuCheck /> Approve
+                            </Button>
+                            <Button
+                                variant="outline"
+                                className="h-11 border-destructive/30 text-destructive hover:bg-destructive/5 hover:text-destructive md:h-10"
+                                onClick={() => onAction?.("reject", id)}
+                            >
+                                <LuX /> Reject
+                            </Button>
+                        </>
+                    )}
+
+                    {status === "approved" && (
+                        <Button
+                            variant="outline"
+                            className="col-span-2 h-11 border-destructive/30 text-destructive hover:bg-destructive/5 hover:text-destructive md:col-span-1 md:h-10"
+                            onClick={() => onAction?.("reject", id)}
+                        >
+                            <LuX /> Hide from site
+                        </Button>
+                    )}
+
+                    {status === "rejected" && (
+                        <Button
+                            variant="outline"
+                            className="col-span-2 h-11 md:col-span-1 md:h-10"
+                            onClick={() => onAction?.("restore", id)}
+                        >
+                            <LuRotateCcw /> Restore
+                        </Button>
+                    )}
+                </div>
+            </div>
+        </article>
+    );
+}
