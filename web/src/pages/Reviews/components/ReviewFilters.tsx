@@ -1,6 +1,6 @@
-import type { ReviewFilter, ReviewFilterValue } from "@/types/review.ts";
+import type { ReviewFilter, ReviewFilterValue } from "@/types/review";
 import { FaStar } from "react-icons/fa";
-import { cn } from "@/lib/utils.ts";
+import { cn } from "@/lib/utils";
 
 type ReviewFiltersProps = {
     filters: ReviewFilter[];

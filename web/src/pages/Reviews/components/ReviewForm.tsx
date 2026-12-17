@@ -5,18 +5,18 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle
-} from "@/components/ui/dialog.tsx";
+} from "@/components/ui/dialog";
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import { submitReview } from "@/api/reviews.ts";
-import { Button } from "@/components/ui/button.tsx";
+import { submitReview } from "@/api/reviews";
+import { Button } from "@/components/ui/button";
 import { BiCheckCircle } from "react-icons/bi";
 import { z } from "zod";
-import { Label } from "@/components/ui/label.tsx";
-import { Input } from "@/components/ui/input.tsx";
-import { Textarea } from "@/components/ui/textarea.tsx";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { TbLoader2 } from "react-icons/tb";
-import { StarPicker } from "@/pages/Reviews/components/StarPicker.tsx";
+import { StarPicker } from "@/pages/Reviews/components/StarPicker";
 
 const NAME_MIN = 2;
 const NAME_MAX = 60;

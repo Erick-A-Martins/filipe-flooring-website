@@ -1,7 +1,7 @@
-import type { Review } from "@/types/review.ts";
-import { Button } from "@/components/ui/button.tsx";
+import type { Review } from "@/types/review";
+import { Button } from "@/components/ui/button";
 import { LuArrowDown } from "react-icons/lu";
-import { ReviewCard } from "@/pages/Reviews/components/ReviewCard.tsx";
+import { ReviewCard } from "@/pages/Reviews/components/ReviewCard";
 
 type ReviewsFeedProps = {
     reviews: Review[];

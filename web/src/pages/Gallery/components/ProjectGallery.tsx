@@ -1,7 +1,7 @@
-import { type Project } from "@/data/projects.ts";
+import { type Project } from "@/data/projects";
 import { useState } from "react";
-import { ProjectDialog } from "@/pages/Gallery/components/ProjectDialog.tsx";
-import { ProjectCard } from "@/pages/Gallery/components/ProjectCard.tsx";
+import { ProjectCard } from "@/pages/Gallery/components/ProjectCard";
+import { ProjectDialog } from "@/pages/Gallery/components/ProjectDialog";
 
 export function ProjectGallery({ projects }: { projects: Project[] }) {
     const [selected, setSelected] = useState<Project | null>(null);

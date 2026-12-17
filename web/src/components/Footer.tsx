@@ -1,10 +1,11 @@
-import logo from "../assets/images/logo.webp";
+
 import { NavLink } from "react-router";
 import { VscLocation } from "react-icons/vsc";
 import { FaInstagram } from "react-icons/fa";
 import { LuMail } from "react-icons/lu";
-import { IconButton } from "./IconButton.tsx";
-import { ContactButton } from "@/components/ContactButton.tsx";
+import { IconButton } from "./IconButton";
+import { ContactButton } from "@/components/ContactButton";
+import { logo } from "@/assets/images";
 
 export function Footer() {
     return (

@@ -1,14 +1,14 @@
-import type { Project } from "@/data/projects.ts";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog.tsx";
+import type { Project } from "@/data/projects";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
     Carousel,
     type CarouselApi,
     CarouselContent,
     CarouselItem, CarouselNext,
     CarouselPrevious
-} from "@/components/ui/carousel.tsx";
+} from "@/components/ui/carousel";
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils.ts";
+import { cn } from "@/lib/utils";
 
 type ProjectDialogProps = {
     project: Project | null,

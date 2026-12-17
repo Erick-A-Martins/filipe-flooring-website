@@ -1,4 +1,4 @@
-import type { Project } from "@/data/projects.ts";
+import type { Project } from "@/data/projects";
 import { LuImages } from "react-icons/lu";
 
 type ProjectCardProps = {

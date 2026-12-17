@@ -1,8 +1,8 @@
-import type { ReviewFilterValue } from "@/types/review.ts";
-import { useReviews } from "@/hooks/useReviews.ts";
-import { ReviewsSkeleton } from "@/pages/Reviews/components/ReviewsSkeleton.tsx";
-import { LoadError } from "@/pages/Reviews/components/LoadError.tsx";
-import { ReviewsFeed } from "@/pages/Reviews/components/ReviewsFeed.tsx";
+import type { ReviewFilterValue } from "@/types/review";
+import { useReviews } from "@/hooks/useReviews";
+import { ReviewsSkeleton } from "@/pages/Reviews/components/ReviewsSkeleton";
+import { LoadError } from "@/pages/Reviews/components/LoadError";
+import { ReviewsFeed } from "@/pages/Reviews/components/ReviewsFeed";
 
 type ReviewsListProps = {
     filter: ReviewFilterValue;

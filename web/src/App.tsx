@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router";
 import { MainLayout } from "./layouts";
-import { Contact, Gallery, Home, Materials, Reviews } from "@/pages";
+import { Contact, Gallery, Home, Materials, Reviews, AdminReviews } from "@/pages";
 
 function App() {
     return (
@@ -12,6 +12,7 @@ function App() {
                 <Route path="reviews" element={<Reviews />} />
                 <Route path="contact" element={<Contact />} />
             </Route>
+            <Route path="/admin/reviews" element={<AdminReviews />} />
         </Routes>
     );
 }

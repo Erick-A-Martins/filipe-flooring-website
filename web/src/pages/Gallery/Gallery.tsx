@@ -1,5 +1,5 @@
-import { ProjectGallery } from "@/pages/Gallery/components/ProjectGallery.tsx";
-import { projects } from "@/data/projects.ts";
+import { ProjectGallery } from "@/pages/Gallery/components";
+import { projects } from "@/data/projects";
 import { SectionHeader } from "@/components";
 
 export default function Gallery() {

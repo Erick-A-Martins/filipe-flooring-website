@@ -1,9 +1,9 @@
-import type { Rating, ReviewStats } from "@/types/review.ts";
-import { Button } from "@/components/ui/button.tsx";
+import type { Rating, ReviewStats } from "@/types/review";
+import { Button } from "@/components/ui/button";
 import { LuPenLine } from "react-icons/lu";
-import { StarRating } from "@/pages/Reviews/components/StarRating.tsx";
+import { StarRating } from "@/pages/Reviews/components/StarRating";
 import { FaStar } from "react-icons/fa";
-import { reviewHighlights } from "@/data/reviewHighlights.ts";
+import { reviewHighlights } from "@/data/reviewHighlights";
 
 const RATINGS: Rating[] = [5, 4, 3, 2, 1];
 

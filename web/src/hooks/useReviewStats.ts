@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { ReviewStats } from "@/types/review.ts";
-import { fetchStats } from "@/api/reviews.ts";
+import type { ReviewStats } from "@/types/review";
+import { fetchStats } from "@/api/reviews";
 
 type Status = "loading" | "ready" | "error";
 

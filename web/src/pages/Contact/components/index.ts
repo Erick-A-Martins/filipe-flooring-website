@@ -1,3 +1,3 @@
-export { ContactMethods } from "./ContactMethods.tsx";
+export { ContactMethods } from "./ContactMethods";
 export { ContactForm } from "./ContactForm";
-export { ContactCard } from "./ContactCard.tsx";
+export { ContactCard } from "./ContactCard";

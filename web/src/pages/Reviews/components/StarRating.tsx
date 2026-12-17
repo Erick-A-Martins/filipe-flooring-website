@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils.ts";
+import { cn } from "@/lib/utils";
 import { FaStar } from "react-icons/fa";
 
 type StarRatingProps = {

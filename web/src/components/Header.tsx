@@ -1,12 +1,11 @@
 import { NavLink } from "react-router";
-import logo from "@/assets/images/logo.webp";
-import logoV2 from "@/assets/images/logo-v2.webp";
-import { Button } from "@/components/ui/button.tsx";
+import { logo, logo_v2 } from "@/assets/images";
+import { Button } from "@/components/ui/button";
 import { LuMenu } from "react-icons/lu";
 import { useState } from "react";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet.tsx";
-import { cn } from "@/lib/utils.ts";
-import { ContactButton } from "@/components/ContactButton.tsx";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { ContactButton } from "@/components/ContactButton";
 
 const links = [
     { to: "/", label: "Home" },
@@ -87,7 +86,7 @@ export function Header() {
             </Sheet>
 
             <NavLink to="/" className="flex justify-center items-center gap-4 lg:hidden" aria-label="Filipe Flooring, home">
-                <img src={logoV2} alt="Logo image" className="h-12 w-auto md:h-14"/>
+                <img src={logo_v2} alt="Logo image" className="h-12 w-auto md:h-14"/>
                 <div>
                     <span className="block text-3xl lg:text-4xl font-semibold">
                         FILIPE

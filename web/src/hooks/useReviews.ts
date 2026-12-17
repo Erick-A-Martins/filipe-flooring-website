@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Review, ReviewFilterValue } from "@/types/review";
-import { fetchReviews } from "@/api/reviews.ts";
+import { fetchReviews } from "@/api/reviews";
 
 const PAGE_SIZE = 6;
 

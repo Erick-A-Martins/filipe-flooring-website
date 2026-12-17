@@ -1,4 +1,4 @@
-import { reviewHighlights } from "@/data/reviewHighlights.ts";
+import { reviewHighlights } from "@/data/reviewHighlights";
 
 export function HighlightBadges() {
     return (

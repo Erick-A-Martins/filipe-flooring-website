@@ -1,5 +1,5 @@
-import { ContactCard } from "@/pages/Contact/components/ContactCard.tsx";
-import { contacts } from "@/pages/Contact/data.ts";
+import { ContactCard } from "@/pages/Contact/components/ContactCard";
+import { contacts } from "@/pages/Contact/data";
 
 export function ContactMethods() {
     return (

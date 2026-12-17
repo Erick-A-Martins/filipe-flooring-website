@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button";
 import { LuArrowRight, LuCalendarCheck } from "react-icons/lu";
 import { Link } from "react-router";
 

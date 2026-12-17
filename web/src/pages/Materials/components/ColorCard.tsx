@@ -1,4 +1,4 @@
-import { type LvpColor, toneInfo } from "@/data/lvpColors.ts";
+import { type LvpColor, toneInfo } from "@/data/lvpColors";
 
 type ColorCardProps = {
     color: LvpColor,

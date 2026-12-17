@@ -1,4 +1,4 @@
-import type { Review, ReviewStats } from "@/types/review.ts";
+import type { Review, ReviewStats } from "@/types/review";
 
 export const reviewStats: ReviewStats = {
     average: 4.9,

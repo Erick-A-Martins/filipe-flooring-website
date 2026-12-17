@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils.ts";
+import { cn } from "@/lib/utils";
 import type { IconType } from "react-icons";
 
 type BenefitItemProps = {

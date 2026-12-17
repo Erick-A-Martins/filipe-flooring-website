@@ -1,17 +1,18 @@
 import { SectionHeader } from "@/components";
-import { Button } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button";
 import { LuPenLine } from "react-icons/lu";
-import { RatingSummary } from "@/pages/Reviews/components/RatingSummary.tsx";
-import { HighlightBadges } from "@/pages/Reviews/components/HighlightBadges.tsx";
-import { ReviewFilters } from "@/pages/Reviews/components/ReviewFilters.tsx";
-import { buildFilters } from "@/lib/reviews.ts";
-import { useReviewStats } from "@/hooks/useReviewStats.ts";
+import { buildFilters } from "@/lib/reviews";
+import { useReviewStats } from "@/hooks/useReviewStats";
 import { useState } from "react";
-import type { ReviewFilterValue } from "@/types/review.ts";
-import { LoadError } from "@/pages/Reviews/components/LoadError.tsx";
-import { ReviewsSkeleton } from "@/pages/Reviews/components/ReviewsSkeleton.tsx";
-import { ReviewsList } from "@/pages/Reviews/components/ReviewsList.tsx";
-import { ReviewForm } from "@/pages/Reviews/components/ReviewForm.tsx";
+import type { ReviewFilterValue } from "@/types/review";
+import {
+    HighlightBadges,
+    LoadError,
+    RatingSummary,
+    ReviewFilters, ReviewForm,
+    ReviewsList,
+    ReviewsSkeleton
+} from "@/pages/Reviews/components";
 
 export default function Reviews() {
     const { stats, status, retry } = useReviewStats();

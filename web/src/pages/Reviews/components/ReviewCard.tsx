@@ -1,5 +1,5 @@
-import type { Review } from "@/types/review.ts";
-import { StarRating } from "@/pages/Reviews/components/StarRating.tsx";
+import type { Review } from "@/types/review";
+import { StarRating } from "@/pages/Reviews/components/StarRating";
 import { FaQuoteRight } from "react-icons/fa";
 
 export function ReviewCard({ review }: { review: Review }) {

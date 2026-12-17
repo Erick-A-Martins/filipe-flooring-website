@@ -1,7 +1,7 @@
 import { SectionHeader } from "@/components";
-import { LvpCta } from "@/pages/Materials/components/LvpCta.tsx";
-import { BenefitItem } from "@/pages/Materials/components/BenefitItem.tsx";
-import { lvpBenefits } from "@/pages/Materials/data.ts";
+import { LvpCta } from "@/pages/Materials/components/LvpCta";
+import { BenefitItem } from "@/pages/Materials/components/BenefitItem";
+import { lvpBenefits } from "@/pages/Materials/data";
 
 export function WhyChooseLvp() {
     return (

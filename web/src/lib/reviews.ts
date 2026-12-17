@@ -1,4 +1,4 @@
-import type { ReviewFilter, ReviewStats } from "@/types/review.ts";
+import type { ReviewFilter, ReviewStats } from "@/types/review";
 
 export function buildFilters({ total, distribution: d }: ReviewStats): ReviewFilter[] {
     return [

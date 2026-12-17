@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { NavLink } from "react-router";
 import { SectionHeader } from "@/components";

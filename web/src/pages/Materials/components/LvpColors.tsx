@@ -1,12 +1,12 @@
-import { lvpColors, type LvpTone, toneInfo } from "@/data/lvpColors.ts";
-import { useColumns } from "@/hooks/useColumns.ts";
+import { lvpColors, type LvpTone, toneInfo } from "@/data/lvpColors";
+import { useColumns } from "@/hooks/useColumns";
 import { useState } from "react";
-import { cn } from "@/lib/utils.ts";
-import { ColorCard } from "@/pages/Materials/components/ColorCard.tsx";
-import { Button } from "@/components/ui/button.tsx";
+import { cn } from "@/lib/utils";
+import { ColorCard } from "@/pages/Materials/components/ColorCard";
+import { Button } from "@/components/ui/button";
 import { LuChevronDown } from "react-icons/lu";
 import { FeaturesCard, SectionHeader } from "@/components";
-import { features } from "@/pages/Materials/data.ts";
+import { features } from "@/pages/Materials/data";
 
 const INITIAL_ROWS = 3;
 const STEP_ROWS = 3;

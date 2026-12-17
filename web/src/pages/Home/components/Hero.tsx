@@ -1,6 +1,6 @@
 import { heroImage } from "@/assets/images";
 import { FaRegCheckCircle } from "react-icons/fa";
-import { Button } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button";
 import { GrGallery } from "react-icons/gr";
 import { ContactButton } from "@/components";
 import type { ReactNode } from "react";

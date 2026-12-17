@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaStar } from "react-icons/fa";
-import { cn } from "@/lib/utils.ts";
+import { cn } from "@/lib/utils";
 
 type StarPickerProps = {
     value: number;

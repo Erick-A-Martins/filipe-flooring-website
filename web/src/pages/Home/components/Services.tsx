@@ -1,6 +1,6 @@
-import { ServiceCard } from "@/pages/Home/components/ServiceCard.tsx";
+import { ServiceCard } from "@/pages/Home/components/ServiceCard";
 import { SectionHeader } from "@/components";
-import { services } from "@/pages/Home/data.ts";
+import { services } from "@/pages/Home/data";
 
 export function Services() {
     return(
