@@ -9,7 +9,7 @@ const RATINGS: Rating[] = [5, 4, 3, 2, 1];
 
 type RatingSummaryProps = {
     stats: ReviewStats;
-    onLeaveReview?: () => void;
+    onLeaveReview: () => void;
 };
 
 export function RatingSummary({ stats, onLeaveReview }: RatingSummaryProps) {

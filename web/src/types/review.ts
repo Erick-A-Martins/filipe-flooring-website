@@ -22,3 +22,8 @@ export type ReviewFilter = {
     star?: boolean;
     count: number;
 };
+
+export type ReviewsPage = {
+    items: Review[];
+    nextCursor: string | null;
+}

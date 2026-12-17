@@ -1,0 +1,232 @@
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle
+} from "@/components/ui/dialog.tsx";
+import { useState } from "react";
+import type { SubmitEvent } from "react";
+import { submitReview } from "@/api/reviews.ts";
+import { Button } from "@/components/ui/button.tsx";
+import { BiCheckCircle } from "react-icons/bi";
+import { z } from "zod";
+import { Label } from "@/components/ui/label.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Textarea } from "@/components/ui/textarea.tsx";
+import { TbLoader2 } from "react-icons/tb";
+import { StarPicker } from "@/pages/Reviews/components/StarPicker.tsx";
+
+const NAME_MIN = 2;
+const NAME_MAX = 60;
+const TEXT_MIN = 10;
+const TEXT_MAX = 1000;
+
+type Field = "name" | "rating" | "text";
+type Errors = Partial<Record<Field | "form", string>>;
+
+type ReviewFormProps = {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}
+
+const reviewSchema = z.object({
+    name: z.string().trim().min(NAME_MIN, "Please enter your name.").max(NAME_MAX),
+    rating: z.number().int().min(1, "Please choose a rating.").max(5),
+    text: z.string().trim().min(TEXT_MIN, `Please write at least ${TEXT_MIN} characters.`).max(TEXT_MAX),
+});
+
+export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
+    const [name, setName] = useState("");
+    const [rating, setRating] = useState(0);
+    const [text, setText] = useState("");
+    const [errors, setErrors] = useState<Errors>({});
+    const [submitting, setSubmitting] = useState(false);
+    const [done, setDone] = useState(false);
+
+    function reset() {
+        setName("");
+        setRating(0);
+        setText("");
+        setErrors({});
+        setDone(false);
+    }
+
+    function handleOpenChange(next: boolean) {
+        if (!next && submitting) return;
+        onOpenChange(next);
+        if (!next) setTimeout(reset, 200);
+    }
+
+    function clearError(field: Field) {
+        setErrors((prev) =>
+            ({ ...prev, [field]:undefined, form: undefined })
+        );
+    }
+
+    async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        const result = reviewSchema.safeParse({ name, rating, text });
+
+        if (!result.success) {
+            const f = z.flattenError(result.error).fieldErrors;
+            setErrors({ name: f.name?.[0], rating: f.rating?.[0], text: f.text?.[0] });
+            return;
+        }
+
+        setSubmitting(true);
+
+        try {
+            await submitReview({ name: name.trim(), rating, text: text.trim() });
+            setDone(true);
+        } catch {
+            setErrors({ form: 'Something went wrong. Please try again in a moment.' });
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
+    return (
+        <Dialog open={open} onOpenChange={handleOpenChange}>
+            <DialogContent className="w-[calc(100vw-2rem)] min-w-0 max-w-lg">
+                {done ? (
+                    <div className="flex flex-col items-center gap-4 py-4 text-center">
+                        <span className="grid size-14 place-items-center rounded-full bg-[#E6F6D3] text-[#0A5E20]">
+                            <BiCheckCircle className="size-8" aria-hidden />
+                        </span>
+
+                        <DialogHeader className="items-center text-center sm:text-center">
+                            <DialogTitle className="text-2xl text-[#0A3D17]">Thank you!</DialogTitle>
+                            <DialogDescription className="text-base">
+                                Your review was submitted and will be listed on this page after our
+                                team reviews it.
+                            </DialogDescription>
+                        </DialogHeader>
+
+                        <Button
+                            onClick={() => handleOpenChange(false)}
+                            className="bg-[#0A5E20] hover:bg-[#0A4D1C]"
+                        >
+                            Close
+                        </Button>
+                    </div>
+                ) : (
+                    <>
+                        <DialogHeader>
+                            <DialogTitle className="text-2xl text-[#0A3D17]">
+                                Share your experience
+                            </DialogTitle>
+                            <DialogDescription>
+                                Your review helps other homeowners choose with confidence. It will
+                                appear on the page after a quick review by our team.
+                            </DialogDescription>
+                        </DialogHeader>
+
+                        <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-5">
+                            {/*nome*/}
+                            <div className="min-w-0 space-y-2">
+                                <Label htmlFor="review-name">Your name</Label>
+                                <Input
+                                    id="review-name"
+                                    value={name}
+                                    maxLength={NAME_MAX}
+                                    placeholder="e.g. Maria S."
+                                    autoComplete="name"
+                                    aria-invalid={!!errors.name}
+                                    aria-describedby={errors.name ? "review-name-error" : undefined}
+                                    onChange={(e) => {
+                                        setName(e.target.value);
+                                        clearError("name");
+                                    }}
+                                    className="block w-full min-w-0 max-w-full"
+                                />
+                                {errors.name && (
+                                    <p id="review-name-error" role="alert" className="text-sm text-destructive">
+                                        {errors.name}
+                                    </p>
+                                )}
+                            </div>
+
+                            {/*estrelas*/}
+                            <div className="min-w-0 space-y-2">
+                                <Label id="review-rating-label">Your rating</Label>
+                                <StarPicker
+                                    value={rating}
+                                    labelledBy="review-rating-label"
+                                    onChange={(n) => {
+                                        setRating(n);
+                                        clearError("rating");
+                                    }}
+                                />
+                                {errors.rating && (
+                                    <p role="alert" className="text-sm text-destructive">
+                                        {errors.rating}
+                                    </p>
+                                )}
+                            </div>
+
+                            {/*comentario*/}
+                            <div className="min-w-0 space-y-2">
+                                <Label htmlFor="review-text">Your comment</Label>
+                                <Textarea
+                                    id="review-text"
+                                    value={text}
+                                    maxLength={TEXT_MAX}
+                                    rows={5}
+                                    placeholder="Tell us about your project..."
+                                    aria-invalid={!!errors.text}
+                                    aria-describedby={errors.text ? "review-text-error" : undefined}
+                                    onChange={(e) => {
+                                        setText(e.target.value);
+                                        clearError("text");
+                                    }}
+                                    className="block w-full min-w-0 max-w-full resize-y"
+                                />
+
+                                <div className="flex items-start justify-between gap-4">
+                                    {errors.text ? (
+                                        <p id="review-text-error" role="alert" className="text-sm text-destructive">
+                                            {errors.text}
+                                        </p>
+                                    ) : (
+                                        <span />
+                                    )}
+                                    <span className="text-xs text-gray-muted-200 tabular-nums">
+                                        {text.length}/{TEXT_MAX}
+                                    </span>
+                                </div>
+                            </div>
+
+                            {errors.form && (
+                                <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+                                    {errors.form}
+                                </p>
+                            )}
+
+                            <DialogFooter className="gap-2">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    disabled={submitting}
+                                    onClick={() => handleOpenChange(false)}
+                                >
+                                    Cancel
+                                </Button>
+
+                                <Button
+                                    type="submit"
+                                    disabled={submitting}
+                                    className="bg-[#0A5E20] hover:bg-[#0A4D1C]"
+                                >
+                                    {submitting && <TbLoader2 className="animate-spin" aria-hidden />}
+                                    Submit review
+                                </Button>
+                            </DialogFooter>
+                        </form>
+                    </>
+                )}
+            </DialogContent>
+        </Dialog>
+    );
+}
