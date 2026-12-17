@@ -25,7 +25,7 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>
 
-const ENDPOINT = "https://formspree.io/f/SEU_ID_AQUI";
+const ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
 export function ContactForm() {
 

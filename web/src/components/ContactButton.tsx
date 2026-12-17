@@ -3,8 +3,8 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 import { useMediaQuery } from "react-responsive";
 import { NavLink } from "react-router";
 
-const phone = "+5561998396923";
-const message = "Mega ultra mensagem de teste.";
+const phone = "+14044828112";
+const message = "Hi, I'd like to request a free flooring estimate.";
 
 export function ContactButton() {
     const isMobile = useMediaQuery({ maxWidth: 1023 });
@@ -15,17 +15,16 @@ export function ContactButton() {
             className="cursor-pointer shadow-md shadow-brand-700" size="lg"
             nativeButton={false}
         >
-            Get a Free Estimate
+            Text Us for a Free Estimate
             <FaLongArrowAltRight/>
         </Button>
     ) : (
-        <NavLink to="/contact">
-            <Button
-                className="cursor-pointer shadow-md shadow-brand-700" size="lg"
-            >
-                Get a Free Estimate
-                <FaLongArrowAltRight/>
-            </Button>
-        </NavLink>
+        <Button
+            className="cursor-pointer shadow-md shadow-brand-700" size="lg"
+            render={<NavLink to="/contact"/>}
+        >
+            Request a Free Estimate
+            <FaLongArrowAltRight/>
+        </Button>
     );
 }

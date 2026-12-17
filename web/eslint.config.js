@@ -6,17 +6,34 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
-    languageOptions: {
-      globals: globals.browser,
+    globalIgnores(['dist']),
+    {
+        files: ['**/*.{ts,tsx}'],
+        extends: [
+            js.configs.recommended,
+            tseslint.configs.recommended,
+            reactHooks.configs.flat.recommended,
+            reactRefresh.configs.vite,
+        ],
+        languageOptions: {
+            globals: globals.browser,
+        },
     },
-  },
-])
+
+    // Exceções para regras que acusam os componentes shadcn usados
+    {
+        files: [
+            'src/components/ui/button.tsx',
+            'src/components/ui/carousel.tsx',
+        ],
+        rules: {
+            'react-refresh/only-export-components': 'off',
+        },
+    },
+    {
+        files: ['src/components/ui/carousel.tsx'],
+        rules: {
+            'react-hooks/set-state-in-effect': 'off',
+        },
+    },
+]);

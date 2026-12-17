@@ -56,14 +56,14 @@ export function Hero({ label, children, description }: HeroProps) {
                 <div className="flex flex-wrap gap-4 items-center justify-center md:justify-start">
                     <ContactButton/>
 
-                    <NavLink to="/gallery">
-                        <Button
-                            className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent"
-                            size="lg">
-                            <GrGallery/>
-                            View Our Work
-                        </Button>
-                    </NavLink>
+                    <Button
+                        className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent"
+                        size="lg"
+                        render={<NavLink to="/gallery"/>}
+                    >
+                        <GrGallery/>
+                        View Our Work
+                    </Button>
                 </div>
 
             </div>

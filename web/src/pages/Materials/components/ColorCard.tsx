@@ -6,9 +6,7 @@ type ColorCardProps = {
 
 export function ColorCard({ color }: ColorCardProps) {
     return (
-        <button
-            type="button"
-            aria-haspopup="dialog"
+        <div
             className="group overflow-hidden rounded-2xl border bg-white text-left shadow-md transition duration-200
                 hover:-translate-y-1 hover:border-primary hover:shadow-lg
                 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
@@ -39,6 +37,6 @@ export function ColorCard({ color }: ColorCardProps) {
                     style={{ background: toneInfo[color.tone].dot }}
                 />
             </div>
-        </button>
+        </div>
     );
 }
