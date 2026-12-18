@@ -8,9 +8,10 @@ type BulkActionBarProps = {
     onToggleAll: (checked: boolean) => void;
     onApprove?: () => void;
     onReject?: () => void;
+    busy?: boolean;
 };
 
-export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, onReject }: BulkActionBarProps) {
+export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, onReject, busy = false }: BulkActionBarProps) {
     if (selectedCount === 0 ) return null;
 
     return (
@@ -29,7 +30,11 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
             <p aria-live="polite" className="font-medium">{selectedCount} selected</p>
 
             <div className="ml-auto flex gap-3">
-                <Button className="bg-lime-400 text-brand-900 hover:bg-lime-300" onClick={onApprove}>
+                <Button
+                    className="bg-lime-400 text-brand-900 hover:bg-lime-300"
+                    onClick={onApprove}
+                    disabled={busy}
+                >
                     <LuCheck /> Approve selected
                 </Button>
 
@@ -37,6 +42,7 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
                     variant="outline"
                     className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
                     onClick={onReject}
+                    disabled={busy}
                 >
                     <LuX /> Reject selected
                 </Button>

@@ -1,10 +1,21 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { zValidator } from "@hono/zod-validator";
-import { createReviewBody, listQuery } from "./schemas";
-import { BadCursorError, createReview, getStats, listReviews } from "./db/reviews";
-
-// export const app = new Hono();
+import { actionBody, adminListQuery, bulkBody, createReviewBody, listQuery } from "./schemas";
+import {
+    BadCursorError,
+    createReview,
+    getStats,
+    listReviews,
+} from "./db/reviews";
+import { requireAdmin } from "./auth";
+import {
+    getAdminStats,
+    InvalidTransitionError,
+    listByStatus,
+    moderateReview,
+    ReviewNotFoundError
+} from "./db/moderation";
 
 type ReviewService = {
     listReviews: typeof listReviews;
@@ -14,9 +25,51 @@ type ReviewService = {
 
 export function createApp(service: ReviewService = { listReviews, getStats, createReview },) {
     const app = new Hono();
+    const admin = new Hono();
 
-    app.use("*", cors({ origin: process.env.ALLOWED_ORIGIN ?? "http://localhost:5173" }));
+    app.use("*", cors({
+        origin: process.env.ALLOWED_ORIGIN ?? "http://localhost:5173",
+        allowMethods: ["GET", "POST", "PATCH", "OPTIONS"],
+        allowHeaders: ["Content-Type", "Authorization"],
+    }));
 
+    // rotas de admin
+    admin.use("*", requireAdmin);
+
+    admin.get("/stats", async (c) => c.json(await getAdminStats()));
+
+    admin.get("/reviews", zValidator("query", adminListQuery), async (c) =>
+        c.json(await listByStatus(c.req.valid("query"))),
+    );
+
+    admin.patch("/reviews/:id", zValidator("json", actionBody), async (c) => {
+        await moderateReview(c.req.param("id"), c.req.valid("json").action);
+        return c.body(null, 204);
+    });
+
+    admin.post("/reviews/bulk", zValidator("json", bulkBody), async (c) => {
+        const { action, ids } = c.req.valid("json");
+        const results: { id: string; ok: boolean; error?: string }[] = [];
+
+        for (const id of ids) {
+            try {
+                await moderateReview(id, action);
+                results.push({ id, ok: true });
+            } catch (err) {
+                if (err instanceof ReviewNotFoundError || err instanceof InvalidTransitionError) {
+                    results.push({ id, ok: false, error: err.message });
+                } else {
+                    throw err;
+                }
+            }
+        }
+
+        return c.json({ results });
+    });
+
+    app.route("/admin", admin);
+
+    // rotas de usuarios comuns
     app.get("/health", (c) => c.json({ ok: true }));
 
     app.get("/reviews/stats", async (c) => c.json(await service.getStats()));
@@ -31,6 +84,8 @@ export function createApp(service: ReviewService = { listReviews, getStats, crea
     });
 
     app.onError((err, c) => {
+        if (err instanceof ReviewNotFoundError) return c.json({ error: err.message }, 404);
+        if (err instanceof InvalidTransitionError) return c.json({ error: err.message }, 409);
         if (err instanceof BadCursorError || err.name === "ValidationException") {
             return c.json({ error: "Invalid request" }, 400);
         }

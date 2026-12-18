@@ -3,7 +3,10 @@ import type { Review } from "@/types/review";
 export type ModerationStatus = "pending" | "approved" | "rejected";
 export type ModerationAction = "approve" | "reject" | "restore";
 
-export type AdminReview = Review & { status: ModerationStatus };
+export type AdminReview = Review & {
+    status: ModerationStatus;
+    expiresAt?: number | undefined;
+};
 
 export type AdminStats = {
     pending: number;
@@ -13,3 +16,5 @@ export type AdminStats = {
 }
 
 export type AuthStatus = "loading" | "signedOut" | "forbidden" | "signedIn";
+export type AdminReviewsPage = { items: AdminReview[]; nexCursor: string | null };
+export type BulkResult = { id: string; ok: boolean; error?: string | undefined };

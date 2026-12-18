@@ -3,7 +3,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { StarRating } from "@/pages/Reviews/components";
 import { StatusBadge } from "@/pages/AdminReviews/components/StatusBadge";
-import { timeAgo } from "@/lib/time";
+import { expiresIn, timeAgo } from "@/lib/time";
 import { Button } from "@/components/ui/button";
 import { LuCheck, LuRotateCcw, LuX } from "react-icons/lu";
 
@@ -17,24 +17,28 @@ type ModerationCardProps = {
     review: AdminReview;
     selectable?: boolean;
     selected?: boolean;
+    busy?: boolean;
     onSelect?: (checked: boolean) => void;
     onAction?: (action: ModerationAction, id: string) => void;
 };
 
-export function ModerationCard({ review, selectable = false, selected = false, onSelect, onAction }: ModerationCardProps) {
+export function ModerationCard({ review, selectable = false, selected = false, onSelect, onAction, busy = false }: ModerationCardProps) {
     const { id, name, rating, text, createdAt, status } = review;
 
     return (
         <article
+            aria-busy={busy}
             className={cn(
                 "flex flex-col gap-4 rounded-2xl border-l-4 bg-white p-4 shadow-sm ring-1 ring-black/5 md:flex-row md:items-start md:gap-4 md:p-5",
                 accent[status],
                 selected && "bg-lime-50/70 ring-primary/30",
+                busy && 'opacity-60',
             )}
         >
             {selectable && (
                 <Checkbox
                     checked={selected}
+                    disabled={busy}
                     onCheckedChange={(checked) => onSelect?.(checked === true)}
                     aria-label={`Select review by ${name}`}
                     className="mt-1 hidden md:flex"
@@ -52,6 +56,10 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                 </div>
 
                 <p className="mt-2 leading-relaxed text-gray-muted-200/80">{text}</p>
+
+                {status === "rejected" && review.expiresAt !== undefined && (
+                    <p className="mt-2 text-sm text-gray-muted-200">{expiresIn(review.expiresAt)}</p>
+                )}
             </div>
 
             <div className="flex flex-col gap-3 md:items-end">
@@ -62,13 +70,18 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                 <div className="grid grid-cols-2 gap-3 md:flex">
                     {status === "pending" && (
                         <>
-                            <Button className="h-11 md:h-10" onClick={() => onAction?.("approve", id)}>
+                            <Button
+                                className="h-11 md:h-10"
+                                onClick={() => onAction?.("approve", id)}
+                                disabled={busy}
+                            >
                                 <LuCheck /> Approve
                             </Button>
                             <Button
                                 variant="outline"
                                 className="h-11 border-destructive/30 text-destructive hover:bg-destructive/5 hover:text-destructive md:h-10"
                                 onClick={() => onAction?.("reject", id)}
+                                disabled={busy}
                             >
                                 <LuX /> Reject
                             </Button>
@@ -80,6 +93,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                             variant="outline"
                             className="col-span-2 h-11 border-destructive/30 text-destructive hover:bg-destructive/5 hover:text-destructive md:col-span-1 md:h-10"
                             onClick={() => onAction?.("reject", id)}
+                            disabled={busy}
                         >
                             <LuX /> Hide from site
                         </Button>
@@ -90,6 +104,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                             variant="outline"
                             className="col-span-2 h-11 md:col-span-1 md:h-10"
                             onClick={() => onAction?.("restore", id)}
+                            disabled={busy}
                         >
                             <LuRotateCcw /> Restore
                         </Button>

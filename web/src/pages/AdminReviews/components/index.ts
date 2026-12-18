@@ -7,3 +7,4 @@ export { ModerationList } from "./ModerationList";
 export { StatCards } from "./StatCards";
 export { StatusBadge } from "./StatusBadge";
 export { StatusTabs } from "./StatusTabs";
+export { ActionError } from "./ActionError";

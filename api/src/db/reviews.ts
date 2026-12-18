@@ -1,5 +1,5 @@
 import { db, TABLE } from "./client";
-import { GetCommand, PutCommand, QueryCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { randomUUID } from "node:crypto";
 import type { ListQuery } from "../schemas";
 
@@ -8,12 +8,12 @@ export type ReviewFilter = ListQuery["filter"];
 
 export class BadCursorError extends Error {}
 
-const groupOf = (rating: Rating) => (rating <= 2 ? "low" : String(rating));
+export const groupOf = (rating: Rating) => (rating <= 2 ? "low" : String(rating));
 
-const encodeCursor = (key: Record<string, unknown>) =>
+export const encodeCursor = (key: Record<string, unknown>) =>
     Buffer.from(JSON.stringify(key)).toString("base64url");
 
-function decodeCursor(cursor?: string) {
+export function decodeCursor(cursor?: string) {
     if (!cursor) return undefined;
 
     try {
@@ -93,45 +93,4 @@ export async function createReview(
     );
 
     return id;
-}
-
-// aprova uma review: muda o status para APPROVED e atualiza estatísticas
-export async function approveReview(id: string) {
-    const { Item } = await db.send(new GetCommand({ TableName: TABLE, Key: { pk: `REVIEW#${id}` } }));
-
-    if (!Item || Item.status !== "PENDING") throw new Error("Review not found or not pending");
-
-    const rating = Item.rating as Rating;
-
-    await db.send(
-        new TransactWriteCommand({
-            TransactItems: [
-                {
-                    Update: {
-                        TableName: TABLE,
-                        Key: { pk: `REVIEW#${id}` },
-                        UpdateExpression: "SET #s = :approved, gsi1pk = :g1, gsi2pk = :g2, gsi2sk = :sk",
-                        ConditionExpression: "#s = :pending",
-                        ExpressionAttributeNames: { "#s": "status" },
-                        ExpressionAttributeValues: {
-                            ":approved": "APPROVED",
-                            ":pending": "PENDING",
-                            ":g1": "STATUS#APPROVED",
-                            ":g2": `GROUP#${groupOf(rating)}`,
-                            ":sk": Item.gsi1sk,
-                        },
-                    },
-                },
-                {
-                    Update: {
-                        TableName: TABLE,
-                        Key: { pk: "STATS" },
-                        UpdateExpression: "ADD #total :one, #sum :rating, #count :one",
-                        ExpressionAttributeNames: { "#total": "total", "#sum": "sum", "#count": `c${rating}` },
-                        ExpressionAttributeValues: { ":one": 1, ":rating": rating },
-                    },
-                },
-            ],
-        }),
-    )
 }

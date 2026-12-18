@@ -13,3 +13,18 @@ export const createReviewBody = z.object({
     rating: z.number().int().min(1).max(5),
     text: z.string().trim().min(10).max(1000),
 });
+
+export const adminListQuery = z.object({
+    status: z.enum(["pending", "approved", "rejected"]),
+    limit: z.coerce.number().int().min(1).max(50).default(50),
+    cursor: z.string().max(1000).optional(),
+});
+
+export const actionBody = z.object({
+    action: z.enum(["approve", "reject", "restore"])
+});
+
+export const bulkBody = z.object({
+    action: z.enum(["approve", "reject"]),
+    ids: z.array(z.string().min(1).max(64)).min(1).max(25),
+});
