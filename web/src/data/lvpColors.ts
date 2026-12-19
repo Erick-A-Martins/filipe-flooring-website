@@ -67,6 +67,10 @@ const sources: ColorSource[] = [
     { name: "Cappacan", tone: "light" },
     { name: "Canyon Belgrad", tone: "gray" },
     { name: "Slate Oak", tone: "gray" },
+
+    { name: "Golden Beach", tone: "light" },
+    { name: "Danbury Beach", tone: "gray" },
+    { name: "Nightfall", tone: "gray" },
 ];
 
 const slugify = (name: string) =>

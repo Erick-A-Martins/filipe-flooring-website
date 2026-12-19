@@ -41,7 +41,7 @@ export function Footer() {
                             <span className="flex bg-wood w-[20px] h-[3px] rounded-full"></span>
                         </div>
                         <nav className="flex flex-col gap-3" aria-label="Main navigation">
-                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/gallery">Gallery</NavLink>
+                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-work">Our Work</NavLink>
                             <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-lvp-colors">Our LVP Colors</NavLink>
                             <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/reviews">Reviews</NavLink>
                             <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/contact">Contact</NavLink>

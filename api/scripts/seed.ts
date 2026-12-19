@@ -1,4 +1,5 @@
 import { createReview } from "../src/db/reviews";
+import { moderateReview } from "../src/db/moderation";
 
 // seed inicial
 const reviews = [
@@ -71,8 +72,9 @@ const reviews = [
 ]
 
 for (const { name, rating, date, text } of reviews) {
-    const createdAt = new Date(`${date}T12:00:00Z`).toISOString()
-    const id = await createReview({ name, rating, text }, createdAt)
+    const createdAt = new Date(`${date}T12:00:00Z`).toISOString();
+    const id = await createReview({ name, rating, text }, createdAt);
+    await moderateReview(id, "approve");
 }
 
 console.log(`Seeded ${reviews.length} reviews`)

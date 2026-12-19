@@ -9,7 +9,7 @@ import { ContactButton } from "@/components/ContactButton";
 
 const links = [
     { to: "/", label: "Home" },
-    { to: "/gallery", label: "Gallery" },
+    { to: "/our-work", label: "Our Work" },
     { to: "/our-lvp-colors", label: "Our LVP Colors" },
     { to: "/reviews", label: "Reviews" },
     { to: "/contact", label: "Contact" },

@@ -7,7 +7,7 @@ function App() {
         <Routes>
             <Route element={<MainLayout />}>
                 <Route index element={<Home />} />
-                <Route path="gallery" element={<Gallery />} />
+                <Route path="our-work" element={<Gallery />} />
                 <Route path="our-lvp-colors" element={<Materials />} />
                 <Route path="reviews" element={<Reviews />} />
                 <Route path="contact" element={<Contact />} />
