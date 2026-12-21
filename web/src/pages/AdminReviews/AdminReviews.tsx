@@ -1,6 +1,5 @@
 import type { AdminStats, ModerationAction, ModerationStatus } from "@/types/moderation";
 import { useState } from "react";
-// import { adminReviews, adminStats } from "@/pages/AdminReviews/data/adminReviews.mock";
 import {
     ActionError,
     AdminGate,
@@ -15,9 +14,6 @@ import { useAdminReviews } from "@/pages/AdminReviews/hooks/useAdminReviews.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { useAdminAuth } from "@/auth/useAdminAuth.ts";
 
-// const MOCK_AUTH: AuthStatus = "signedIn";
-// const MOCK_EMAIL = "admin@example.com";
-
 const emptyStats: AdminStats = { pending: 0, approved: 0, rejected: 0, average: 0 };
 
 function AdminPanel({ token, email, onSignOut }: { token: string; email: string; onSignOut: () => void }) {
@@ -30,6 +26,9 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
     const bulkBusy = [...selected].some((id) => list.busyIds.has(id));
 
     function changeTab(next: ModerationStatus) {
+        if (next === tab) return;
+
+        list.beginTabLoad();
         setTab(next);
         setSelected(new Set());
     }
@@ -123,21 +122,6 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
 
 export default function AdminReviews() {
     const auth = useAdminAuth();
-
-    // function changeTab(next: ModerationStatus) {
-    //     setTab(next);
-    //     setSelected(new Set());
-    // }
-    //
-    // function select(id: string, checked: boolean) {
-    //     setSelected((prev) => {
-    //         const next = new Set(prev);
-    //         if (checked) next.add(id);
-    //         else next.delete(id);
-    //
-    //         return next;
-    //     });
-    // }
 
     return (
         <>

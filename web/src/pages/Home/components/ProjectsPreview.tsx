@@ -32,7 +32,7 @@ export function ProjectsPreview() {
                 />
 
                 <div className="flex items-end">
-                    <NavLink to="/gallery">
+                    <NavLink to="/our-work">
                         <Button variant="outline" className="bg-white cursor-pointer border-brand-700" size="lg">
                             View More Projects
                             <FaLongArrowAltRight />
@@ -47,7 +47,7 @@ export function ProjectsPreview() {
                         key={image}
                         className="flex-1 basis-56 max-w-[300px] overflow-hidden rounded-xl shadow-md group"
                     >
-                        <NavLink to="/gallery">
+                        <NavLink to="/our-work">
                             <img
                                 src={image}
                                 alt="Flooring project"

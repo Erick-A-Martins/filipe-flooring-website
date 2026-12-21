@@ -59,7 +59,7 @@ export function Hero({ label, children, description }: HeroProps) {
                     <Button
                         className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent"
                         size="lg"
-                        render={<NavLink to="/gallery"/>}
+                        render={<NavLink to="/our-work"/>}
                     >
                         <GrGallery/>
                         View Our Work

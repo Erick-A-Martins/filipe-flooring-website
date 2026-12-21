@@ -7,7 +7,7 @@ export const services = [
         id: 1,
         icon: RxRulerSquare,
         title: "LVP Installation",
-        description: "Durable. Waterproof. Beautiful."
+        description: "Durable. Waterproof. Easy to clean, Realistic Wood Look."
     },
     {
         id: 2,

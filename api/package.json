@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/index.ts",
+    "build": "esbuild src/handler.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/handler.mjs --external:@aws-sdk/*",
+    "deploy": "npm run build && sam deploy",
     "seed": "tsx --env-file=.env scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
@@ -16,13 +18,16 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1191.0",
     "@aws-sdk/lib-dynamodb": "^3.1191.0",
+    "@hono/aws-lambda": "^1.0.3",
     "@hono/node-server": "^2.1.13",
     "@hono/zod-validator": "^0.9.1",
+    "aws-jwt-verify": "^5.2.1",
     "hono": "^5.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

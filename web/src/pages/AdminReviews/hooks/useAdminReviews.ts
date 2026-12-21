@@ -16,12 +16,22 @@ export function useAdminReviews(
     const [actionError, setActionError] = useState<string | null>(null);
     const [attempt, setAttempt] = useState(0);
 
-    const retry = useCallback(() => setAttempt((n) => n + 1), []);
+    const beginTabLoad = useCallback(() => {
+        setItems([]);
+        setCursor(null);
+        setStatus("loading");
+        setActionError(null);
+    }, []);
+
+    const retry = useCallback(() => {
+        setStatus("loading");
+        setAttempt((n) => n + 1);
+    }, []);
 
     useEffect(() => {
         const controller = new AbortController();
-        setStatus("loading");
-        setActionError(null);
+        // setStatus("loading");
+        // setActionError(null);
 
         fetchAdminReviews(token, { status: tab }, controller.signal)
             .then((page) => {
@@ -106,7 +116,7 @@ export function useAdminReviews(
 
     return {
         items, status, hasMore: cursor !== null, loadingMore, busyIds, actionError,
-        dismissError: () => setActionError(null),
+        dismissError: () => setActionError(null), beginTabLoad,
         loadMore, moderate, moderateMany, retry,
     }
 }

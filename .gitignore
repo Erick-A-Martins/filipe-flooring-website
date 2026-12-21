@@ -161,3 +161,8 @@ vite.config.ts.timestamp-*
 
 # DynamoDB Local
 docker/dynamodb/*.db*
+
+# deploy aws
+dist/
+.aws-sam/
+samconfig.toml
