@@ -98,14 +98,6 @@ npx tsx scripts/seed.ts
 
 Confirm `get-caller-identity` shows the intended AWS account before running the seed.
 
-## Environment files and version control
-
-- Commit `api/.env.example` and `web/.env.example` as templates.
-- Do not commit `api/.env`, `web/.env.local`, `web/.env.development`, `web/.env.production`, or other real `.env*` files. They are ignored by `.gitignore`.
-- Do not commit AWS access keys, secrets, or `VITE_DEV_ADMIN_TOKEN` for production. Values beginning with `VITE_` are included in the browser build and must be treated as public.
-- `api/samconfig.toml` is ignored and stays local. It contains deployment parameters, not AWS credentials. A fresh checkout should create it with `sam deploy --guided`.
-- Commit `api/template.yml`, application source files, and both `package-lock.json` files.
-
 ## Project commands
 
 | Folder | Command | Purpose |
