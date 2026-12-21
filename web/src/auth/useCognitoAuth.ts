@@ -16,43 +16,54 @@ function readGroups(value: unknown): string[] {
 export function useCognitoAuth(): AdminAuth {
     const [session, setSession] = useState<Session>(loading);
 
-    const load = useCallback(async () => {
+    const load = useCallback(async (): Promise<Session> => {
         try {
             const { tokens } = await fetchAuthSession();
+
             if (!tokens?.accessToken) {
-                setSession(signedOut);
-                return;
+                return signedOut;
             }
 
-            const groups = readGroups(tokens.accessToken.payload["cognito:groups"])
-            const isAdmin = groups.includes("admins")
+            const groups = readGroups(tokens.accessToken.payload["cognito:groups"]);
+            const isAdmin = groups.includes("admins");
 
-            setSession({
+            return {
                 status: isAdmin ? "signedIn" : "forbidden",
                 email: String(tokens.idToken?.payload.email ?? ""),
                 token: isAdmin ? tokens.accessToken.toString() : null,
-            });
+            };
         } catch {
-            setSession(signedOut);
+            return signedOut;
         }
-    }, [])
+    }, []);
 
     useEffect(() => {
-        void load();
+        let active = true;
+
+        const refresh = () => {
+            void load().then((nextSession) => {
+                if (active) {
+                    setSession(nextSession);
+                }
+            });
+        };
+
+        refresh();
 
         const stopListening = Hub.listen("auth", ({ payload }) => {
             if (["signedIn", "signedOut", "tokenRefresh", "signInWithRedirect"].includes(payload.event)) {
-                void load();
+                refresh();
             }
-        })
+        });
 
-        const timer = setInterval(() => void load(), 10 * 60 * 1000);
+        const timer = setInterval(refresh, 10 * 60 * 1000);
 
         return () => {
+            active = false;
             stopListening();
             clearInterval(timer);
-        }
-    }, [load])
+        };
+    }, [load]);
 
     const signIn = useCallback(() => {
         void signInWithRedirect();
