@@ -3,13 +3,15 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router";
-import { ScrollToTop } from "@/components";
+import { ScrollToTop, ThemeProvider } from "@/components";
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-      <BrowserRouter>
-          <ScrollToTop />
-          <App />
-      </BrowserRouter>
+      <ThemeProvider>
+          <BrowserRouter>
+              <ScrollToTop />
+              <App />
+          </BrowserRouter>
+      </ThemeProvider>
   </StrictMode>,
 )

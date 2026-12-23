@@ -20,9 +20,9 @@ type ModerationListProps = {
 export function ModerationList({ reviews, status, selectedIds, busyIds, onSelect, onAction }: ModerationListProps) {
     if (reviews.length === 0) {
         return (
-            <div className="flex flex-col items-center gap-2 rounded-2xl bg-white py-14 text-center ring-1 ring-black/5">
-                <LuCircleCheck className="size-8 text-primary" aria-hidden="true" />
-                <p className="text-gray-muted-200">{emptyMessages[status]}</p>
+            <div className="flex flex-col items-center gap-2 rounded-2xl bg-white py-14 text-center ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700">
+                <LuCircleCheck className="size-8 text-primary dark:text-wood" aria-hidden="true" />
+                <p className="text-gray-muted-200 dark:text-paper/70">{emptyMessages[status]}</p>
             </div>
         );
     }
@@ -44,7 +44,7 @@ export function ModerationList({ reviews, status, selectedIds, busyIds, onSelect
                 ))}
             </ul>
 
-            <p className="mt-4 text-sm text-gray-muted-200">
+            <p className="mt-4 text-sm text-gray-muted-200 dark:text-paper/60">
                 Approved reviews go live on the public page right away. Rejected reviews stay hidden and can be
                 restored for 30 days, then they are deleted automatically.
             </p>

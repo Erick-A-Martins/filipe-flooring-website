@@ -4,7 +4,7 @@ import { features } from "@/pages/Contact/data";
 
 export default function Contact() {
     return (
-        <main className="bg-paper pb-12">
+        <main className="bg-paper dark:bg-brand-900 pb-12">
             <section className="
                 relative z-10
                 mx-auto py-12

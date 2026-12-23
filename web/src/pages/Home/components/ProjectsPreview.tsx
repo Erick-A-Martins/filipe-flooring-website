@@ -33,7 +33,7 @@ export function ProjectsPreview() {
 
                 <div className="flex items-end">
                     <NavLink to="/our-work">
-                        <Button variant="outline" className="bg-white cursor-pointer border-brand-700" size="lg">
+                        <Button variant="outline" className="bg-white cursor-pointer border-brand-700 dark:text-brand-800 dark:hover:bg-primary dark:shadow-md dark:shadow-brand-700" size="lg">
                             View More Projects
                             <FaLongArrowAltRight />
                         </Button>

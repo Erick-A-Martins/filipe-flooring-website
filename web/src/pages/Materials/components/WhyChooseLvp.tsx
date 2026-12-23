@@ -5,7 +5,7 @@ import { lvpBenefits } from "@/pages/Materials/data";
 
 export function WhyChooseLvp() {
     return (
-        <section className="bg-white py-12 lg:py-20">
+        <section className="bg-white py-12 shadow-sm dark:bg-brand-900 dark:shadow-lg dark:shadow-brand-900/40 lg:py-20">
             <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
                 <SectionHeader title="Why Choose Our LVP?" className="flex flex-col gap-1 text-center" />
 

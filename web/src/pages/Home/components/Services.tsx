@@ -10,7 +10,7 @@ export function Services() {
             gap-10
             relative z-10
             -mt-10
-            bg-paper
+            bg-paper dark:bg-brand-800
             pt-20 pb-20 px-6 md:px-12
             [clip-path:polygon(0_40px,100%_0,100%_100%,0_100%)]"
         >

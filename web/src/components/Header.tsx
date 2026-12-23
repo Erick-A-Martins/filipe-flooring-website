@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { ContactButton } from "@/components/ContactButton";
+import { ConfigurationButton } from "@/components/ConfigurationButton.tsx";
 
 const links = [
     { to: "/", label: "Home" },
@@ -20,7 +21,7 @@ export function Header() {
     const [open, setOpen] = useState(false);
 
     return (
-        <header className="flex justify-between px-8 lg:px-16 py-4  relative z-10 bg-white shadow-lg">
+        <header className="flex justify-between px-8 lg:px-16 py-4  relative z-10 bg-card dark:bg-brand-800 shadow-lg">
 
             <NavLink className="hidden lg:flex" to="/" aria-label="Filipe Flooring, home">
                 <img src={logo} alt="Logo image" width={80} height={80}/>
@@ -35,11 +36,11 @@ export function Header() {
                         className={({ isActive }) =>
                             cn(
                                 'relative py-2 font-medium transition-colors',
-                                'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:bg-primary',
+                                'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:bg-primary dark:after:bg-wood',
                                 'after:transition-transform after:duration-300 motion-reduce:after:transition-none',
                                 isActive
-                                    ? 'text-primary after:scale-x-100'
-                                    : 'after:scale-x-0 hover:text-primary hover:after:scale-x-100',
+                                    ? 'text-primary dark:text-wood after:scale-x-100'
+                                    : 'after:scale-x-0 hover:text-primary dark:hover:text-wood hover:after:scale-x-100',
                             )
                         }
                     >
@@ -77,11 +78,6 @@ export function Header() {
                         ))}
                     </nav>
 
-                    <div className="flex justify-center items-center gap-4 px-4">
-                        {/*<div className="inline-block border rounded-full p-3 border-[#6b6b6b]">*/}
-                        {/*    <LuMoon />*/}
-                        {/*</div>*/}
-                    </div>
                 </SheetContent>
             </Sheet>
 
@@ -97,10 +93,14 @@ export function Header() {
                 </div>
             </NavLink>
 
+            <div className="flex items-center lg:hidden">
+                <ConfigurationButton />
+            </div>
+
             <div className="hidden sm:flex items-center gap-4 ">
-                {/*<div className="inline-block border rounded-full p-3 border-[#6b6b6b]">*/}
-                {/*    <LuMoon />*/}
-                {/*</div>*/}
+                <div className="hidden lg:block">
+                    <ConfigurationButton />
+                </div>
 
                 <ContactButton />
             </div>

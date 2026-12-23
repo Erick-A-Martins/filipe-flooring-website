@@ -18,7 +18,7 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
         <div
             role="region"
             aria-label="Bulk actions"
-            className="hidden items-center gap-3 rounded-xl bg-brand-800 px-4 py-3 text-white md:flex"
+            className="hidden items-center gap-3 rounded-xl bg-brand-800 px-4 py-3 text-white dark:bg-brand-700 dark:ring-1 dark:ring-brand-500/40 md:flex"
         >
             <Checkbox
                 checked={selectedCount === total}
@@ -31,7 +31,7 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
 
             <div className="ml-auto flex gap-3">
                 <Button
-                    className="bg-lime-400 text-brand-900 hover:bg-lime-300"
+                    className="bg-lime-400 text-brand-900 hover:bg-lime-300 dark:bg-brand-500 dark:text-brand-900 dark:hover:bg-brand-400"
                     onClick={onApprove}
                     disabled={busy}
                 >
@@ -40,7 +40,7 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
 
                 <Button
                     variant="outline"
-                    className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                    className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white dark:border-brand-400/50 dark:text-paper dark:hover:bg-brand-800 dark:hover:text-white"
                     onClick={onReject}
                     disabled={busy}
                 >

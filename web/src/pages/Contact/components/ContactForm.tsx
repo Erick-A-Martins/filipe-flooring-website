@@ -64,10 +64,10 @@ export function ContactForm() {
     }
 
     return (
-        <div className="flex flex-col gap-12 bg-white p-8 rounded-xl shadow-lg">
+        <div className="flex flex-col gap-12 bg-card dark:bg-brand-800 p-8 rounded-xl shadow-lg dark:shadow-brand-700">
             <div className="flex flex-col gap-2">
                 <h2 className="text-2xl md:text-4xl font-semibold">Send Us a Message</h2>
-                <p className="text-gray-muted-200">Fill out the form below and we'll get back to you as soon as possible.</p>
+                <p className="text-gray-muted-200 dark:text-primary">Fill out the form below and we'll get back to you as soon as possible.</p>
             </div>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
                 <FieldGroup>
@@ -143,6 +143,10 @@ export function ContactForm() {
                                                 key={service}
                                                 type="button"
                                                 variant={selected ? "primary" : "secondary"}
+                                                className={selected
+                                                    ? "dark:hover:bg-brand-500 dark:hover:text-brand-900 dark:active:bg-brand-500 dark:active:text-brand-900"
+                                                    : "dark:hover:border-brand-500/60 dark:hover:bg-brand-700 dark:hover:text-paper"
+                                                }
                                                 aria-pressed={selected}
                                                 onClick={() =>
                                                     field.onChange(

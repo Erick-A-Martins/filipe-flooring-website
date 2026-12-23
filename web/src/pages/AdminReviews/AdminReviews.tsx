@@ -58,7 +58,7 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
     }
 
     return (
-        <div className="min-h-svh bg-paper">
+        <div className="min-h-svh bg-paper dark:bg-brand-900">
             <AdminHeader email={email} onSignOut={onSignOut} />
 
             <main className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-6 sm:px-8 xl:px-10 xl:py-10">
@@ -85,14 +85,14 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
                         <div role="status" className="space-y-3">
                             <span className="sr-only">Loading reviews...</span>
                             {[0, 1, 2].map((i) => (
-                                <div key={i} className="h-32 animate-pulse rounded-2xl bg-white ring-1 ring-black/5" />
+                                <div key={i} className="h-32 animate-pulse rounded-2xl bg-white ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700" />
                             ))}
                         </div>
                     )}
 
                     {list.status === "error" && (
-                        <div role="alert" className="rounded-2xl bg-white p-8 text-center ring-1 ring-black/5">
-                            <p className="font-semibold text-brand-800">We couldn't load the reviews.</p>
+                        <div role="alert" className="rounded-2xl bg-white p-8 text-center ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700">
+                            <p className="font-semibold text-brand-800 dark:text-wood">We couldn't load the reviews.</p>
                             <Button variant="outline" className="mt-4" onClick={list.retry}>Try again</Button>
                         </div>
                     )}

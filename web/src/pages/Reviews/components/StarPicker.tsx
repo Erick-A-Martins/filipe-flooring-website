@@ -26,14 +26,14 @@ export function StarPicker({ value, onChange, labelledBy }: StarPickerProps) {
                     aria-label={`${n} star${n > 1 ? 's' : ''}`}
                     onClick={() => onChange(n)}
                     onMouseEnter={() => setHover(n)}
-                    className="cursor-pointer rounded p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#128030] focus-visible:ring-offset-2"
+                    className="cursor-pointer rounded p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#128030] focus-visible:ring-offset-2 dark:focus-visible:ring-wood dark:focus-visible:ring-offset-brand-800"
                 >
                     <FaStar
                         className={cn(
                             "size-8 transition-colors",
                             n <= (hover || value)
                                 ? "fill-amber-400 text-amber-400"
-                                : "fill-slate-200 text-slate-200",
+                                : "fill-slate-200 text-slate-200 dark:fill-brand-700 dark:text-brand-700",
                         )}
                     />
                 </button>

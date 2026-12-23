@@ -18,17 +18,17 @@ export function RatingSummary({ stats, onLeaveReview }: RatingSummaryProps) {
     return (
         <aside
             aria-label="Rating summary"
-            className="rounded-3xl bg-white p-5 shadow-md ring-1 ring-black/5 sm:p-6 xl:sticky xl:top-28 xl:p-7"
+            className="rounded-3xl bg-white p-5 shadow-md ring-1 ring-black/5 dark:bg-brand-800 dark:shadow-brand-900/40 dark:ring-brand-700 sm:p-6 xl:sticky xl:top-28 xl:p-7"
         >
             <div className="flex items-center gap-5 sm:gap-10 xl:flex-col xl:items-stretch xl:gap-6">
                 <div className="shrink-0 text-center xl:flex xl:items-center xl:gap-3 xl:text-left">
-                    <p className="text-6xl leading-none font-bold text-brand-800 xl:text-7xl">
+                    <p className="text-6xl leading-none font-bold text-brand-800 dark:text-white xl:text-7xl">
                         {average.toFixed(1)}
                     </p>
 
                     <div className="mt-2 xl:mt-0">
                         <StarRating value={average} className="text-sm xl:text-lg" />
-                        <p className="mt-1 text-sm text-gray-muted-200">
+                        <p className="mt-1 text-sm text-gray-muted-200 dark:text-paper/70">
                             <span className="xl:hidden">{total} reviews</span>
                             <span className="hidden xl:inline">Based on {total} reviews</span>
                         </p>
@@ -41,15 +41,15 @@ export function RatingSummary({ stats, onLeaveReview }: RatingSummaryProps) {
                         const pct = total ? (count / total) * 100 : 0;
 
                         return (
-                            <li key={n} className="flex items-center gap-2 text-sm text-gray-muted-200">
+                            <li key={n} className="flex items-center gap-2 text-sm text-gray-muted-200 dark:text-paper/70">
                                 <span className="sr-only">{n} stars: {count} reviews</span>
                                 <span aria-hidden="true" className="flex w-8 shrink-0 items-center gap-1">
                                     {n}
                                     <FaStar className="size-3 text-amber-400" />
                                 </span>
-                                <span aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-green-translucent">
+                                <span aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-green-translucent dark:bg-brand-900">
                                     <span
-                                        className="block h-full rounded-full bg-gradient-to-r from-brand-700 to-brand-500"
+                                        className="block h-full rounded-full bg-gradient-to-r from-brand-700 to-brand-500 dark:from-brand-500 dark:to-wood"
                                         style={{ width: `${count > 0 ? Math.max(pct, 2) : 0}%` }}
                                     />
                                 </span>
@@ -61,10 +61,10 @@ export function RatingSummary({ stats, onLeaveReview }: RatingSummaryProps) {
             </div>
 
             {/*Visualizacao em desktop*/}
-            <ul className="mt-6 hidden divide-y border-t xl:block">
+            <ul className="mt-6 hidden divide-y border-t dark:divide-brand-700 dark:border-brand-700 xl:block">
                 {reviewHighlights.map(({ label, icon: Icon }) => (
-                    <li key={label} className="flex items-center gap-3 py-3.5 font-medium text-brand-800">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-700">
+                    <li key={label} className="flex items-center gap-3 py-3.5 font-medium text-brand-800 dark:text-paper">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-700 dark:bg-brand-500/20 dark:text-wood">
                             <Icon className="size-5" aria-hidden="true" />
                         </span>
                         {label}
@@ -72,7 +72,7 @@ export function RatingSummary({ stats, onLeaveReview }: RatingSummaryProps) {
                 ))}
             </ul>
 
-            <Button size="lg" className="mt-2 hidden w-full xl:flex" onClick={onLeaveReview}>
+            <Button size="lg" className="mt-2 hidden w-full dark:bg-white dark:text-brand-900 dark:hover:bg-paper xl:flex" onClick={onLeaveReview}>
                 <LuPenLine /> Leave a Review
             </Button>
         </aside>

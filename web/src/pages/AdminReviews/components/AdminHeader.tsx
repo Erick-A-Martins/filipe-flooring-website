@@ -1,6 +1,7 @@
 import { LuLock, LuLogOut } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { logo } from "@/assets/images";
+import { ConfigurationButton } from "@/components";
 
 type AdminHeaderProps = {
     email: string;
@@ -9,7 +10,7 @@ type AdminHeaderProps = {
 
 export function AdminHeader({ email, onSignOut }: AdminHeaderProps) {
     return (
-        <header className="bg-brand-800 text-white">
+        <header className="bg-brand-800 text-white dark:bg-brand-900 dark:border-b dark:border-brand-700">
             <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center gap-3 px-4 sm:px-8 xl:px-10">
                 <img src={logo} alt="" className="size-12 shrink-0 rounded-full xl:size-14" />
 
@@ -23,6 +24,8 @@ export function AdminHeader({ email, onSignOut }: AdminHeaderProps) {
                 <span className="hidden items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm xl:inline-flex">
                     <LuLock className="size-4" aria-hidden="true" /> Signed in with Cognito
                 </span>
+
+                <ConfigurationButton appearance="admin" />
                 <span className="hidden text-sm lg:block">{email}</span>
 
                 <Button

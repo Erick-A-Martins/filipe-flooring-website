@@ -25,7 +25,7 @@ export function Hero({ label, children, description }: HeroProps) {
             className="flex items-center px-6 lg:px-12 relative min-h-[650px] bg-cover bg-center"
             style={{backgroundImage: `url(${heroImage})`}}
         >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-800 via-brand-800/85 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-800 dark:from-black via-brand-800/85 dark:via-black/85 to-transparent"></div>
 
             <div className="flex flex-col gap-8 max-w-[700px] relative z-10">
 
@@ -57,7 +57,7 @@ export function Hero({ label, children, description }: HeroProps) {
                     <ContactButton/>
 
                     <Button
-                        className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent"
+                        className="cursor-pointer shadow-md shadow-brand-700 bg-gray-translucent border border-gray-muted hover:bg-transparent dark:text-primary"
                         size="lg"
                         render={<NavLink to="/our-work"/>}
                     >

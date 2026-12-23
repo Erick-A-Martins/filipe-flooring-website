@@ -5,3 +5,5 @@ export { ContactButton } from "./ContactButton";
 export { FeaturesCard } from "./FeaturesCard";
 export { SectionHeader } from "./SectionHeader";
 export { ScrollToTop } from "./ScrollToTop";
+export { ConfigurationButton } from "./ConfigurationButton.tsx";
+export { ThemeProvider, useTheme } from "./theme-provider.tsx";

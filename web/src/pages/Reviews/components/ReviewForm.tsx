@@ -89,15 +89,15 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogContent className="w-[calc(100vw-2rem)] min-w-0 max-w-lg">
+            <DialogContent className="w-[calc(100vw-2rem)] min-w-0 max-w-lg dark:[&_[data-slot=dialog-close]]:bg-brand-900/90 dark:[&_[data-slot=dialog-close]]:text-wood dark:[&_[data-slot=dialog-close]]:hover:bg-brand-700 dark:[&_[data-slot=dialog-close]]:hover:text-white">
                 {done ? (
                     <div className="flex flex-col items-center gap-4 py-4 text-center">
-                        <span className="grid size-14 place-items-center rounded-full bg-[#E6F6D3] text-[#0A5E20]">
+                        <span className="grid size-14 place-items-center rounded-full bg-[#E6F6D3] text-[#0A5E20] dark:bg-brand-500/20 dark:text-wood">
                             <BiCheckCircle className="size-8" aria-hidden />
                         </span>
 
                         <DialogHeader className="items-center text-center sm:text-center">
-                            <DialogTitle className="text-2xl text-[#0A3D17]">Thank you!</DialogTitle>
+                            <DialogTitle className="text-2xl text-[#0A3D17] dark:text-wood">Thank you!</DialogTitle>
                             <DialogDescription className="text-base">
                                 Your review was submitted and will be listed on this page after our
                                 team reviews it.
@@ -106,7 +106,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
 
                         <Button
                             onClick={() => handleOpenChange(false)}
-                            className="bg-[#0A5E20] hover:bg-[#0A4D1C]"
+                            className="bg-[#0A5E20] hover:bg-[#0A4D1C] dark:bg-brand-500 dark:text-brand-900 dark:hover:bg-brand-400"
                         >
                             Close
                         </Button>
@@ -114,7 +114,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                 ) : (
                     <>
                         <DialogHeader>
-                            <DialogTitle className="text-2xl text-[#0A3D17]">
+                            <DialogTitle className="text-2xl text-[#0A3D17] dark:text-wood">
                                 Share your experience
                             </DialogTitle>
                             <DialogDescription>
@@ -192,7 +192,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                                     ) : (
                                         <span />
                                     )}
-                                    <span className="text-xs text-gray-muted-200 tabular-nums">
+                                    <span className="text-xs text-gray-muted-200 dark:text-paper/60 tabular-nums">
                                         {text.length}/{TEXT_MAX}
                                     </span>
                                 </div>
@@ -217,7 +217,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                                 <Button
                                     type="submit"
                                     disabled={submitting}
-                                    className="bg-[#0A5E20] hover:bg-[#0A4D1C]"
+                                    className="bg-[#0A5E20] hover:bg-[#0A4D1C] dark:bg-brand-500 dark:text-brand-900 dark:hover:bg-brand-400"
                                 >
                                     {submitting && <TbLoader2 className="animate-spin" aria-hidden />}
                                     Submit review

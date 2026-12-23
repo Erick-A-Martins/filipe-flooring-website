@@ -5,7 +5,7 @@ import { Link } from "react-router";
 export function LvpCta() {
     return (
         <div className="relative mt-12 flex flex-col items-start gap-6
-            overflow-hidden rounded-3xl bg-brand-700 px-6 py-8 shadow-xl
+            overflow-hidden rounded-3xl bg-brand-700 px-6 py-8 shadow-xl dark:bg-brand-700 dark:shadow-brand-900/50
             sm:px-10 lg:mt-16 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
         >
             <div className="relative flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
@@ -23,7 +23,7 @@ export function LvpCta() {
 
             <Button
                 size="lg"
-                className="relative w-full sm:w-auto"
+                className="relative w-full dark:bg-wood dark:text-brand-900 dark:hover:bg-wood/90 sm:w-auto"
                 render={<Link to="/contact" />}
                 nativeButton={false}
             >

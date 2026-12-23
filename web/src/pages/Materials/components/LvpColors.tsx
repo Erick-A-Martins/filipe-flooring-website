@@ -62,7 +62,9 @@ export function LvpColors() {
                         onClick={() => changeTone(value)}
                         className={cn(
                             "cursor-pointer inline-flex h-10 shrink-0 items-center gap-2 rounded-full border-[1.5px] px-5 text-[15px] font-medium transition-colors",
-                            tone === value ? "border-brand-700 bg-brand-700 text-white" : "bg-white hover:border-primary",
+                            tone === value
+                                ? "border-brand-700 bg-brand-700 text-white dark:border-brand-400 dark:bg-brand-500 dark:text-brand-900 dark:hover:border-brand-500 dark:hover:bg-brand-700 dark:hover:text-white"
+                                : "bg-white hover:border-primary dark:border-brand-700 dark:bg-brand-800 dark:text-paper dark:hover:border-wood dark:hover:bg-brand-700",
                         )}
                     >
                         {dot && (
@@ -84,13 +86,13 @@ export function LvpColors() {
             </div>
 
             <div className="mt-9 text-center">
-                <p aria-live="polite" className="text-[15px] text-gray-muted-200">
-                    Showing <b className="text-brand-800">{shown.length}</b> of {filtered.length} colors
+                <p aria-live="polite" className="text-[15px] text-gray-muted-200 dark:text-paper/70">
+                    Showing <b className="text-brand-800 dark:text-wood">{shown.length}</b> of {filtered.length} colors
                 </p>
 
-                <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-60 overflow-hidden rounded-full bg-border">
+                <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-60 overflow-hidden rounded-full bg-border dark:bg-brand-700">
                     <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand-800 to-brand-400 transition-[width] duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-brand-800 to-brand-400 transition-[width] duration-300 dark:from-brand-500 dark:to-wood"
                         style={{ width: `${(shown.length / filtered.length) * 100}%` }}
                     />
                 </div>
@@ -99,7 +101,7 @@ export function LvpColors() {
                     <Button
                         variant="outline"
                         size="lg"
-                        className="mt-5"
+                        className="mt-5 dark:border-brand-500/50 dark:bg-brand-800 dark:text-paper dark:hover:bg-brand-700 dark:hover:text-white"
                         onClick={() => setRows((r) => r + STEP_ROWS)}
                     >
                         Show more colors <LuChevronDown />

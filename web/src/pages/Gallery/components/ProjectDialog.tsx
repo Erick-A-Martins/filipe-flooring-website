@@ -19,7 +19,7 @@ type ProjectDialogProps = {
 export function ProjectDialog({ project, open, onOpenChange }: ProjectDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="gap-0 overflow-hidden border-0 p-0 sm:max-w-4xl">
+            <DialogContent className="gap-0 overflow-hidden border-0 p-0 sm:max-w-4xl dark:[&_[data-slot=dialog-close]]:bg-brand-900/90 dark:[&_[data-slot=dialog-close]]:text-wood dark:[&_[data-slot=dialog-close]]:hover:bg-brand-700 dark:[&_[data-slot=dialog-close]]:hover:text-white">
                 <DialogTitle className="sr-only">Project photos</DialogTitle>
                 <DialogDescription className="sr-only">
                     Use the arrows or swipe to browse the photos of this project.
@@ -84,8 +84,8 @@ function ProjectCarousel({ images }: { images: string[] }) {
 
             {multiple && (
                 <>
-                    <CarouselPrevious className="left-3 border-0 bg-white/85 hover:bg-white" />
-                    <CarouselNext className="right-3 border-0 bg-white/85 hover:bg-white" />
+                    <CarouselPrevious className="left-3 border-0 bg-white/85 text-brand-800 hover:bg-white hover:text-brand-700 dark:border dark:border-wood/50 dark:bg-brand-900/90 dark:text-wood dark:hover:bg-brand-700 dark:hover:text-white" />
+                    <CarouselNext className="right-3 border-0 bg-white/85 text-brand-800 hover:bg-white hover:text-brand-700 dark:border dark:border-wood/50 dark:bg-brand-900/90 dark:text-wood dark:hover:bg-brand-700 dark:hover:text-white" />
 
                     <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
                         {images.map((_, i) => (

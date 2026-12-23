@@ -15,7 +15,7 @@ export function ReviewsList({ filter, total }: ReviewsListProps) {
     if (status === "loading") return <ReviewsSkeleton />
     if (status === "error") return  <LoadError onRetry={retry} />
     if (items.length === 0) {
-        return <p className="py-10 text-center text-gray-muted-200">No reviews in this category yet.</p>
+        return <p className="py-10 text-center text-gray-muted-200 dark:text-paper/70">No reviews in this category yet.</p>
     }
 
     return (

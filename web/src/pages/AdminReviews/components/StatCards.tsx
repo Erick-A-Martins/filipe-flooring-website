@@ -18,14 +18,14 @@ export function StatCards({ stats }: { stats: AdminStats }) {
                     key={label}
                     className={cn(
                         "min-w-40 shrink-0 snap-start rounded-2xl p-4 ring-1 md:min-w-0 md:p-6",
-                        highlight ? "bg-amber-50 ring-amber-200" : "bg-white ring-black/5",
+                        highlight ? "bg-amber-50 ring-amber-200 dark:bg-amber-950/40 dark:ring-amber-700/60" : "bg-white ring-black/5 dark:bg-brand-800 dark:ring-brand-700",
                     )}
                 >
-                    <p className="text-sm font-medium text-gray-muted-200">{label}</p>
-                    <p className={cn("mt-1 text-4xl font-bold md:text-5xl", highlight ? "text-amber-700" : "text-brand-800")}>
+                    <p className="text-sm font-medium text-gray-muted-200 dark:text-paper/70">{label}</p>
+                    <p className={cn("mt-1 text-4xl font-bold md:text-5xl", highlight ? "text-amber-700 dark:text-amber-300" : "text-brand-800 dark:text-paper")}>
                         {value}
                     </p>
-                    <p className="mt-1 text-sm text-gray-muted-200">{caption}</p>
+                    <p className="mt-1 text-sm text-gray-muted-200 dark:text-paper/60">{caption}</p>
                 </li>
             ))}
         </ul>

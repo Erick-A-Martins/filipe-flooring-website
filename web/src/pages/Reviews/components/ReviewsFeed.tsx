@@ -31,20 +31,20 @@ export function ReviewsFeed({
 
             <div className="mt-8 text-center">
                 <div aria-hidden="true"
-                    className="mx-auto h-1.5 w-full max-w-64 overflow-hidden rounded-full bg-border">
-                    <div className="h-full rounded-full bg-primary" style={{width: `${pct}%`}}/>
+                    className="mx-auto h-1.5 w-full max-w-64 overflow-hidden rounded-full bg-border dark:bg-brand-700">
+                    <div className="h-full rounded-full bg-primary dark:bg-wood" style={{width: `${pct}%`}}/>
                 </div>
 
-                <p aria-live="polite" className="mt-2 text-sm text-gray-muted-200">
-                    Showing <b className="text-brand-800">{reviews.length}</b> of{" "}
-                    <b className="text-brand-800">{total}</b> reviews
+                <p aria-live="polite" className="mt-2 text-sm text-gray-muted-200 dark:text-paper/70">
+                    Showing <b className="text-brand-800 dark:text-wood">{reviews.length}</b> of{" "}
+                    <b className="text-brand-800 dark:text-wood">{total}</b> reviews
                 </p>
 
                 {hasMore && (
                     <Button
                         variant="outline"
                         size="lg"
-                        className="mt-4 w-full border-primary text-primary sm:w-auto"
+                        className="mt-4 w-full border-primary text-primary dark:border-wood/60 dark:text-wood dark:hover:bg-brand-800 dark:hover:text-paper sm:w-auto"
                         onClick={onLoadMore}
                         disabled={loadingMore}
                     >
