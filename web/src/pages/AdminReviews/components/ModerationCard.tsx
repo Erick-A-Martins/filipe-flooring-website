@@ -6,6 +6,7 @@ import { StatusBadge } from "@/pages/AdminReviews/components/StatusBadge";
 import { expiresIn, timeAgo } from "@/lib/time";
 import { Button } from "@/components/ui/button";
 import { LuCheck, LuRotateCcw, LuX } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 
 const accent = {
     pending: "border-l-amber-400",
@@ -23,6 +24,7 @@ type ModerationCardProps = {
 };
 
 export function ModerationCard({ review, selectable = false, selected = false, onSelect, onAction, busy = false }: ModerationCardProps) {
+    const { t } = useTranslation();
     const { id, name, rating, text, createdAt, status } = review;
 
     return (
@@ -40,7 +42,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                     checked={selected}
                     disabled={busy}
                     onCheckedChange={(checked) => onSelect?.(checked === true)}
-                    aria-label={`Select review by ${name}`}
+                    aria-label={t("admin.selectReviewBy", { name })}
                     className="mt-1 hidden md:flex"
                 />
             )}
@@ -75,7 +77,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                                 onClick={() => onAction?.("approve", id)}
                                 disabled={busy}
                             >
-                                <LuCheck /> Approve
+                                <LuCheck /> {t("admin.approve")}
                             </Button>
                             <Button
                                 variant="outline"
@@ -83,7 +85,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                                 onClick={() => onAction?.("reject", id)}
                                 disabled={busy}
                             >
-                                <LuX /> Reject
+                                <LuX /> {t("admin.reject")}
                             </Button>
                         </>
                     )}
@@ -95,7 +97,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                             onClick={() => onAction?.("reject", id)}
                             disabled={busy}
                         >
-                            <LuX /> Hide from site
+                            <LuX /> {t("admin.hide")}
                         </Button>
                     )}
 
@@ -106,7 +108,7 @@ export function ModerationCard({ review, selectable = false, selected = false, o
                             onClick={() => onAction?.("restore", id)}
                             disabled={busy}
                         >
-                            <LuRotateCcw /> Restore
+                            <LuRotateCcw /> {t("admin.restore")}
                         </Button>
                     )}
                 </div>

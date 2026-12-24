@@ -1,6 +1,7 @@
 import type { ReviewFilter, ReviewFilterValue } from "@/types/review";
 import { FaStar } from "react-icons/fa";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type ReviewFiltersProps = {
     filters: ReviewFilter[];
@@ -9,10 +10,11 @@ type ReviewFiltersProps = {
 };
 
 export function ReviewFilters({ filters, active, onChange }: ReviewFiltersProps) {
+    const { t } = useTranslation();
     return (
         <div
             role="group"
-            aria-label="Filter reviews by rating"
+            aria-label={t("reviews.filterLabel")}
             className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]
                 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
         >

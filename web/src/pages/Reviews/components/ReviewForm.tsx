@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { TbLoader2 } from "react-icons/tb";
 import { StarPicker } from "@/pages/Reviews/components/StarPicker";
+import { useTranslation } from "react-i18next";
 
 const NAME_MIN = 2;
 const NAME_MAX = 60;
@@ -31,19 +32,19 @@ type ReviewFormProps = {
     onOpenChange: (open: boolean) => void;
 }
 
-const reviewSchema = z.object({
-    name: z.string().trim().min(NAME_MIN, "Please enter your name.").max(NAME_MAX),
-    rating: z.number().int().min(1, "Please choose a rating.").max(5),
-    text: z.string().trim().min(TEXT_MIN, `Please write at least ${TEXT_MIN} characters.`).max(TEXT_MAX),
-});
-
 export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
+    const { t } = useTranslation();
     const [name, setName] = useState("");
     const [rating, setRating] = useState(0);
     const [text, setText] = useState("");
     const [errors, setErrors] = useState<Errors>({});
     const [submitting, setSubmitting] = useState(false);
     const [done, setDone] = useState(false);
+    const reviewSchema = z.object({
+        name: z.string().trim().min(NAME_MIN, t("reviews.validationName")).max(NAME_MAX, t("reviews.validationNameMax", { count: NAME_MAX })),
+        rating: z.number().int().min(1, t("reviews.validationRating")).max(5, t("reviews.validationRating")),
+        text: z.string().trim().min(TEXT_MIN, t("reviews.validationText", { count: TEXT_MIN })).max(TEXT_MAX, t("reviews.validationTextMax", { count: TEXT_MAX })),
+    });
 
     function reset() {
         setName("");
@@ -81,7 +82,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
             await submitReview({ name: name.trim(), rating, text: text.trim() });
             setDone(true);
         } catch {
-            setErrors({ form: 'Something went wrong. Please try again in a moment.' });
+            setErrors({ form: t("reviews.submitFailed") });
         } finally {
             setSubmitting(false);
         }
@@ -97,10 +98,9 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                         </span>
 
                         <DialogHeader className="items-center text-center sm:text-center">
-                            <DialogTitle className="text-2xl text-[#0A3D17] dark:text-wood">Thank you!</DialogTitle>
+                            <DialogTitle className="text-2xl text-[#0A3D17] dark:text-wood">{t("reviews.thankYou")}</DialogTitle>
                             <DialogDescription className="text-base">
-                                Your review was submitted and will be listed on this page after our
-                                team reviews it.
+                                {t("reviews.submitted")}
                             </DialogDescription>
                         </DialogHeader>
 
@@ -108,30 +108,29 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                             onClick={() => handleOpenChange(false)}
                             className="bg-[#0A5E20] hover:bg-[#0A4D1C] dark:bg-brand-500 dark:text-brand-900 dark:hover:bg-brand-400"
                         >
-                            Close
+                            {t("reviews.close")}
                         </Button>
                     </div>
                 ) : (
                     <>
                         <DialogHeader>
                             <DialogTitle className="text-2xl text-[#0A3D17] dark:text-wood">
-                                Share your experience
+                                {t("reviews.shareTitle")}
                             </DialogTitle>
                             <DialogDescription>
-                                Your review helps other homeowners choose with confidence. It will
-                                appear on the page after a quick review by our team.
+                                {t("reviews.shareDescription")}
                             </DialogDescription>
                         </DialogHeader>
 
                         <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-5">
                             {/*nome*/}
                             <div className="min-w-0 space-y-2">
-                                <Label htmlFor="review-name">Your name</Label>
+                                <Label htmlFor="review-name">{t("reviews.name")}</Label>
                                 <Input
                                     id="review-name"
                                     value={name}
                                     maxLength={NAME_MAX}
-                                    placeholder="e.g. Maria S."
+                                    placeholder={t("reviews.namePlaceholder")}
                                     autoComplete="name"
                                     aria-invalid={!!errors.name}
                                     aria-describedby={errors.name ? "review-name-error" : undefined}
@@ -150,7 +149,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
 
                             {/*estrelas*/}
                             <div className="min-w-0 space-y-2">
-                                <Label id="review-rating-label">Your rating</Label>
+                                <Label id="review-rating-label">{t("reviews.rating")}</Label>
                                 <StarPicker
                                     value={rating}
                                     labelledBy="review-rating-label"
@@ -168,13 +167,13 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
 
                             {/*comentario*/}
                             <div className="min-w-0 space-y-2">
-                                <Label htmlFor="review-text">Your comment</Label>
+                                <Label htmlFor="review-text">{t("reviews.comment")}</Label>
                                 <Textarea
                                     id="review-text"
                                     value={text}
                                     maxLength={TEXT_MAX}
                                     rows={5}
-                                    placeholder="Tell us about your project..."
+                                    placeholder={t("reviews.commentPlaceholder")}
                                     aria-invalid={!!errors.text}
                                     aria-describedby={errors.text ? "review-text-error" : undefined}
                                     onChange={(e) => {
@@ -211,7 +210,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                                     disabled={submitting}
                                     onClick={() => handleOpenChange(false)}
                                 >
-                                    Cancel
+                                    {t("reviews.cancel")}
                                 </Button>
 
                                 <Button
@@ -220,7 +219,7 @@ export function ReviewForm({ open, onOpenChange }: ReviewFormProps) {
                                     className="bg-[#0A5E20] hover:bg-[#0A4D1C] dark:bg-brand-500 dark:text-brand-900 dark:hover:bg-brand-400"
                                 >
                                     {submitting && <TbLoader2 className="animate-spin" aria-hidden />}
-                                    Submit review
+                                    {t("reviews.submit")}
                                 </Button>
                             </DialogFooter>
                         </form>

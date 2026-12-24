@@ -1,4 +1,7 @@
+import { useTranslation } from "react-i18next";
+
 export function ActionError({ message, onDismiss }: { message: string; onDismiss: () => void }) {
+    const { t } = useTranslation();
     return (
         <div
             role="alert"
@@ -6,7 +9,7 @@ export function ActionError({ message, onDismiss }: { message: string; onDismiss
         >
             <p>{message}</p>
             <button type="button" onClick={onDismiss} className="font-semibold underline">
-                Dismiss
+                {t("admin.dismiss")}
             </button>
         </div>
     );

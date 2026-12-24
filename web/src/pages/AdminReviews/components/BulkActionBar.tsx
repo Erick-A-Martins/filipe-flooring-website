@@ -1,6 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { LuCheck, LuX } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 
 type BulkActionBarProps = {
     selectedCount: number;
@@ -12,22 +13,23 @@ type BulkActionBarProps = {
 };
 
 export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, onReject, busy = false }: BulkActionBarProps) {
+    const { t } = useTranslation();
     if (selectedCount === 0 ) return null;
 
     return (
         <div
             role="region"
-            aria-label="Bulk actions"
+            aria-label={t("admin.bulkActions")}
             className="hidden items-center gap-3 rounded-xl bg-brand-800 px-4 py-3 text-white dark:bg-brand-700 dark:ring-1 dark:ring-brand-500/40 md:flex"
         >
             <Checkbox
                 checked={selectedCount === total}
                 indeterminate={selectedCount < total}
                 onCheckedChange={(checked) => onToggleAll(checked)}
-                aria-label="Select all pending reviews"
+                aria-label={t("admin.selectAll")}
                 className="border-white/60"
             />
-            <p aria-live="polite" className="font-medium">{selectedCount} selected</p>
+            <p aria-live="polite" className="font-medium">{selectedCount} {t("admin.selected")}</p>
 
             <div className="ml-auto flex gap-3">
                 <Button
@@ -35,7 +37,7 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
                     onClick={onApprove}
                     disabled={busy}
                 >
-                    <LuCheck /> Approve selected
+                    <LuCheck /> {t("admin.approveSelected")}
                 </Button>
 
                 <Button
@@ -44,7 +46,7 @@ export function BulkActionBar({ selectedCount, total, onToggleAll, onApprove, on
                     onClick={onReject}
                     disabled={busy}
                 >
-                    <LuX /> Reject selected
+                    <LuX /> {t("admin.rejectSelected")}
                 </Button>
             </div>
         </div>

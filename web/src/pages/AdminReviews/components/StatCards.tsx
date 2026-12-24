@@ -1,12 +1,14 @@
 import type { AdminStats } from "@/types/moderation";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export function StatCards({ stats }: { stats: AdminStats }) {
+    const { t } = useTranslation();
     const cards = [
-        { label: "Pending", value: String(stats.pending), caption: "Waiting for review", highlight: true },
-        { label: "Approved", value: String(stats.approved), caption: "Visible on the site" },
-        { label: "Rejected", value: String(stats.rejected), caption: "Hidden" },
-        { label: "Average rating", value: stats.average.toFixed(1), caption: "Approved only" },
+        { label: t("admin.statPending"), value: String(stats.pending), caption: t("admin.statPendingCaption"), highlight: true },
+        { label: t("admin.statApproved"), value: String(stats.approved), caption: t("admin.statApprovedCaption") },
+        { label: t("admin.statRejected"), value: String(stats.rejected), caption: t("admin.statRejectedCaption") },
+        { label: t("admin.statAverage"), value: stats.average.toFixed(1), caption: t("admin.statAverageCaption") },
     ];
 
     return (

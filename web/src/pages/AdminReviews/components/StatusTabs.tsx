@@ -1,11 +1,8 @@
 import type { AdminStats, ModerationStatus } from "@/types/moderation";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
-const tabs: { value: ModerationStatus; label: string }[] = [
-    { value: "pending", label: "Pending" },
-    { value: "approved", label: "Approved" },
-    { value: "rejected", label: "Rejected" },
-];
+const tabs: ModerationStatus[] = ["pending", "approved", "rejected"];
 
 type StatusTabsProps = {
     counts: Pick<AdminStats, ModerationStatus>;
@@ -14,9 +11,10 @@ type StatusTabsProps = {
 };
 
 export function StatusTabs({ counts, active, onChange }: StatusTabsProps) {
+    const { t } = useTranslation();
     return (
-        <div role="group" aria-label="Filter by status" className="flex gap-1 overflow-x-auto border-b dark:border-brand-700 sm:gap-4 [scrollbar-width:none]">
-            {tabs.map(({ value, label }) => {
+        <div role="group" aria-label={t("admin.filterStatus")} className="flex gap-1 overflow-x-auto border-b dark:border-brand-700 sm:gap-4 [scrollbar-width:none]">
+            {tabs.map((value) => {
                 const isActive = value === active;
 
                 return (
@@ -32,7 +30,7 @@ export function StatusTabs({ counts, active, onChange }: StatusTabsProps) {
                                 : "border-transparent text-gray-muted-200 hover:text-brand-800 dark:text-paper/60 dark:hover:text-wood",
                         )}
                     >
-                        {label}
+                        {t(`admin.status.${value}`)}
                         <span
                             className={cn(
                                 "rounded-full px-2 py-0.5 text-sm tabular-nums",

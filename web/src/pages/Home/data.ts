@@ -6,25 +6,25 @@ export const services = [
     {
         id: 1,
         icon: RxRulerSquare,
-        title: "LVP Installation",
-        description: "Durable. Waterproof. Easy to clean, Realistic Wood Look."
+        titleKey: "home.serviceLvp",
+        descriptionKey: "home.serviceLvpDescription"
     },
     {
         id: 2,
         icon: GiWoodBeam,
-        title: "Hardwood Flooring",
-        description: "Timeless. Classic. Elegant"
+        titleKey: "home.serviceHardwood",
+        descriptionKey: "home.serviceHardwoodDescription"
     },
     {
         id: 3,
         icon: FiLayers,
-        title: "Laminate Flooring",
-        description: "Affordable. Stylish. Versatle."
+        titleKey: "home.serviceLaminate",
+        descriptionKey: "home.serviceLaminateDescription"
     },
     {
         id: 4,
         icon: Gi3dStairs,
-        title: "Stair Installation",
-        description: "Safe. Solid. Professionally Finished."
+        titleKey: "home.serviceStairs",
+        descriptionKey: "home.serviceStairsDescription"
     },
 ];

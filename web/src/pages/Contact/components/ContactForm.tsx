@@ -7,30 +7,36 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { LuSend } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 
 const SERVICES = [
-    "LVP Installation",
-    "Hardwood Flooring",
-    "Laminate Flooring",
-    "Stair Installation",
-];
+    { value: "LVP Installation", labelKey: "footer.lvpInstallation" },
+    { value: "Hardwood Flooring", labelKey: "footer.hardwoodFlooring" },
+    { value: "Laminate Flooring", labelKey: "footer.laminateFlooring" },
+    { value: "Stair Installation", labelKey: "footer.stairInstallation" },
+] as const;
 
-const schema = z.object({
-    name: z.string().min(2, "Please enter your full name."),
-    phone: z.string().min(10, "Please enter a valid phone number."),
-    email: z.email("Please enter a valid email address."),
-    services: z.array(z.string()),
-    message: z.string().min(10, "Tell us a bit more about your project."),
-});
-
-type FormValues = z.infer<typeof schema>
+type FormValues = {
+    name: string;
+    phone: string;
+    email: string;
+    services: string[];
+    message: string;
+};
 
 const ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
 export function ContactForm() {
-
+    const { t } = useTranslation();
     const [sent, setSent] = useState(false);
     const [failed, setFailed] = useState(false);
+    const schema = z.object({
+        name: z.string().min(2, t("contact.validationName")),
+        phone: z.string().min(10, t("contact.validationPhone")),
+        email: z.email(t("contact.validationEmail")),
+        services: z.array(z.string()),
+        message: z.string().min(10, t("contact.validationMessage")),
+    });
 
     const form = useForm<FormValues>({
         resolver: zodResolver(schema),
@@ -57,17 +63,17 @@ export function ContactForm() {
     if (sent) {
         return (
             <div role="status" className="rounded-2xl bg-muted p-8 text-center">
-                <h3 className="text-2xl font-semibold">Thank you!</h3>
-                <p className="mt-2 text-gray-muted-200">We received your message and will get back to you as soon as possible.</p>
+                <h3 className="text-2xl font-semibold">{t("contact.thankYou")}</h3>
+                <p className="mt-2 text-gray-muted-200">{t("contact.received")}</p>
             </div>
         )
     }
 
     return (
-        <div className="flex flex-col gap-12 bg-card dark:bg-brand-800 p-8 rounded-xl shadow-lg dark:shadow-brand-700">
+        <div className="flex w-full min-w-0 flex-col gap-12 rounded-xl bg-card p-8 shadow-lg dark:bg-brand-800 dark:shadow-brand-700">
             <div className="flex flex-col gap-2">
-                <h2 className="text-2xl md:text-4xl font-semibold">Send Us a Message</h2>
-                <p className="text-gray-muted-200 dark:text-primary">Fill out the form below and we'll get back to you as soon as possible.</p>
+                <h2 className="text-2xl md:text-4xl font-semibold">{t("contact.formTitle")}</h2>
+                <p className="text-gray-muted-200 dark:text-primary">{t("contact.formDescription")}</p>
             </div>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
                 <FieldGroup>
@@ -77,7 +83,7 @@ export function ContactForm() {
                             control={form.control}
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor="name">Full Name *</FieldLabel>
+                                    <FieldLabel htmlFor="name">{t("contact.fullName")}</FieldLabel>
                                     <Input
                                         {...field}
                                         id="name"
@@ -95,7 +101,7 @@ export function ContactForm() {
                             control={form.control}
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor="phone">Phone Number *</FieldLabel>
+                                    <FieldLabel htmlFor="phone">{t("contact.phone")}</FieldLabel>
                                     <Input
                                         {...field}
                                         id="phone"
@@ -115,7 +121,7 @@ export function ContactForm() {
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor="email">Email *</FieldLabel>
+                                <FieldLabel htmlFor="email">{t("contact.emailRequired")}</FieldLabel>
                                 <Input
                                     {...field}
                                     id="email"
@@ -134,13 +140,13 @@ export function ContactForm() {
                         control={form.control}
                         render={({ field }) => (
                             <Field>
-                                <FieldLabel>What are you interested in? (optional)</FieldLabel>
+                            <FieldLabel>{t("contact.interested")}</FieldLabel>
                                 <div className="flex flex-wrap gap-2">
-                                    {SERVICES.map((service) => {
-                                        const selected = field.value.includes(service);
+                                    {SERVICES.map(({ value, labelKey }) => {
+                                        const selected = field.value.includes(value);
                                         return (
                                             <Button
-                                                key={service}
+                                                key={value}
                                                 type="button"
                                                 variant={selected ? "primary" : "secondary"}
                                                 className={selected
@@ -151,12 +157,12 @@ export function ContactForm() {
                                                 onClick={() =>
                                                     field.onChange(
                                                         selected
-                                                            ? field.value.filter((s) => s !== service)
-                                                            : [...field.value, service],
+                                                            ? field.value.filter((s) => s !== value)
+                                                            : [...field.value, value],
                                                     )
                                                 }
                                             >
-                                                {service}
+                                                {t(labelKey)}
                                             </Button>
                                         );
                                     })}
@@ -170,12 +176,12 @@ export function ContactForm() {
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor="message">Tell us about your project *</FieldLabel>
+                                <FieldLabel htmlFor="message">{t("contact.projectMessage")}</FieldLabel>
                                 <Textarea
                                     {...field}
                                     id="message"
                                     rows={5}
-                                    placeholder="Rooms, approximate size, timeline..."
+                                    placeholder={t("contact.messagePlaceholder")}
                                     aria-invalid={fieldState.invalid}
                                 />
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -185,12 +191,12 @@ export function ContactForm() {
 
                     <Button type="submit" size="lg" disabled={form.formState.isSubmitting}>
                         <LuSend />
-                        {form.formState.isSubmitting ? "Sending..." : "Send Message"}
+                        {form.formState.isSubmitting ? t("contact.sending") : t("contact.send")}
                     </Button>
 
                     {failed && (
                         <p role="alert" className="text-center text-sm text-destructive">
-                            Something went wrong. Please try again or contact us by email.
+                            {t("contact.failed")}
                         </p>
                     )}
                 </FieldGroup>

@@ -2,12 +2,14 @@ import { Button } from "@/components/ui/button";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { useMediaQuery } from "react-responsive";
 import { NavLink } from "react-router";
+import { useTranslation } from "react-i18next";
 
 const phone = "+14044828112";
-const message = "Hi, I'd like to request a free flooring estimate.";
 
 export function ContactButton() {
     const isMobile = useMediaQuery({ maxWidth: 1023 });
+    const { t } = useTranslation();
+    const message = t("contactButton.smsBody");
 
     return isMobile ? (
         <Button
@@ -15,7 +17,7 @@ export function ContactButton() {
             className="cursor-pointer shadow-md shadow-brand-700" size="lg"
             nativeButton={false}
         >
-            Text Us for a Free Estimate
+            {t("contactButton.textUs")}
             <FaLongArrowAltRight/>
         </Button>
     ) : (
@@ -23,7 +25,7 @@ export function ContactButton() {
             className="cursor-pointer shadow-md shadow-brand-700" size="lg"
             render={<NavLink to="/contact"/>}
         >
-            Request a Free Estimate
+            {t("contactButton.requestEstimate")}
             <FaLongArrowAltRight/>
         </Button>
     );

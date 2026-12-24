@@ -7,28 +7,29 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { cn } from "@/lib/utils";
 import { ContactButton } from "@/components/ContactButton";
 import { ConfigurationButton } from "@/components/ConfigurationButton.tsx";
+import { useTranslation } from "react-i18next";
 
 const links = [
-    { to: "/", label: "Home" },
-    { to: "/our-work", label: "Our Work" },
-    { to: "/our-lvp-colors", label: "Our LVP Colors" },
-    { to: "/reviews", label: "Reviews" },
-    { to: "/contact", label: "Contact" },
-]
+    { to: "/", labelKey: "nav.home" },
+    { to: "/our-work", labelKey: "nav.ourWork" },
+    { to: "/our-lvp-colors", labelKey: "nav.lvpColors" },
+    { to: "/reviews", labelKey: "nav.reviews" },
+    { to: "/contact", labelKey: "nav.contact" },
+] as const;
 
 export function Header() {
-
+    const { t } = useTranslation();
     const [open, setOpen] = useState(false);
 
     return (
         <header className="flex justify-between px-8 lg:px-16 py-4  relative z-10 bg-card dark:bg-brand-800 shadow-lg">
 
-            <NavLink className="hidden lg:flex" to="/" aria-label="Filipe Flooring, home">
-                <img src={logo} alt="Logo image" width={80} height={80}/>
+            <NavLink className="hidden lg:flex" to="/" aria-label={t("header.homeLink")}>
+                <img src={logo} alt={t("brand.logoAlt")} width={80} height={80}/>
             </NavLink>
 
-            <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
-                {links.map(({ to, label }) => (
+            <nav className="hidden lg:flex items-center gap-8" aria-label={t("nav.mainAria")}>
+                {links.map(({ to, labelKey }) => (
                     <NavLink
                         key={to}
                         to={to}
@@ -44,7 +45,7 @@ export function Header() {
                             )
                         }
                     >
-                        {label}
+                        {t(labelKey)}
                     </NavLink>
                 ))}
             </nav>
@@ -52,16 +53,16 @@ export function Header() {
             <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger
                     render={
-                        <Button variant="ghost" size="icon" className="my-auto lg:hidden" aria-label="Open menu" />
+                        <Button variant="ghost" size="icon" className="my-auto lg:hidden" aria-label={t("header.openMenu")} />
                     }
                 >
                     <LuMenu className="size-6" />
                 </SheetTrigger>
 
                 <SheetContent className="flex flex-col justify-between py-12" side="right">
-                    <SheetTitle className="sr-only">Menu</SheetTitle>
-                    <nav aria-label="Mobile" className="mt-4 flex flex-col gap-1 px-4">
-                        {links.map(({ to, label }) => (
+                    <SheetTitle className="sr-only">{t("header.menu")}</SheetTitle>
+                    <nav aria-label={t("nav.mobileAria")} className="mt-4 flex flex-col gap-1 px-4">
+                        {links.map(({ to, labelKey }) => (
                             <NavLink
                                 key={to}
                                 to={to}
@@ -73,7 +74,7 @@ export function Header() {
                                     }`
                                 }
                             >
-                                {label}
+                                {t(labelKey)}
                             </NavLink>
                         ))}
                     </nav>
@@ -81,13 +82,13 @@ export function Header() {
                 </SheetContent>
             </Sheet>
 
-            <NavLink to="/" className="flex justify-center items-center gap-4 lg:hidden" aria-label="Filipe Flooring, home">
-                <img src={logo_v2} alt="Logo image" className="h-12 w-auto md:h-14"/>
-                <div>
-                    <span className="block text-3xl lg:text-4xl font-semibold">
+            <NavLink to="/" className="flex justify-center items-center gap-2 sm:gap-4 lg:hidden" aria-label={t("header.homeLink")}>
+                <img src={logo_v2} alt={t("brand.logoAlt")} className="h-12 w-auto md:h-14"/>
+                <div className="hidden sm:flex sm:flex-col">
+                    <span className="text-xl sm:text-3xl lg:text-4xl font-semibold">
                         FILIPE
                     </span>
-                    <span className="block text-sm font-medium tracking-[0.5rem] text-wood">
+                    <span className="text-xs sm:text-sm font-medium tracking-[0.5rem] text-wood">
                         FLOORING
                     </span>
                 </div>

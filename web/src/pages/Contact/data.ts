@@ -7,26 +7,26 @@ import { HiOutlineLocationMarker } from "react-icons/hi";
 export const features = [
     {
         id: 1,
-        title: "Free Estimates",
-        description: "No obligation.",
+        titleKey: "contact.freeEstimates",
+        descriptionKey: "contact.noObligation",
         icon: LuClipboardCheck,
     },
     {
         id: 2,
-        title: "Flexible Scheduling",
-        description: "We work around your needs.",
+        titleKey: "contact.flexibleScheduling",
+        descriptionKey: "contact.workAroundNeeds",
         icon: TbCalendarClock,
     },
     {
         id: 3,
-        title: "Reliable & Professional",
-        description: "Quality work you can trust.",
+        titleKey: "contact.reliableProfessional",
+        descriptionKey: "contact.qualityTrust",
         icon: AiOutlineSafety,
     },
     {
         id: 4,
-        title: "Local & Trusted",
-        description: "Serving Metro Atlanta, GA.",
+        titleKey: "contact.localTrusted",
+        descriptionKey: "contact.servingAtlanta",
         icon: LuHandshake,
     },
 ];
@@ -34,28 +34,30 @@ export const features = [
 export const contacts = [
     {
         id: 1,
-        title: "Email",
+        titleKey: "contact.email",
         contact: "filipeflooring@gmail.com",
+        contactKey: undefined,
         icon: LuMail,
         link: "mailto:filipeflooring@gmail.com",
     },
     {
         id: 2,
-        title: "Instagram",
+        titleKey: "contact.instagram",
         contact: "@filipeflooring",
+        contactKey: undefined,
         icon: FaInstagram,
         link: "https://www.instagram.com/filipeflooring",
     },
     {
         id: 3,
-        title: "Service Area",
-        contact: "Atlanta, GA and Surrounding Areas",
+        titleKey: "contact.serviceArea",
+        contactKey: "contact.location",
         icon: HiOutlineLocationMarker,
     },
     {
         id: 4,
-        title: "Business Hours",
-        contact: "Monday - Saturday 7:00 AM - 6:00 PM Sunday By Appointment",
+        titleKey: "contact.businessHours",
+        contactKey: "contact.hours",
         icon: FaRegClock,
     },
 ];

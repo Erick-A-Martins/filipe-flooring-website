@@ -7,7 +7,7 @@ type SectionHeaderProps = {
 export function SectionHeader({ title, description, className = "" }: SectionHeaderProps) {
     return (
         <header className={className}>
-            <h2 id="lvp-colors-title" className="text-3xl font-semibold text-brand-800 dark:text-primary lg:text-4xl">
+            <h2 id="lvp-colors-title" className="text-3xl text-center font-semibold text-brand-800 dark:text-primary lg:text-4xl">
                 {title}
             </h2>
 

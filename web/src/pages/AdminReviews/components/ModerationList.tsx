@@ -1,12 +1,7 @@
 import type { AdminReview, ModerationAction, ModerationStatus } from "@/types/moderation";
 import { LuCircleCheck } from "react-icons/lu";
 import { ModerationCard } from "@/pages/AdminReviews/components/ModerationCard";
-
-const emptyMessages: Record<ModerationStatus, string> = {
-    pending: "You're all caught up. There are no reviews waiting for approval.",
-    approved: "No approved reviews yet.",
-    rejected: "No rejected reviews.",
-};
+import { useTranslation } from "react-i18next";
 
 type ModerationListProps = {
     reviews: AdminReview[];
@@ -18,11 +13,12 @@ type ModerationListProps = {
 };
 
 export function ModerationList({ reviews, status, selectedIds, busyIds, onSelect, onAction }: ModerationListProps) {
+    const { t } = useTranslation();
     if (reviews.length === 0) {
         return (
             <div className="flex flex-col items-center gap-2 rounded-2xl bg-white py-14 text-center ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700">
                 <LuCircleCheck className="size-8 text-primary dark:text-wood" aria-hidden="true" />
-                <p className="text-gray-muted-200 dark:text-paper/70">{emptyMessages[status]}</p>
+                <p className="text-gray-muted-200 dark:text-paper/70">{t(`admin.empty${status[0].toUpperCase()}${status.slice(1)}`)}</p>
             </div>
         );
     }
@@ -45,8 +41,7 @@ export function ModerationList({ reviews, status, selectedIds, busyIds, onSelect
             </ul>
 
             <p className="mt-4 text-sm text-gray-muted-200 dark:text-paper/60">
-                Approved reviews go live on the public page right away. Rejected reviews stay hidden and can be
-                restored for 30 days, then they are deleted automatically.
+                {t("admin.policyNote")}
             </p>
         </>
     );

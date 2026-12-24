@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { LuLoader, LuLock } from "react-icons/lu";
 import { logo } from "@/assets/images";
+import { useTranslation } from "react-i18next";
 
 function Screen({ children }: { children: React.ReactNode }) {
     return (
@@ -15,24 +16,26 @@ function Screen({ children }: { children: React.ReactNode }) {
 }
 
 export function AdminSignIn({ onSignIn }: { onSignIn?: () => void }) {
+    const { t } = useTranslation();
     return (
         <Screen>
-            <h1 className="mt-5 text-2xl font-bold text-brand-800 dark:text-paper">Admin sign in</h1>
-            <p className="mt-2 text-gray-muted-200 dark:text-paper/70">Sign in with your admin account.</p>
+            <h1 className="mt-5 text-2xl font-bold text-brand-800 dark:text-paper">{t("admin.signInTitle")}</h1>
+            <p className="mt-2 text-gray-muted-200 dark:text-paper/70">{t("admin.signInDescription")}</p>
             <Button size="lg" className="mt-6 w-full dark:bg-wood dark:text-brand-900 dark:hover:bg-wood/90" onClick={onSignIn}>
-                <LuLock /> Sign in
+                <LuLock /> {t("admin.signInTitle")}
             </Button>
-            <p className="mt-4 text-sm text-gray-muted-200 dark:text-paper/60">Only authorized staff can access this area.</p>
+            <p className="mt-4 text-sm text-gray-muted-200 dark:text-paper/60">{t("admin.authorizedOnly")}</p>
         </Screen>
     );
 }
 
 export function AccessDenied({ email, onSignOut }: { email: string; onSignOut?: () => void }) {
+    const { t } = useTranslation();
     return (
         <Screen>
-            <h1 className="'mt-5 text-2xl font-bold text-brand-800 dark:text-paper">Access denied</h1>
+            <h1 className="mt-5 text-2xl font-bold text-brand-800 dark:text-paper">{t("admin.accessDenied")}</h1>
             <p className="mt-2 text-gray-muted-200 dark:text-paper/70">
-                <span className="font-medium text-gray-muted dark:text-paper">{email}</span> doesn't have permission to moderate.
+                <span className="font-medium text-gray-muted dark:text-paper">{email}</span> {t("admin.noModerationPermission")}
             </p>
             <Button
                 variant="outline"
@@ -40,19 +43,20 @@ export function AccessDenied({ email, onSignOut }: { email: string; onSignOut?: 
                 className="mt-6 w-full dark:border-brand-500/50 dark:text-paper dark:hover:bg-brand-700"
                 onClick={onSignOut}
             >
-                Sign out
+                {t("admin.signOut")}
             </Button>
         </Screen>
     );
 }
 
 export function AuthLoading() {
+    const { t } = useTranslation();
     return (
         <main className="grid min-h-svh place-items-center bg-paper dark:bg-brand-900">
             <LuLoader
                 className="size-8 animate-spin text-primary dark:text-wood motion-reduce:animate-none"
                 role="status"
-                aria-label="laoding"
+                aria-label={t("admin.loading")}
             />
         </main>
     );

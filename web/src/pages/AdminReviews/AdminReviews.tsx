@@ -13,10 +13,12 @@ import { useAdminStats } from "@/pages/AdminReviews/hooks/useAdminStats.ts";
 import { useAdminReviews } from "@/pages/AdminReviews/hooks/useAdminReviews.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { useAdminAuth } from "@/auth/useAdminAuth.ts";
+import { useTranslation } from "react-i18next";
 
 const emptyStats: AdminStats = { pending: 0, approved: 0, rejected: 0, average: 0 };
 
 function AdminPanel({ token, email, onSignOut }: { token: string; email: string; onSignOut: () => void }) {
+    const { t } = useTranslation();
     const [tab, setTab] = useState<ModerationStatus>("pending");
     const [selected, setSelected] = useState<Set<string>>(new Set());
 
@@ -62,7 +64,7 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
             <AdminHeader email={email} onSignOut={onSignOut} />
 
             <main className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-6 sm:px-8 xl:px-10 xl:py-10">
-                {statsStatus === "error" && <ActionError message="Couldn't load the totals." onDismiss={refresh} />}
+                {statsStatus === "error" && <ActionError message={t("admin.loadTotalsError")} onDismiss={refresh} />}
                 <StatCards stats={stats ?? emptyStats} />
                 <StatusTabs counts={stats ?? emptyStats} active={tab} onChange={changeTab} />
 
@@ -83,7 +85,7 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
 
                     {list.status === "loading" && (
                         <div role="status" className="space-y-3">
-                            <span className="sr-only">Loading reviews...</span>
+                            <span className="sr-only">{t("admin.loadingReviews")}</span>
                             {[0, 1, 2].map((i) => (
                                 <div key={i} className="h-32 animate-pulse rounded-2xl bg-white ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700" />
                             ))}
@@ -92,8 +94,8 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
 
                     {list.status === "error" && (
                         <div role="alert" className="rounded-2xl bg-white p-8 text-center ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700">
-                            <p className="font-semibold text-brand-800 dark:text-wood">We couldn't load the reviews.</p>
-                            <Button variant="outline" className="mt-4" onClick={list.retry}>Try again</Button>
+                            <p className="font-semibold text-brand-800 dark:text-wood">{t("admin.loadReviewsError")}</p>
+                            <Button variant="outline" className="mt-4" onClick={list.retry}>{t("admin.tryAgain")}</Button>
                         </div>
                     )}
 
@@ -109,7 +111,7 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
                             />
                             {list.hasMore && (
                                 <Button variant="outline" className="w-full sm:w-auto" disabled={list.loadingMore} onClick={list.loadMore}>
-                                    {list.loadingMore ? "Loading..." : "Load more"}
+                                    {list.loadingMore ? t("admin.loading") : t("admin.loadMore")}
                                 </Button>
                             )}
                         </>
@@ -122,10 +124,11 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
 
 export default function AdminReviews() {
     const auth = useAdminAuth();
+    const { t } = useTranslation();
 
     return (
         <>
-            <title>Review moderation</title>
+            <title>{t("admin.title")}</title>
             <meta name="robots" content="noindex" />
 
             <AdminGate status={auth.status} email={auth.email} onSignIn={auth.signIn} onSignOut={auth.signOut}>

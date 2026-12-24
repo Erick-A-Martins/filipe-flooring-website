@@ -2,6 +2,7 @@ import type { Review } from "@/types/review";
 import { Button } from "@/components/ui/button";
 import { LuArrowDown } from "react-icons/lu";
 import { ReviewCard } from "@/pages/Reviews/components/ReviewCard";
+import { useTranslation } from "react-i18next";
 
 type ReviewsFeedProps = {
     reviews: Review[];
@@ -17,6 +18,7 @@ export function ReviewsFeed({
                                 loadingMore = false, loadMoreFailed = false, onLoadMore
 
                             }: ReviewsFeedProps) {
+    const { t } = useTranslation();
     const pct = total ? (reviews.length / total) * 100 : 0;
 
     return (
@@ -36,8 +38,7 @@ export function ReviewsFeed({
                 </div>
 
                 <p aria-live="polite" className="mt-2 text-sm text-gray-muted-200 dark:text-paper/70">
-                    Showing <b className="text-brand-800 dark:text-wood">{reviews.length}</b> of{" "}
-                    <b className="text-brand-800 dark:text-wood">{total}</b> reviews
+                    {t("reviews.showing", { shown: reviews.length, total })}
                 </p>
 
                 {hasMore && (
@@ -48,13 +49,13 @@ export function ReviewsFeed({
                         onClick={onLoadMore}
                         disabled={loadingMore}
                     >
-                        {loadingMore ? "Loading..." : <>Load more reviews <LuArrowDown/></>}
+                        {loadingMore ? t("reviews.loadingMore") : <>{t("reviews.loadMore")} <LuArrowDown/></>}
                     </Button>
                 )}
 
                 {loadMoreFailed && (
                     <p role="alert" className="mt-3 text-sm text-destructive">
-                        Couldn't load more reviews. Please try again.
+                        {t("reviews.loadMoreFailed")}
                     </p>
                 )}
             </div>

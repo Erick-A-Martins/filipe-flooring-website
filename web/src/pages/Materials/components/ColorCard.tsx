@@ -1,10 +1,12 @@
 import { type LvpColor, toneInfo } from "@/data/lvpColors";
+import { useTranslation } from "react-i18next";
 
 type ColorCardProps = {
     color: LvpColor,
 };
 
 export function ColorCard({ color }: ColorCardProps) {
+    const { t } = useTranslation();
     return (
         <div
             className="group overflow-hidden rounded-2xl border bg-white text-left shadow-md transition duration-200
@@ -28,7 +30,7 @@ export function ColorCard({ color }: ColorCardProps) {
             <div className="flex items-center justify-between px-3 py-2.5 sm:px-4 sm:py-3">
                 <span className="font-semibold text-sm sm:text-base text-brand-800 dark:text-paper">
                     {color.name}
-                    <span className="sr-only">, view larger</span>
+                    <span className="sr-only">, {t("materials.viewLarger")}</span>
                 </span>
 
                 <span
