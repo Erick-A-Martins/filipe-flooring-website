@@ -1,5 +1,4 @@
 import { LuCheck, LuSettings, LuX } from "react-icons/lu";
-import { useTheme } from "@/components/theme-provider.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,6 +7,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet.tsx";
 import { FiMonitor, FiMoon, FiSun } from "react-icons/fi";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/components/theme-context.ts";
 
 function ThemeOptions() {
     const { t } = useTranslation();

@@ -1,15 +1,8 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-
-export type Theme = "light" | "dark" | "system";
-
-type ThemeContextValue = {
-    theme: Theme;
-    setTheme: (theme: Theme) => void;
-};
+import { type ReactNode, useEffect, useState } from "react";
+import type { Theme } from "@/components/theme-context";
+import { ThemeContext } from "@/components/theme-context";
 
 const STORAGE_KEY = "filipe-flooring-theme";
-
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function readSavedTheme(): Theme {
     const savedTheme = window.localStorage.getItem(STORAGE_KEY);
@@ -60,14 +53,4 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
             {children}
         </ThemeContext.Provider>
     );
-}
-
-export function useTheme() {
-    const context = useContext(ThemeContext);
-
-    if (!context) {
-        throw new Error("useTheme needs to be used inside ThemeProvider");
-    }
-
-    return context;
 }
