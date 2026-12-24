@@ -1,10 +1,12 @@
 import { ContactMethods, ContactForm } from "@/pages/Contact/components";
 import { FeaturesCard } from "@/components";
 import { features } from "@/pages/Contact/data";
+import { useTranslation } from "react-i18next";
 
 export default function Contact() {
+    const { t } = useTranslation();
     return (
-        <main className="bg-paper pb-12">
+        <main className="bg-paper dark:bg-brand-900 pb-12">
             <section className="
                 relative z-10
                 mx-auto py-12
@@ -17,14 +19,19 @@ export default function Contact() {
             >
                 <ContactMethods />
 
-                <div className="order-first min-w-0 lg:order-none lg:flex-1">
+                <div className="order-first w-full min-w-0 lg:order-none lg:flex-1">
                     <ContactForm />
                 </div>
 
             </section>
 
             <FeaturesCard
-                features={features}
+                features={features.map(({ id, icon, titleKey, descriptionKey }) => ({
+                    id,
+                    icon,
+                    title: t(titleKey),
+                    description: t(descriptionKey),
+                }))}
                 className="mx-auto w-full max-w-[1200px] px-5 md:px-10"
             />
         </main>

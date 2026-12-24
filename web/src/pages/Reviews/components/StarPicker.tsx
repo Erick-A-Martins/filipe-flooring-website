@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaStar } from "react-icons/fa";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type StarPickerProps = {
     value: number;
@@ -9,6 +10,7 @@ type StarPickerProps = {
 };
 
 export function StarPicker({ value, onChange, labelledBy }: StarPickerProps) {
+    const { i18n } = useTranslation();
     const [hover, setHover] = useState(0);
 
     return (
@@ -23,17 +25,17 @@ export function StarPicker({ value, onChange, labelledBy }: StarPickerProps) {
                     type="button"
                     role="radio"
                     aria-checked={value === n}
-                    aria-label={`${n} star${n > 1 ? 's' : ''}`}
+                    aria-label={new Intl.NumberFormat(i18n.resolvedLanguage).format(n)}
                     onClick={() => onChange(n)}
                     onMouseEnter={() => setHover(n)}
-                    className="cursor-pointer rounded p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#128030] focus-visible:ring-offset-2"
+                    className="cursor-pointer rounded p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-[#128030] focus-visible:ring-offset-2 dark:focus-visible:ring-wood dark:focus-visible:ring-offset-brand-800"
                 >
                     <FaStar
                         className={cn(
                             "size-8 transition-colors",
                             n <= (hover || value)
                                 ? "fill-amber-400 text-amber-400"
-                                : "fill-slate-200 text-slate-200",
+                                : "fill-slate-200 text-slate-200 dark:fill-brand-700 dark:text-brand-700",
                         )}
                     />
                 </button>

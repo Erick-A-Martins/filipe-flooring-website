@@ -21,6 +21,6 @@ export function timeAgo(iso: string) {
 }
 
 export function expiresIn(epochSeconds: number) {
-    const days = Math.ceil((epochSeconds * 1000 - Date.now()) / 86_400_00);
+    const days = Math.ceil((epochSeconds * 1000 - Date.now()) / 86_400_000);
     return days <= 1 ? "Deleted automatically within a day" : `Deleted automatically in ${days} days`;
 }

@@ -6,8 +6,11 @@ import { LuMail } from "react-icons/lu";
 import { IconButton } from "./IconButton";
 import { ContactButton } from "@/components/ContactButton";
 import { logo } from "@/assets/images";
+import { useTranslation } from "react-i18next";
 
 export function Footer() {
+    const { t } = useTranslation();
+
     return (
         <footer className="flex flex-col items-center justify-between gap-[3rem] bg-brand-800 px-8 py-16 text-paper">
 
@@ -15,7 +18,7 @@ export function Footer() {
                 <div className="flex flex-col gap-6">
                     <div className="flex justify-center items-center gap-4">
                         <NavLink to="/">
-                            <img src={logo} alt="Logo image" width={100} height={100}/>
+                            <img src={logo} alt={t("brand.logoAlt")} width={100} height={100}/>
                         </NavLink>
 
                         <div>
@@ -30,56 +33,56 @@ export function Footer() {
 
                     <div className="flex justify-center items-center gap-2">
                         <VscLocation className="size-5 text-wood" aria-hidden="true" />
-                        <span className="text-xs md:text-base font-light">Atlanta, GA & Surrounding Areas</span>
+                        <span className="text-xs md:text-base font-light">{t("footer.location")}</span>
                     </div>
                 </div>
 
                 <div className="flex flex-col md:flex-row gap-16 lg:gap-32">
                     <div className="flex flex-col items-center lg:items-start gap-4">
                         <div className="flex items-center gap-3">
-                            <span className="text-lg font-semibold">Navigate</span>
+                            <span className="text-lg font-semibold">{t("footer.navigate")}</span>
                             <span className="flex bg-wood w-[20px] h-[3px] rounded-full"></span>
                         </div>
-                        <nav className="flex flex-col gap-3" aria-label="Main navigation">
-                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-work">Our Work</NavLink>
-                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-lvp-colors">Our LVP Colors</NavLink>
-                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/reviews">Reviews</NavLink>
-                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/contact">Contact</NavLink>
+                        <nav className="flex flex-col gap-3" aria-label={t("nav.mainAria")}>
+                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-work">{t("nav.ourWork")}</NavLink>
+                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/our-lvp-colors">{t("nav.lvpColors")}</NavLink>
+                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/reviews">{t("nav.reviews")}</NavLink>
+                            <NavLink className="font-light hover:text-wood transition-colors duration-300" to="/contact">{t("nav.contact")}</NavLink>
                         </nav>
                     </div>
 
                     <div className="flex flex-col items-center lg:items-start gap-4">
                         <div className="flex items-center gap-3">
-                            <span className="text-lg font-semibold">Services</span>
+                            <span className="text-lg font-semibold">{t("footer.servicesTitle")}</span>
                             <span className="flex bg-wood w-[20px] h-[3px] rounded-full"></span>
                         </div>
 
                         <div className="flex flex-col gap-3">
-                            <span className="font-light">LVP Installation</span>
-                            <span className="font-light">Hardwood Flooring</span>
-                            <span className="font-light">Laminate Flooring</span>
-                            <span className="font-light">Stair Installation</span>
+                            <span className="font-light">{t("footer.lvpInstallation")}</span>
+                            <span className="font-light">{t("footer.hardwoodFlooring")}</span>
+                            <span className="font-light">{t("footer.laminateFlooring")}</span>
+                            <span className="font-light">{t("footer.stairInstallation")}</span>
                         </div>
                     </div>
                 </div>
 
                 <div className="flex flex-col items-center lg:items-start gap-4">
                     <div className="flex items-center gap-3">
-                        <span className="text-lg font-semibold">Follow us</span>
+                        <span className="text-lg font-semibold">{t("footer.followUs")}</span>
                         <span className="flex bg-wood w-[20px] h-[3px] rounded-full"></span>
                     </div>
 
                     <div className="flex gap-3">
                         <IconButton
                             href="https://www.instagram.com/filipeflooring"
-                            label="Intagram"
+                            label={t("footer.instagram")}
                         >
                             <FaInstagram className="block size-5 transition-colors duration-300 group-hover:text-wood" aria-hidden="true" />
                         </IconButton>
 
                         <IconButton
                             href="mailto:filipeflooring@gmail.com"
-                            label="Mail"
+                            label={t("footer.email")}
                         >
                             <LuMail className="block size-5 transition-colors duration-300 group-hover:text-wood" aria-hidden="true" />
                         </IconButton>
@@ -93,7 +96,7 @@ export function Footer() {
             <hr className="w-full h-[1px] border-none bg-[#6b6b6b]" />
 
             <div className="text-xs md:text-base mr-auto text-[#b7b7b7]">
-                &copy; 2026 Filipe Flooring. All rights reserved.
+                {t("footer.copyright", { year: new Date().getFullYear() })}
             </div>
 
         </footer>

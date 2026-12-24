@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/carousel";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type ProjectDialogProps = {
     project: Project | null,
@@ -17,12 +18,13 @@ type ProjectDialogProps = {
 };
 
 export function ProjectDialog({ project, open, onOpenChange }: ProjectDialogProps) {
+    const { t } = useTranslation();
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="gap-0 overflow-hidden border-0 p-0 sm:max-w-4xl">
-                <DialogTitle className="sr-only">Project photos</DialogTitle>
+            <DialogContent className="gap-0 overflow-hidden border-0 p-0 sm:max-w-4xl dark:[&_[data-slot=dialog-close]]:bg-brand-900/90 dark:[&_[data-slot=dialog-close]]:text-wood dark:[&_[data-slot=dialog-close]]:hover:bg-brand-700 dark:[&_[data-slot=dialog-close]]:hover:text-white">
+                <DialogTitle className="sr-only">{t("gallery.dialogTitle")}</DialogTitle>
                 <DialogDescription className="sr-only">
-                    Use the arrows or swipe to browse the photos of this project.
+                    {t("gallery.dialogDescription")}
                 </DialogDescription>
 
                 {project && <ProjectCarousel key={project.id} images={project.images} />}
@@ -32,6 +34,7 @@ export function ProjectDialog({ project, open, onOpenChange }: ProjectDialogProp
 }
 
 function ProjectCarousel({ images }: { images: string[] }) {
+    const { t } = useTranslation();
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
     const multiple = images.length > 1;
@@ -65,7 +68,7 @@ function ProjectCarousel({ images }: { images: string[] }) {
         <Carousel
             setApi={setApi}
             opts={{ loop: multiple, watchDrag: multiple }}
-            aria-label="Project photos"
+            aria-label={t("gallery.carouselLabel")}
             className="w-full"
         >
             <CarouselContent className="ml-0">
@@ -74,7 +77,7 @@ function ProjectCarousel({ images }: { images: string[] }) {
                         <div className="flex h-[60svh] items-center justify-center bg-black sm:h-[70svh] sm:max-h-[640px]">
                             <img
                                 src={src}
-                                alt={`Project photo ${i + 1} of ${images.length}`}
+                                alt={t("gallery.photoAlt", { current: i + 1, total: images.length })}
                                 className="max-h-full max-w-full object-contain"
                             />
                         </div>
@@ -84,15 +87,15 @@ function ProjectCarousel({ images }: { images: string[] }) {
 
             {multiple && (
                 <>
-                    <CarouselPrevious className="left-3 border-0 bg-white/85 hover:bg-white" />
-                    <CarouselNext className="right-3 border-0 bg-white/85 hover:bg-white" />
+                    <CarouselPrevious className="left-3 border-0 bg-white/85 text-brand-800 hover:bg-white hover:text-brand-700 dark:border dark:border-wood/50 dark:bg-brand-900/90 dark:text-wood dark:hover:bg-brand-700 dark:hover:text-white" />
+                    <CarouselNext className="right-3 border-0 bg-white/85 text-brand-800 hover:bg-white hover:text-brand-700 dark:border dark:border-wood/50 dark:bg-brand-900/90 dark:text-wood dark:hover:bg-brand-700 dark:hover:text-white" />
 
                     <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
                         {images.map((_, i) => (
                             <button
                                 key={i}
                                 type="button"
-                                aria-label={`Go to photo ${i + 1}`}
+                                aria-label={t("gallery.goToPhoto", { number: i + 1 })}
                                 aria-current={i === current}
                                 onClick={() => api?.scrollTo(i)}
                                 className={cn(

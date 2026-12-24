@@ -15,7 +15,7 @@ interface FeaturesCardProps {
 export function FeaturesCard({ features, className = "" }: FeaturesCardProps) {
     return (
         <section className={className}>
-            <div className="grid grid-cols-2 lg:grid-cols-4 items-center bg-white rounded-xl shadow-md">
+            <div className="grid grid-cols-2 lg:grid-cols-4 items-center bg-card dark:bg-brand-800 rounded-xl shadow-md dark:shadow-brand-700">
                 {features.map((feature) => {
                     const Icon = feature.icon;
 
@@ -33,11 +33,11 @@ export function FeaturesCard({ features, className = "" }: FeaturesCardProps) {
                                 w-full h-full"
                         >
                             <div className="w-fit h-fit rounded-full p-3 bg-green-translucent">
-                                <Icon className="size-5 text-brand-800" />
+                                <Icon className="size-5 text-brand-800 dark:text-primary" />
                             </div>
                             <div className="flex flex-col">
                                 <span className="text-sm md:text-base font-semibold">{feature.title}</span>
-                                <span className="text-xs md:text-sm text-gray-muted-200">{feature.description}</span>
+                                <span className="text-xs md:text-sm text-gray-muted-200 dark:text-primary">{feature.description}</span>
                             </div>
                         </div>
                     );

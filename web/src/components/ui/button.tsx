@@ -8,11 +8,11 @@ const buttonVariants = cva(
         variants: {
             variant: {
                 default: "bg-primary text-primary-foreground hover:bg-primary/80",
-                primary: "border-brand-500 bg-green-translucent hover:bg-green-translucent-200 hover:text-brand-700 text-brand-700 aria-expanded:bg-muted aria-expanded:text-brand-500",
+                primary: "border-brand-500 bg-green-translucent hover:bg-green-translucent-200 hover:text-brand-700 text-brand-700 aria-expanded:bg-muted aria-expanded:text-brand-500 dark:border-brand-400 dark:bg-brand-500 dark:text-brand-900 dark:hover:bg-brand-400 dark:hover:text-brand-900 dark:active:bg-brand-700 dark:active:text-white dark:aria-expanded:bg-brand-600 dark:aria-expanded:text-white",
                 outline:
                     "shadow-md border border-transparent bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
                 secondary:
-                    "bg-white border-border text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_2%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                    "bg-white border-border text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_2%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground dark:border dark:border-brand-700 dark:bg-brand-900/70 dark:text-paper dark:hover:bg-brand-700 dark:hover:text-white dark:active:bg-brand-800 dark:aria-expanded:bg-brand-700 dark:aria-expanded:text-white",
                 ghost:
                     "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
                 destructive:

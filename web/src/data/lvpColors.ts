@@ -7,11 +7,11 @@ export type LvpColor = {
     image: string,
 };
 
-export const toneInfo: Record<LvpTone, { label: string, dot: string }> = {
-    light: { label: "Light", dot: "#e8d2ac" },
-    warm: { label: "Warm", dot: "#c98a3c" },
-    dark: { label: "Dark", dot: "#5a4636" },
-    gray: { label: "Gray", dot: "#a9a39a" },
+export const toneInfo: Record<LvpTone, { dot: string }> = {
+    light: { dot: "#e8d2ac" },
+    warm: { dot: "#c98a3c" },
+    dark: { dot: "#5a4636" },
+    gray: { dot: "#a9a39a" },
 };
 
 const images = import.meta.glob<string>("../assets/images/colors/*.webp", {

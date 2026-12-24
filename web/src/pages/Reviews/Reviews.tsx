@@ -13,22 +13,27 @@ import {
     ReviewsList,
     ReviewsSkeleton
 } from "@/pages/Reviews/components";
+import { useTranslation } from "react-i18next";
 
 export default function Reviews() {
+    const { t } = useTranslation();
     const { stats, status, retry } = useReviewStats();
     const [filter, setFilter] = useState<ReviewFilterValue>("all");
     const [reviewOpen, setReviewOpen] = useState(false);
 
-    const filters = stats ? buildFilters(stats) : [];
+    const filters = stats ? buildFilters(stats).map((item) => ({
+        ...item,
+        label: item.value === "all" ? t("reviews.all") : item.label,
+    })) : [];
     const total = filters.find((f) => f.value === filter)?.count ?? 0;
     const openReviewForm = () => setReviewOpen(true);
 
     return (
-        <main className="bg-paper">
+        <main className="bg-paper dark:bg-brand-900">
             <section className="mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 xl:px-10 xl:py-14">
                 <SectionHeader
-                    title="Reviews & Feedback"
-                    description="See what our customers are saying about FILIPE Flooring."
+                    title={t("reviews.title")}
+                    description={t("reviews.description")}
                     className="flex flex-col items-center gap-3 md:items-start"
                 />
 
@@ -37,7 +42,7 @@ export default function Reviews() {
                         {stats ? (
                             <RatingSummary stats={stats} onLeaveReview={openReviewForm} />
                         ) : (
-                            <div className="h-72 animate-plus rounded-3xl bg-white ring-1 ring-black/5" />
+                            <div className="h-72 animate-plus rounded-3xl bg-white ring-1 ring-black/5 dark:bg-brand-800 dark:ring-brand-700" />
                         )}
                         <HighlightBadges />
                     </div>
@@ -54,8 +59,8 @@ export default function Reviews() {
                     </div>
                 </div>
 
-                <Button size="lg" className="mt-8 w-full xl:hidden" onClick={openReviewForm}>
-                    <LuPenLine /> Leave a Review
+                <Button size="lg" className="mt-8 w-full dark:bg-white dark:text-brand-900 dark:hover:bg-paper xl:hidden" onClick={openReviewForm}>
+                    <LuPenLine /> {t("reviews.leaveReview")}
                 </Button>
 
                 <ReviewForm open={reviewOpen} onOpenChange={setReviewOpen} />

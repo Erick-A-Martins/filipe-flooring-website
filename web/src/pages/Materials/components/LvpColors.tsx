@@ -7,20 +7,22 @@ import { Button } from "@/components/ui/button";
 import { LuChevronDown } from "react-icons/lu";
 import { FeaturesCard, SectionHeader } from "@/components";
 import { features } from "@/pages/Materials/data";
+import { useTranslation } from "react-i18next";
 
 const INITIAL_ROWS = 3;
 const STEP_ROWS = 3;
 
 type ToneFilter = LvpTone | "all";
 
-const filters: { value: ToneFilter; label: string; dot?: string }[] = [
-    { value: "all", label: "All" },
+const filters: { value: ToneFilter; labelKey: string; dot?: string }[] = [
+    { value: "all", labelKey: "materials.all" },
     ...(Object.entries(toneInfo) as [LvpTone, (typeof toneInfo)[LvpTone]][]).map(
-        ([value, { label, dot }]) => ({ value, label, dot }),
+        ([value, { dot }]) => ({ value, labelKey: `materials.${value}`, dot }),
     ),
 ];
 
 export function LvpColors() {
+    const { t } = useTranslation();
     const columns = useColumns();
     const [tone, setTone] = useState<ToneFilter>("all");
     const [rows, setRows] = useState(INITIAL_ROWS);
@@ -35,26 +37,31 @@ export function LvpColors() {
     }
 
     return (
-        <section aria-labelledby="lvp-colors-title" className="py-12 px-12">
+        <section aria-labelledby="lvp-colors-title" className="py-12 px-6">
 
             <SectionHeader
-                title="Our LVP Colors"
-                description="Explore our selection of premium LVP flooring. More colors available upon request."
+                title={t("materials.title")}
+                description={t("materials.description")}
                 className="flex flex-col gap-3 text-center"
             />
 
             <FeaturesCard
-                className="mx-auto w-full max-w-[1400px] px-5 pt-12 md:px-10"
-                features={features}
+                className="mx-auto w-full max-w-[1400px] pt-12 md:px-10"
+                features={features.map(({ id, icon, titleKey, descriptionKey }) => ({
+                    id,
+                    icon,
+                    title: t(titleKey),
+                    description: t(descriptionKey),
+                }))}
             />
 
             <div
                 role="group"
-                aria-label="Filter colors by tone"
+                aria-label={t("materials.filterLabel")}
                 className="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]
                     sm:mx-0 sm:mt-8 sm:justify-center sm:overflow-visible sm:px-0"
             >
-                {filters.map(({ value, label, dot }) => (
+                {filters.map(({ value, labelKey, dot }) => (
                     <button
                         key={value}
                         type="button"
@@ -62,7 +69,9 @@ export function LvpColors() {
                         onClick={() => changeTone(value)}
                         className={cn(
                             "cursor-pointer inline-flex h-10 shrink-0 items-center gap-2 rounded-full border-[1.5px] px-5 text-[15px] font-medium transition-colors",
-                            tone === value ? "border-brand-700 bg-brand-700 text-white" : "bg-white hover:border-primary",
+                            tone === value
+                                ? "border-brand-700 bg-brand-700 text-white dark:border-brand-400 dark:bg-brand-500 dark:text-brand-900 dark:hover:border-brand-500 dark:hover:bg-brand-700 dark:hover:text-white"
+                                : "bg-white hover:border-primary dark:border-brand-700 dark:bg-brand-800 dark:text-paper dark:hover:border-wood dark:hover:bg-brand-700",
                         )}
                     >
                         {dot && (
@@ -72,7 +81,7 @@ export function LvpColors() {
                                 style={{ background: dot }}
                             />
                         )}
-                        {label}
+                        {t(labelKey)}
                     </button>
                 ))}
             </div>
@@ -84,13 +93,13 @@ export function LvpColors() {
             </div>
 
             <div className="mt-9 text-center">
-                <p aria-live="polite" className="text-[15px] text-gray-muted-200">
-                    Showing <b className="text-brand-800">{shown.length}</b> of {filtered.length} colors
+                <p aria-live="polite" className="text-[15px] text-gray-muted-200 dark:text-paper/70">
+                    {t("materials.showing", { shown: shown.length, total: filtered.length })}
                 </p>
 
-                <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-60 overflow-hidden rounded-full bg-border">
+                <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-60 overflow-hidden rounded-full bg-border dark:bg-brand-700">
                     <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand-800 to-brand-400 transition-[width] duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-brand-800 to-brand-400 transition-[width] duration-300 dark:from-brand-500 dark:to-wood"
                         style={{ width: `${(shown.length / filtered.length) * 100}%` }}
                     />
                 </div>
@@ -99,10 +108,10 @@ export function LvpColors() {
                     <Button
                         variant="outline"
                         size="lg"
-                        className="mt-5"
+                        className="mt-5 dark:border-brand-500/50 dark:bg-brand-800 dark:text-paper dark:hover:bg-brand-700 dark:hover:text-white"
                         onClick={() => setRows((r) => r + STEP_ROWS)}
                     >
-                        Show more colors <LuChevronDown />
+                        {t("materials.showMore")} <LuChevronDown />
                     </Button>
                 )}
             </div>

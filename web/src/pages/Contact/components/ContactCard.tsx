@@ -24,15 +24,15 @@ export function ContactCard({contacts}: ContactCardProps) {
                     className="flex gap-4
                         items-center justify-between
                         p-6 py-8 md:py-12
-                        bg-white rounded-xl shadow-lg w-full"
+                        bg-card dark:bg-brand-800 rounded-xl shadow-lg w-full dark:shadow-md dark:shadow-brand-700"
                 >
                     <div className="flex gap-4 items-center">
                         <div className="w-fit h-fit rounded-lg p-3 bg-green-translucent">
-                            <Icon className="size-5 text-brand-800" />
+                            <Icon className="size-5 text-brand-800 dark:text-primary" />
                         </div>
 
                         <div className="flex flex-col">
-                            <span className="text-sm text-gray-muted-200">{title}</span>
+                            <span className="text-sm text-gray-muted-200 dark:text-primary">{title}</span>
                             <span className="text-sm md:text-base font-semibold">{contact}</span>
                         </div>
                     </div>
