@@ -28,7 +28,3 @@ export const bulkBody = z.object({
     action: z.enum(["approve", "reject"]),
     ids: z.array(z.string().min(1).max(64)).min(1).max(25),
 });
-
-export const createProjectBody = z.object({
-    title: z.string().trim().min(1).max(100),
-});

@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { zValidator } from "@hono/zod-validator";
-import { actionBody, adminListQuery, bulkBody, createReviewBody, listQuery, createProjectBody } from "./schemas";
+import { actionBody, adminListQuery, bulkBody, createReviewBody, listQuery } from "./schemas";
 import {
     BadCursorError,
     createReview,
@@ -16,10 +16,7 @@ import {
     moderateReview,
     ReviewNotFoundError
 } from "./db/moderation";
-import { addProjectMedia, createProject, listProjects } from "./db/projects";
-import { randomUUID } from "node:crypto";
-import { MEDIA_BUCKET, s3 } from "./storage/s3";
-import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { projectsRoutes } from "./features/projects/projects.routes";
 
 type ReviewService = {
     listReviews: typeof listReviews;
@@ -39,6 +36,7 @@ export function createApp(service: ReviewService = { listReviews, getStats, crea
 
     // rotas de admin
     admin.use("*", requireAdmin);
+    admin.route("/", projectsRoutes);
 
     admin.get("/stats", async (c) => c.json(await getAdminStats()));
 
@@ -69,84 +67,6 @@ export function createApp(service: ReviewService = { listReviews, getStats, crea
         }
 
         return c.json({ results });
-    });
-
-    admin.post("/projects", zValidator("json", createProjectBody),
-        async (c) => {
-            const project = await createProject(c.req.valid("json"));
-            return c.json(project, 201);
-        }
-    );
-
-    admin.post("/projects/:projectId/media", async (c) => {
-        const body = await c.req.parseBody();
-        const file = body.file;
-
-        if (!(file instanceof  File)) {
-            return c.json({ error: "A file is required" }, 400);
-        }
-
-        const typeByMime: Record<string, "image" | "video"> = {
-            "image/webp": "image",
-            "video/mp4": "video",
-        }
-
-        const mediaType = typeByMime[file.type];
-
-        if (!mediaType) {
-            return c.json({ error: "Only WebP images and MP4 videos are allowed" }, 415,);
-        }
-
-        const projectId = c.req.param("projectId");
-        const mediaId = randomUUID();
-        const extension = mediaType === "image" ? "webp" : "mp4";
-        const objectKey = `projects/${projectId}/${mediaId}.${extension}`;
-        const bytes = new Uint8Array(await file.arrayBuffer());
-
-        await s3.send(
-            new PutObjectCommand({
-                Bucket: MEDIA_BUCKET,
-                Key: objectKey,
-                Body: bytes,
-                ContentType: file.type,
-            }),
-        );
-
-        try {
-            const media = await addProjectMedia(projectId, {
-                mediaId,
-                type: mediaType,
-                objectKey,
-                contentType: file.type,
-            });
-
-            if (!media) {
-                await s3.send(
-                    new DeleteObjectCommand({
-                        Bucket: MEDIA_BUCKET,
-                        Key: objectKey,
-                    }),
-                );
-
-                return c.json({ error: "Project not found" }, 404);
-            }
-
-            return c.json(media, 201);
-        } catch (error) {
-            await s3.send(
-                new DeleteObjectCommand({
-                    Bucket: MEDIA_BUCKET,
-                    Key: objectKey,
-                }),
-            );
-
-            throw error;
-        }
-    });
-
-    admin.get("/projects", async (c) => {
-        const projects = await listProjects();
-        return c.json({ items: projects });
     });
 
     app.route("/admin", admin);

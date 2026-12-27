@@ -1,38 +1,10 @@
-import { randomUUID } from "node:crypto";
-import { db } from "./client";
+import { db } from "../../db/client";
 import { GetCommand, PutCommand, ScanCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import type { Project, ProjectMedia } from "./projects.types";
 
 const PROJECTS_TABLE = process.env.PROJECTS_TABLE ?? "Projects";
 
-export type ProjectMedia = {
-    mediaId: string;
-    type: "image" | "video";
-    objectKey: string;
-    contentType: string;
-    position: number;
-};
-
-type Project = {
-    projectId: string;
-    title: string;
-    status: "draft" | "published";
-    createdAt: string;
-    updatedAt: string;
-    media: ProjectMedia[];
-};
-
-export async function createProject(input: { title: string }): Promise<Project> {
-    const now = new Date().toISOString();
-
-    const project: Project = {
-        projectId: randomUUID(),
-        title: input.title.trim(),
-        status: "draft",
-        createdAt: now,
-        updatedAt: now,
-        media: [],
-    };
-
+export async function insertProject(project: Project) {
     await db.send(
         new PutCommand({
             TableName: PROJECTS_TABLE,
@@ -40,11 +12,9 @@ export async function createProject(input: { title: string }): Promise<Project> 
             ConditionExpression: "attribute_not_exists(projectId)",
         }),
     );
-
-    return project;
 }
 
-export async function listProjects(): Promise<Project[]> {
+export async function getProjects(): Promise<Project[]> {
     const result = await db.send(
         new ScanCommand({
             TableName: PROJECTS_TABLE,
@@ -54,7 +24,10 @@ export async function listProjects(): Promise<Project[]> {
     return (result.Items ?? []) as Project[];
 }
 
-export async function addProjectMedia(projectId: string, media: Omit<ProjectMedia, "position">,) {
+export async function appendProjectMedia(
+    projectId: string,
+    media: Omit<ProjectMedia, "position">,
+) {
     const result = await db.send(
         new GetCommand({
             TableName: PROJECTS_TABLE,
