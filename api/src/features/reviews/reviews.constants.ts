@@ -1,0 +1,1 @@
+export const REJECTED_RETENTION_DAYS = 30;
