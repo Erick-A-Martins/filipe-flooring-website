@@ -3,7 +3,8 @@ import { MainLayout } from "./layouts";
 import { Contact, Gallery, Home, Materials, Reviews } from "@/pages";
 import { lazy, Suspense } from "react";
 
-const AdminReviews = lazy(() => import('@/pages/AdminReviews/AdminReviews'))
+const AdminReviews = lazy(() => import("@/pages/AdminReviews/AdminReviews"));
+const AdminProjects = lazy(() => import("@/pages/AdminProjects/AdminProjects"));
 
 function App() {
     return (
@@ -20,6 +21,14 @@ function App() {
                 element={
                     <Suspense fallback={null}>
                         <AdminReviews />
+                    </Suspense>
+                }
+            />
+            <Route
+                path="/admin/projects"
+                element={
+                    <Suspense fallback={null}>
+                        <AdminProjects />
                     </Suspense>
                 }
             />

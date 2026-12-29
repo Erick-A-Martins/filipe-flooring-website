@@ -194,8 +194,14 @@
     "validationMessage": "प्रोजेक्ट के बारे में थोड़ा और बताएँ।"
   },
   "admin": {
-    "title": "समीक्षा मॉडरेशन",
+    "reviewsTitle": "समीक्षा प्रबंधन",
+    "projectsTitle": "प्रोजेक्ट प्रबंधन",
     "admin": "एडमिन",
+    "sections": "एडमिन सेक्शन",
+    "nav": {
+      "reviews": "समीक्षाएँ",
+      "projects": "प्रोजेक्ट"
+    },
     "signedIn": "Cognito से लॉग इन",
     "signOut": "लॉग आउट",
     "filterStatus": "स्थिति के अनुसार फ़िल्टर",

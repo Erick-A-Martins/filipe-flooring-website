@@ -1,6 +1,6 @@
-import type { AuthStatus } from "@/types/moderation";
+import type { AuthStatus } from "@/types/moderation.ts";
 import type { ReactNode } from "react";
-import { AccessDenied, AdminSignIn, AuthLoading } from "@/pages/AdminReviews/components/AdminSignIn";
+import { AccessDenied, AdminSignIn, AuthLoading } from "@/pages/AdminReviews/components/AdminSignIn.tsx";
 
 type AdminGateProps = {
     status: AuthStatus;

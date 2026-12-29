@@ -194,8 +194,14 @@
     "validationMessage": "请再介绍一些项目情况。"
   },
   "admin": {
-    "title": "评价管理",
+    "reviewsTitle": "评价管理",
+    "projectsTitle": "项目管理",
     "admin": "管理员",
+    "sections": "管理栏目",
+    "nav": {
+      "reviews": "评价",
+      "projects": "项目"
+    },
     "signedIn": "已通过 Cognito 登录",
     "signOut": "退出登录",
     "filterStatus": "按状态筛选",

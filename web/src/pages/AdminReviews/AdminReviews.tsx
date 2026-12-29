@@ -2,8 +2,6 @@ import type { AdminStats, ModerationAction, ModerationStatus } from "@/types/mod
 import { useState } from "react";
 import {
     ActionError,
-    AdminGate,
-    AdminHeader,
     BulkActionBar,
     ModerationList,
     StatCards,
@@ -14,6 +12,7 @@ import { useAdminReviews } from "@/pages/AdminReviews/hooks/useAdminReviews.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { useAdminAuth } from "@/auth/useAdminAuth.ts";
 import { useTranslation } from "react-i18next";
+import { AdminHeader, AdminGate } from "@/components/admin";
 
 const emptyStats: AdminStats = { pending: 0, approved: 0, rejected: 0, average: 0 };
 
@@ -61,7 +60,11 @@ function AdminPanel({ token, email, onSignOut }: { token: string; email: string;
 
     return (
         <div className="min-h-svh bg-paper dark:bg-brand-900">
-            <AdminHeader email={email} onSignOut={onSignOut} />
+            <AdminHeader
+                email={email}
+                activeSection="reviews"
+                onSignOut={onSignOut}
+            />
 
             <main className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-6 sm:px-8 xl:px-10 xl:py-10">
                 {statsStatus === "error" && <ActionError message={t("admin.loadTotalsError")} onDismiss={refresh} />}
@@ -128,10 +131,15 @@ export default function AdminReviews() {
 
     return (
         <>
-            <title>{t("admin.title")}</title>
+            <title>{t("admin.reviewsTitle")}</title>
             <meta name="robots" content="noindex" />
 
-            <AdminGate status={auth.status} email={auth.email} onSignIn={auth.signIn} onSignOut={auth.signOut}>
+            <AdminGate
+                status={auth.status}
+                email={auth.email}
+                onSignIn={auth.signIn}
+                onSignOut={auth.signOut}
+            >
                 {auth.token && <AdminPanel token={auth.token} email={auth.email} onSignOut={auth.signOut} />}
             </AdminGate>
         </>

@@ -194,8 +194,14 @@
     "validationMessage": "Hãy cho chúng tôi biết thêm về dự án."
   },
   "admin": {
-    "title": "Duyệt đánh giá",
+    "reviewsTitle": "Quản lý đánh giá",
+    "projectsTitle": "Quản lý công trình",
     "admin": "Quản trị",
+    "sections": "Mục quản trị",
+    "nav": {
+      "reviews": "Đánh giá",
+      "projects": "Công trình"
+    },
     "signedIn": "Đã đăng nhập Cognito",
     "signOut": "Đăng xuất",
     "filterStatus": "Lọc theo trạng thái",

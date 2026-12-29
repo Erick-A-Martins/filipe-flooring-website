@@ -194,8 +194,14 @@
     "validationMessage": "Cuéntenos un poco más sobre su proyecto."
   },
   "admin": {
-    "title": "Moderación de reseñas",
+    "reviewsTitle": "Moderación de reseñas",
+    "projectsTitle": "Gestión de proyectos",
     "admin": "Admin",
+    "sections": "Secciones de administración",
+    "nav": {
+      "reviews": "Reseñas",
+      "projects": "Proyectos"
+    },
     "signedIn": "Sesión iniciada con Cognito",
     "signOut": "Cerrar sesión",
     "filterStatus": "Filtrar por estado",

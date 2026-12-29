@@ -194,8 +194,14 @@
     "validationMessage": "Ajoutez quelques détails sur votre projet."
   },
   "admin": {
-    "title": "Modération des avis",
+    "reviewsTitle": "Modération des avis",
+    "projectsTitle": "Gestion des projets",
     "admin": "Admin",
+    "sections": "Sections d’administration",
+    "nav": {
+      "reviews": "Avis",
+      "projects": "Projets"
+    },
     "signedIn": "Connecté avec Cognito",
     "signOut": "Déconnexion",
     "filterStatus": "Filtrer par statut",

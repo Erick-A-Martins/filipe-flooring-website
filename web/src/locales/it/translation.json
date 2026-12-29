@@ -194,8 +194,14 @@
     "validationMessage": "Aggiungi qualche dettaglio sul progetto."
   },
   "admin": {
-    "title": "Moderazione recensioni",
+    "reviewsTitle": "Moderazione recensioni",
+    "projectsTitle": "Gestione progetti",
     "admin": "Admin",
+    "sections": "Sezioni admin",
+    "nav": {
+      "reviews": "Recensioni",
+      "projects": "Progetti"
+    },
     "signedIn": "Accesso con Cognito",
     "signOut": "Esci",
     "filterStatus": "Filtra per stato",

@@ -194,8 +194,14 @@
     "validationMessage": "Conte um pouco mais sobre seu projeto."
   },
   "admin": {
-    "title": "Moderação de avaliações",
+    "reviewsTitle": "Moderação de avaliações",
+    "projectsTitle": "Gestão de projetos",
     "admin": "Admin",
+    "sections": "Seções do admin",
+    "nav": {
+      "reviews": "Avaliações",
+      "projects": "Projetos"
+    },
     "signedIn": "Conectado com Cognito",
     "signOut": "Sair",
     "filterStatus": "Filtrar por status",
