@@ -5,6 +5,7 @@ import * as mediaStorage from "./project-media.storage";
 
 export class UnsupportedProjectMediaError extends Error {}
 export class ProjectNotFoundError extends Error {}
+export class InvalidProjectMediaOrderError extends Error {}
 
 const typeByMime: Record<string, "image" | "video"> = {
     "image/webp": "image",
@@ -85,4 +86,45 @@ export async function deleteMedia(projectId: string, mediaId: string) {
     }
 
     await mediaStorage.deleteMedia(media.objectKey);
+}
+
+export async function reorderMedia(projectId: string, mediaIds: string[]) {
+    const project = await repository.getProjectById(projectId);
+
+    if (!project) {
+        throw new ProjectNotFoundError("Project not found");
+    }
+
+    const existingIds = project.media.map((media) => media.mediaId);
+
+    const hasSameMedia =
+        mediaIds.length === existingIds.length &&
+        new Set(mediaIds).size === mediaIds.length &&
+        mediaIds.every((id) => existingIds.includes(id));
+
+    if (!hasSameMedia) {
+        throw new InvalidProjectMediaOrderError("mediaIds must include every project media exactly once");
+    }
+
+    const reorderedMedia = mediaIds.map((mediaId, position) => {
+        const media = project.media.find((item) => item.mediaId === mediaId)!;
+
+        return { ...media, position };
+    });
+
+    await repository.updateProjectMediaOrder(projectId, reorderedMedia);
+}
+
+export async function deleteProject(projectId: string) {
+    const project = await repository.getProjectById(projectId);
+
+    if (!project) {
+        throw new ProjectNotFoundError("Project not found");
+    }
+
+    for (const media of project.media) {
+        await mediaStorage.deleteMedia(media.objectKey);
+    }
+
+    await repository.deleteProject(projectId);
 }

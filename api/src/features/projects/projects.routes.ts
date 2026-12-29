@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
-import { createProjectBody } from "./projects.schema";
+import { createProjectBody, reorderProjectMediaBody } from "./projects.schema";
 import * as projectsService from "./projects.service";
-import { ProjectNotFoundError, UnsupportedProjectMediaError } from "./projects.service";
+import { InvalidProjectMediaOrderError, ProjectNotFoundError, UnsupportedProjectMediaError } from "./projects.service";
 
 export const projectsRoutes = new Hono();
 
@@ -64,3 +64,41 @@ projectsRoutes.delete(
         return c.body(null, 204);
     }
 );
+
+projectsRoutes.patch(
+    "/projects/:projectId/media/order",
+    zValidator("json", reorderProjectMediaBody),
+    async (c) => {
+        try {
+            await projectsService.reorderMedia(
+                c.req.param("projectId"),
+                c.req.valid("json").mediaIds,
+            );
+
+            return c.body(null, 204);
+        } catch (error) {
+            if (error instanceof InvalidProjectMediaOrderError) {
+                return c.json({ error: error.message }, 400);
+            }
+
+            if (error instanceof ProjectNotFoundError) {
+                return c.json({ error: error.message }, 404);
+            }
+
+            throw error;
+        }
+    },
+);
+
+projectsRoutes.delete("/projects/:projectId", async (c) => {
+    try {
+        await projectsService.deleteProject(c.req.param("projectId"));
+        return c.body(null, 204);
+    } catch (error) {
+        if (error instanceof ProjectNotFoundError) {
+            return c.json({ error: error.message }, 404);
+        }
+
+        throw error;
+    }
+});
