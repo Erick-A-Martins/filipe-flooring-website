@@ -31,8 +31,20 @@ export async function createProject(input: { title: string }): Promise<Project> 
 }
 
 // lista os projetos
-export function listProjects(): Promise<Project[]> {
-    return repository.getProjects();
+export async function listProjects(): Promise<Project[]> {
+    const projects = await repository.getProjects();
+
+    return Promise.all(
+        projects.map(async (project) => ({
+            ...project,
+            media: await Promise.all(
+                project.media.map(async (media) => ({
+                    ...media,
+                    url: await mediaStorage.getMediaUrl(media.objectKey),
+                })),
+            ),
+        })),
+    );
 }
 
 // faz o upload da imagem ou video

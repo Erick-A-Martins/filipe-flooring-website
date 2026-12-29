@@ -1,14 +1,19 @@
 import { useAdminAuth } from "@/auth/useAdminAuth.ts";
 import { useTranslation } from "react-i18next";
 import { AdminHeader, AdminGate } from "@/components/admin";
+import { useAdminProjects } from "@/pages/AdminProjects/hooks/useAdminProjects";
 
 function ProjectsPanel({
+    token,
     email,
     onSignOut,
 }: {
+    token: string;
     email: string;
     onSignOut: () => void;
 }) {
+    const { projects, status, retry } = useAdminProjects(token, onSignOut);
+
     return (
         <div className="min-h-svh bg-paper dark:bg-brand-900">
             <AdminHeader
@@ -21,9 +26,21 @@ function ProjectsPanel({
                 <h2 className="text-2xl font-bold text-brand-900 dark:text_white">
                     Projects
                 </h2>
-                <p className="text-sm text-brand-700 dark:text-brand-100/70">
-                    Manage the work shown in your gallery.
-                </p>
+
+                {status === "loading" && <p>Loading projects...</p>}
+
+                {status === "error" && (
+                    <div role="alert">
+                        <p>Couldn't load projects.</p>
+                        <button type="button" onClick={retry}>
+                            Try again
+                        </button>
+                    </div>
+                )}
+
+                {status === "ready" && (
+                    <p>{projects.length} projects loaded.</p>
+                )}
             </main>
         </div>
     );
@@ -45,7 +62,11 @@ export default function AdminProjects() {
                 onSignOut={auth.signOut}
             >
                 {auth.token && (
-                    <ProjectsPanel email={auth.email} onSignOut={auth.signOut} />
+                    <ProjectsPanel
+                        token={auth.token}
+                        email={auth.email}
+                        onSignOut={auth.signOut}
+                    />
                 )}
             </AdminGate>
         </>

@@ -1,5 +1,6 @@
 import { MEDIA_BUCKET, s3 } from "../../storage/s3";
-import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 export async function putMedia(
     key: string,
@@ -22,5 +23,16 @@ export async function deleteMedia(key: string) {
             Bucket: MEDIA_BUCKET,
             Key: key,
         }),
+    );
+}
+
+export function getMediaUrl(key: string) {
+    return getSignedUrl(
+        s3,
+        new GetObjectCommand({
+            Bucket: MEDIA_BUCKET,
+            Key: key,
+        }),
+        { expiresIn: 300 },
     );
 }

@@ -16,7 +16,7 @@ export class HttpError extends Error {
     }
 }
 
-async function adminRequest<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+export async function adminRequest<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
     const res = await fetch(`${API_URL}/admin${path}`, {
         ...init,
         headers: {
