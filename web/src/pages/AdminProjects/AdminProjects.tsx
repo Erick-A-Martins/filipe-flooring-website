@@ -2,6 +2,8 @@ import { useAdminAuth } from "@/auth/useAdminAuth.ts";
 import { useTranslation } from "react-i18next";
 import { AdminHeader, AdminGate } from "@/components/admin";
 import { useAdminProjects } from "@/pages/AdminProjects/hooks/useAdminProjects";
+import { ProjectStats } from "@/pages/AdminProjects/components/ProjectStats.tsx";
+import { ProjectCard } from "@/pages/AdminProjects/components/ProjectCard.tsx";
 
 function ProjectsPanel({
     token,
@@ -26,6 +28,9 @@ function ProjectsPanel({
                 <h2 className="text-2xl font-bold text-brand-900 dark:text_white">
                     Projects
                 </h2>
+                <p className="text-sm text-brand-700 dark:text-brand-100/70">
+                    Manage the work shown in your gallery.
+                </p>
 
                 {status === "loading" && <p>Loading projects...</p>}
 
@@ -39,7 +44,20 @@ function ProjectsPanel({
                 )}
 
                 {status === "ready" && (
-                    <p>{projects.length} projects loaded.</p>
+                    <>
+                        <ProjectStats projects={projects} />
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                            {projects.map((project) => (
+                                <ProjectCard
+                                    key={project.projectId}
+                                    project={project}
+                                    onEdit={(selectedProject) => {
+                                        console.log("Abrir editor mesmo:", selectedProject.projectId)
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </>
                 )}
             </main>
         </div>
