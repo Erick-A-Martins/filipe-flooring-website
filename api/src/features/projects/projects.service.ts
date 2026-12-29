@@ -76,3 +76,13 @@ export async function uploadMedia(projectId: string, file: File) {
 
     return media;
 }
+
+export async function deleteMedia(projectId: string, mediaId: string) {
+    const media = await repository.removeProjectMedia(projectId, mediaId);
+
+    if (!media) {
+        throw new ProjectNotFoundError("Project or media not found");
+    }
+
+    await mediaStorage.deleteMedia(media.objectKey);
+}

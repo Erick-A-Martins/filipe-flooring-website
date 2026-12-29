@@ -52,3 +52,15 @@ projectsRoutes.get(
         const projects = await projectsService.listProjects();
         return c.json({ items: projects });
 });
+
+projectsRoutes.delete(
+    "/projects/:projectId/media/:mediaId",
+    async (c) => {
+        await projectsService.deleteMedia(
+            c.req.param("projectId"),
+            c.req.param("mediaId")
+        );
+
+        return c.body(null, 204);
+    }
+);

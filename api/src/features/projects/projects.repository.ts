@@ -28,17 +28,13 @@ export async function appendProjectMedia(
     projectId: string,
     media: Omit<ProjectMedia, "position">,
 ) {
-    const result = await db.send(
-        new GetCommand({
-            TableName: PROJECTS_TABLE,
-            Key: { projectId },
-        }),
-    );
+    const project = await getProjectById(projectId);
+    if (!project) return null;
 
-    if (!result.Item) return null;
-
-    const position = (result.Item.media as ProjectMedia[] | undefined)?.length ?? 0;
-    const item = { ...media, position };
+    const item: ProjectMedia = {
+        ...media,
+        position: project.media.length,
+    };
 
     await db.send(
         new UpdateCommand({
@@ -55,4 +51,45 @@ export async function appendProjectMedia(
     );
 
     return item;
+}
+
+export async function getProjectById(projectId: string): Promise<Project | null> {
+    const result = await db.send(
+        new GetCommand({
+            TableName: PROJECTS_TABLE,
+            Key: { projectId },
+        }),
+    );
+
+    return (result.Item as Project) ?? null;
+}
+
+export async function removeProjectMedia(projectId: string, mediaId: string) {
+    const project = await getProjectById(projectId);
+    if (!project) return null;
+
+    const media = project.media.find((item) => item.mediaId === mediaId);
+    if (!media) return null;
+
+    const updateMedia = project.media
+        .filter((item) => item.mediaId !== mediaId)
+        .map((item, position) => ({
+            ...item,
+            position,
+        }));
+
+    await db.send(
+        new UpdateCommand({
+            TableName: PROJECTS_TABLE,
+            Key: { projectId },
+            UpdateExpression: "SET media = :media, updatedAt = :now",
+            ConditionExpression: "attribute_exists(projectId)",
+            ExpressionAttributeValues: {
+                ":media": updateMedia,
+                ":now": new Date().toISOString(),
+            },
+        }),
+    );
+
+    return media;
 }
