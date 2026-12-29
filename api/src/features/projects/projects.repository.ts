@@ -1,6 +1,6 @@
 import { db } from "../../db/client";
 import { DeleteCommand, GetCommand, PutCommand, ScanCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
-import type { Project, ProjectMedia } from "./projects.types";
+import type { Project, ProjectChanges, ProjectMedia } from "./projects.types";
 
 const PROJECTS_TABLE = process.env.PROJECTS_TABLE ?? "Projects";
 
@@ -117,4 +117,39 @@ export async function deleteProject(projectId: string) {
             ConditionExpression: "attribute_exists(projectId)",
         }),
     );
+}
+
+export async function updateProject(
+    projectId: string,
+    changes: ProjectChanges,
+) {
+    const sets: string[] = ["updatedAt = :updatedAt"];
+    const values: Record<string, unknown> = {
+        ":updatedAt": new Date().toISOString(),
+    };
+
+    if (changes.title !== undefined) {
+        sets.push("title = :title");
+        values[":title"] = changes.title;
+    }
+
+    if (changes.status !== undefined) {
+        sets.push("#status = :status");
+        values[":status"] = changes.status;
+    }
+
+    const result = await db.send(
+        new UpdateCommand({
+            TableName: PROJECTS_TABLE,
+            Key: { projectId },
+            UpdateExpression: `SET ${sets.join(", ")}`,
+            ConditionExpression: "attribute_exists(projectId)",
+            ExpressionAttributeNames:
+                changes.status !== undefined ? { "#status": "status" } : undefined,
+            ExpressionAttributeValues: values,
+            ReturnValues: "ALL_NEW",
+        }),
+    );
+
+    return result.Attributes as Project;
 }

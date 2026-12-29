@@ -1,4 +1,4 @@
-import type { Project } from "./projects.types";
+import type { Project, ProjectChanges } from "./projects.types";
 import { randomUUID } from "node:crypto";
 import * as repository from "./projects.repository";
 import * as mediaStorage from "./project-media.storage";
@@ -127,4 +127,17 @@ export async function deleteProject(projectId: string) {
     }
 
     await repository.deleteProject(projectId);
+}
+
+export async function updateProject(
+    projectId: string,
+    changes: ProjectChanges,
+) {
+    const project = await repository.getProjectById(projectId);
+
+    if (!project) {
+        throw new ProjectNotFoundError("Project not found");
+    }
+
+    return repository.updateProject(projectId, changes);
 }

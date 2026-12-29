@@ -7,3 +7,11 @@ export const createProjectBody = z.object({
 export const reorderProjectMediaBody = z.object({
     mediaIds: z.array(z.string().min(1)).min(1),
 });
+
+export const updateProjectBody = z.object({
+    title: z.string().trim().min(1).max(100).optional(),
+    status: z.enum(["draft", "published"]).optional(),
+}).refine(
+    (value) => value.title !== undefined || value.status !== undefined,
+    { message: "Provide a title or status to update" },
+);

@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
-import { createProjectBody, reorderProjectMediaBody } from "./projects.schema";
+import { createProjectBody, reorderProjectMediaBody, updateProjectBody } from "./projects.schema";
 import * as projectsService from "./projects.service";
 import { InvalidProjectMediaOrderError, ProjectNotFoundError, UnsupportedProjectMediaError } from "./projects.service";
 
@@ -102,3 +102,16 @@ projectsRoutes.delete("/projects/:projectId", async (c) => {
         throw error;
     }
 });
+
+projectsRoutes.patch(
+    "/projects/:projectId",
+    zValidator("json", updateProjectBody),
+    async (c) => {
+        const project = await projectsService.updateProject(
+            c.req.param("projectId"),
+            c.req.valid("json"),
+        );
+
+        return c.json(project);
+    },
+);

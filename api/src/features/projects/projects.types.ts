@@ -14,3 +14,8 @@ export type Project = {
     updatedAt: string;
     media: ProjectMedia[];
 };
+
+export type ProjectChanges = {
+    title?: string | undefined;
+    status?: "draft" | "published" | undefined;
+};
