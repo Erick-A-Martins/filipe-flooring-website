@@ -12,8 +12,6 @@ export function usePublicProjects() {
     useEffect(() => {
         const controller = new AbortController();
 
-        setStatus("loading");
-
         fetchPublicProjects(controller.signal)
             .then((response) => {
                 setProjects(response.items);
@@ -28,9 +26,14 @@ export function usePublicProjects() {
         return () => controller.abort();
     }, [attempt]);
 
+    function retry() {
+        setStatus("loading");
+        setAttempt((current) => current + 1);
+    }
+
     return {
         projects,
         status,
-        retry: () => setAttempt((current) => current + 1),
+        retry,
     };
 }

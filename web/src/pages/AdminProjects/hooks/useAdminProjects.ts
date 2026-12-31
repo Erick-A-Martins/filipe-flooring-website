@@ -26,8 +26,6 @@ export function useAdminProjects(
     useEffect(() => {
         const controller = new AbortController();
 
-        setStatus("loading");
-
         fetchAdminProjects(token, controller.signal)
             .then((response) => {
                 setProjects(response.items);
@@ -47,6 +45,7 @@ export function useAdminProjects(
     }, [token, attempt, onUnauthorized]);
 
     function retry() {
+        setStatus("loading");
         setAttempt((current) => current + 1);
     }
 

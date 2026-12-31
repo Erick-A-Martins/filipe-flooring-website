@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet.tsx";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog.tsx";
 import { LuTrash, LuTrash2, LuUpload, LuX } from "react-icons/lu";
-import { type ChangeEvent, useEffect, useState } from "react";
+import { type ChangeEvent, useState } from "react";
 import {
     closestCenter,
     DndContext,
@@ -69,11 +69,6 @@ function ProjectEditorForm({
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [projectStatus, setProjectStatus] = useState(project.status);
-
-    useEffect(() => {
-        setTitle(project.title)
-        setMedia(project.media);
-    }, [project.projectId, project.title, project.media]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
