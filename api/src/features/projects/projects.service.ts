@@ -6,10 +6,19 @@ import * as mediaStorage from "./project-media.storage";
 export class UnsupportedProjectMediaError extends Error {}
 export class ProjectNotFoundError extends Error {}
 export class InvalidProjectMediaOrderError extends Error {}
+export class InvalidProjectOrderError extends Error {}
 
 const typeByMime: Record<string, "image" | "video"> = {
     "image/webp": "image",
     "video/mp4": "video",
+}
+
+function sortProjects(projects: Project[]): Project[] {
+    return [...projects].sort(
+        (a, b) =>
+            (a.position ?? -1) - (b.position ?? -1) ||
+            b.createdAt.localeCompare(a.createdAt),
+    );
 }
 
 // cria um projeto
@@ -32,7 +41,7 @@ export async function createProject(input: { title: string }): Promise<Project> 
 
 // lista os projetos
 export async function listProjects(): Promise<Project[]> {
-    const projects = await repository.getProjects();
+    const projects = sortProjects(await repository.getProjects());
 
     return Promise.all(
         projects.map(async (project) => ({
@@ -152,4 +161,42 @@ export async function updateProject(
     }
 
     return repository.updateProject(projectId, changes);
+}
+
+// listagem apenas de projetos publicos
+export async function listPublishedProjects() {
+    const projects = sortProjects(await repository.getPublishedProjects());
+
+    return Promise.all(
+        projects.map(async (project) => ({
+            projectId: project.projectId,
+            title: project.title,
+            media: await Promise.all(
+                [...project.media]
+                    .sort((a, b) => a.position - b.position)
+                    .map(async (media) => ({
+                        mediaId: media.mediaId,
+                        type: media.type,
+                        position: media.position,
+                        url: await mediaStorage.getMediaUrl(media.objectKey, 3600),
+                    })),
+            ),
+        })),
+    );
+}
+
+export async function reorderProjects(projectIds: string[]) {
+    const projects = await repository.getProjects();
+    const existingIds = new Set(projects.map((project) => project.projectId));
+
+    const hasSameProjects =
+        projectIds.length === existingIds.size &&
+        new Set(projectIds).size === projectIds.length &&
+        projectIds.every((id) => existingIds.has(id));
+
+    if (!hasSameProjects) {
+        throw new InvalidProjectOrderError("projectIds must include every project exactly once");
+    }
+
+    await repository.updateProjectsOrder(projectIds);
 }

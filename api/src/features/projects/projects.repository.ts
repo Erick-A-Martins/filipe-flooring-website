@@ -1,5 +1,12 @@
 import { db } from "../../db/client";
-import { DeleteCommand, GetCommand, PutCommand, ScanCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import {
+    DeleteCommand,
+    GetCommand,
+    PutCommand,
+    ScanCommand,
+    TransactWriteCommand,
+    UpdateCommand
+} from "@aws-sdk/lib-dynamodb";
 import type { Project, ProjectChanges, ProjectMedia } from "./projects.types";
 
 const PROJECTS_TABLE = process.env.PROJECTS_TABLE ?? "Projects";
@@ -152,4 +159,38 @@ export async function updateProject(
     );
 
     return result.Attributes as Project;
+}
+
+export async function getPublishedProjects(): Promise<Project[]> {
+    const result = await db.send(
+        new ScanCommand({
+            TableName: PROJECTS_TABLE,
+            FilterExpression: "#status = :published",
+            ExpressionAttributeNames: {
+                "#status": "status",
+            },
+            ExpressionAttributeValues: {
+                ":published": "published"
+            },
+        }),
+    );
+
+    return (result.Items ?? []) as Project[];
+}
+
+export async function updateProjectsOrder(projectIds: string[]) {
+    await db.send(
+        new TransactWriteCommand({
+            TransactItems: projectIds.map((projectId, position) => ({
+                Update: {
+                    TableName: PROJECTS_TABLE,
+                    Key: { projectId },
+                    UpdateExpression: "SET #position = :position",
+                    ConditionExpression: "attribute_exists(projectId)",
+                    ExpressionAttributeNames: { "#position": "position" },
+                    ExpressionAttributeValues: { ":position": position },
+                },
+            })),
+        }),
+    );
 }

@@ -1,8 +1,13 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
-import { createProjectBody, reorderProjectMediaBody, updateProjectBody } from "./projects.schema";
+import { createProjectBody, reorderProjectMediaBody, reorderProjectsBody, updateProjectBody } from "./projects.schema";
 import * as projectsService from "./projects.service";
-import { InvalidProjectMediaOrderError, ProjectNotFoundError, UnsupportedProjectMediaError } from "./projects.service";
+import {
+    InvalidProjectMediaOrderError,
+    InvalidProjectOrderError,
+    ProjectNotFoundError,
+    UnsupportedProjectMediaError
+} from "./projects.service";
 
 export const projectsRoutes = new Hono();
 
@@ -63,6 +68,23 @@ projectsRoutes.delete(
 
         return c.body(null, 204);
     }
+);
+
+projectsRoutes.patch(
+    "/projects/order",
+    zValidator("json", reorderProjectsBody),
+    async (c) => {
+        try {
+            await projectsService.reorderProjects(c.req.valid("json").projectIds);
+            return c.body(null, 204);
+        } catch (error) {
+            if (error instanceof InvalidProjectOrderError) {
+                return c.json({ error: error.message }, 400);
+            }
+
+            throw error;
+        }
+    },
 );
 
 projectsRoutes.patch(

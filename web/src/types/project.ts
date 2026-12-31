@@ -19,3 +19,20 @@ export type Project = {
 export type AdminProjectsResponse = {
     items: Project[];
 };
+
+export type PublicProjectMedia = {
+    mediaId: string;
+    type: "image" | "video";
+    position: number;
+    url: string;
+};
+
+export type PublicProject = {
+    projectId: string;
+    title: string;
+    media: PublicProjectMedia[];
+};
+
+export type PublicProjectsResponse = {
+    items: PublicProject[];
+};

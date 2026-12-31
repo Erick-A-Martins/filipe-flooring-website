@@ -26,13 +26,13 @@ export async function deleteMedia(key: string) {
     );
 }
 
-export function getMediaUrl(key: string) {
+export function getMediaUrl(key: string, expiresIn = 300) {
     return getSignedUrl(
         s3,
         new GetObjectCommand({
             Bucket: MEDIA_BUCKET,
             Key: key,
         }),
-        { expiresIn: 300 },
+        { expiresIn },
     );
 }

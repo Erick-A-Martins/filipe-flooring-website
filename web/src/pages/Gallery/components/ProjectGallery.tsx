@@ -1,36 +1,50 @@
-import { type Project } from "@/data/projects";
 import { useState } from "react";
 import { ProjectCard } from "@/pages/Gallery/components/ProjectCard";
 import { ProjectDialog } from "@/pages/Gallery/components/ProjectDialog";
 import { useTranslation } from "react-i18next";
+import type { PublicProject } from "@/types/project.ts";
 
-export function ProjectGallery({ projects }: { projects: Project[] }) {
+type ProjectGalleryProps = {
+    projects: PublicProject[];
+};
+
+export function ProjectGallery({ projects }: ProjectGalleryProps) {
     const { t } = useTranslation();
-    const [selected, setSelected] = useState<Project | null>(null);
-    const [open, setOpen] = useState(false);
+    const [selectedProject, setSelectedProject] = useState<PublicProject | null>(null);
+
+    function closeDialog(open: boolean) {
+        if (!open) {
+            setSelectedProject(null);
+        }
+    }
 
     if (projects.length === 0) {
-        return <p className="py-16 text-center text-muted-foreground">{t("gallery.empty")}</p>
+        return (
+            <p className="py-16 text-center text-muted-foreground">
+                {t("gallery.empty")}
+            </p>
+        );
     }
 
     return (
         <>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:gap-5">
                 {projects.map((project, index) => (
-                    <li key={project.id}>
+                    <li key={project.projectId}>
                         <ProjectCard
                             project={project}
                             index={index}
-                            onSelect={(p) => {
-                                setSelected(p);
-                                setOpen(true);
-                            }}
+                            onSelect={setSelectedProject}
                         />
                     </li>
                 ))}
             </ul>
 
-            <ProjectDialog project={selected} open={open} onOpenChange={setOpen} />
+            <ProjectDialog
+                project={selectedProject}
+                open={selectedProject !== null}
+                onOpenChange={closeDialog}
+            />
         </>
     );
 }

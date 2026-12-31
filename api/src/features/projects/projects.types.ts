@@ -10,6 +10,7 @@ export type Project = {
     projectId: string;
     title: string;
     status: "draft" | "published";
+    position?: number;
     createdAt: string;
     updatedAt: string;
     media: ProjectMedia[];

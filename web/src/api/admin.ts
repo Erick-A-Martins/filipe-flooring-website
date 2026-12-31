@@ -17,11 +17,14 @@ export class HttpError extends Error {
 }
 
 export async function adminRequest<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+    const isFormData = init.body instanceof FormData;
     const res = await fetch(`${API_URL}/admin${path}`, {
         ...init,
         headers: {
             Authorization: `Bearer ${token}`,
-            ...(init.body ? { "Content-Type": "application/json" }: {}),
+            ...(init.body && !isFormData
+                ? { "Content-Type": "application/json" }
+                : {}),
         },
     });
     if (!res.ok) throw new HttpError(res.status, `Request failed (${res.status})`);

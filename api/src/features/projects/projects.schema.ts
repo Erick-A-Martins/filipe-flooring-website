@@ -15,3 +15,7 @@ export const updateProjectBody = z.object({
     (value) => value.title !== undefined || value.status !== undefined,
     { message: "Provide a title or status to update" },
 );
+
+export const reorderProjectsBody = z.object({
+    projectIds: z.array(z.string().min(1)).min(1).max(100),
+});

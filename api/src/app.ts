@@ -7,6 +7,7 @@ import { InvalidTransitionError, ReviewNotFoundError } from "./features/reviews/
 import { BadCursorError } from "./features/reviews/reviews.cursor";
 import { createReviewsRoutes } from "./features/reviews/reviews.routes";
 import * as reviewsService from "./features/reviews/reviews.service";
+import { publicProjectsRoutes } from "./features/projects/projects.public.routes";
 
 export function createApp(service = reviewsService) {
     const app = new Hono();
@@ -14,7 +15,7 @@ export function createApp(service = reviewsService) {
 
     app.use("*", cors({
         origin: process.env.ALLOWED_ORIGIN ?? "http://localhost:5173",
-        allowMethods: ["GET", "POST", "PATCH", "OPTIONS"],
+        allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allowHeaders: ["Content-Type", "Authorization"],
     }));
 
@@ -24,6 +25,7 @@ export function createApp(service = reviewsService) {
     admin.route("/", projectsRoutes);
 
     app.route("/", createReviewsRoutes(service));
+    app.route("/", publicProjectsRoutes);
     app.route("/admin", admin);
 
     app.get("/health", (c) => c.json({ ok: true }));
