@@ -59,7 +59,7 @@ function ProjectsPanel({
             <main className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-8 xl:px-10">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 className="text-2xl font-bold text-brand-900 dark:text_white">
+                        <h2 className="text-2xl font-bold text-brand-900 dark:text-white">
                             Projects
                         </h2>
                         <p className="text-sm text-brand-700 dark:text-brand-100/70">

@@ -20,6 +20,7 @@ import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordi
 import { SortableMediaTile } from "@/pages/AdminProjects/components/SortableMediaTile.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { ACCEPTED_MEDIA, validateMediaFile } from "@/lib/projectMedia.ts";
+import { MediaUploadHelp } from "@/pages/AdminProjects/components/media-help/MediaUploadHelp.tsx";
 
 type AddProjectMedia = (
     projectId: string,
@@ -244,12 +245,16 @@ function ProjectEditorForm({
             </div>
 
             <section aria-labelledby="project-media-heading">
-                <h3
-                    id="project-media-heading"
-                    className="font-semibold text-brand-900 dark:text-white"
-                >
-                    Photos and videos
-                </h3>
+                <div className="flex items-center justify-between gap-3">
+                    <h3
+                        id="project-media-heading"
+                        className="font-semibold text-brand-900 dark:text-white"
+                    >
+                        Photos and videos
+                    </h3>
+
+                    <MediaUploadHelp />
+                </div>
 
                 <p className="mt-1 text-sm text-brand-700 dark:text-brand-400">
                     {photoCount} photos, {videoCount} videos
