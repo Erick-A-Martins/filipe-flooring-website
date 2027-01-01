@@ -52,6 +52,37 @@ Resources:
       PointInTimeRecoverySpecification:
         PointInTimeRecoveryEnabled: true
 
+  ProjectsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: projectId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: projectId, KeyType: HASH }
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - !Ref SiteUrl
+              - http://localhost:5173
+            AllowedMethods: [POST]
+            AllowedHeaders: ['*']
+
   # --- API ---
   HttpApi:
     Type: AWS::Serverless::HttpApi
@@ -75,9 +106,15 @@ Resources:
           ALLOWED_ORIGIN: !Ref SiteUrl
           COGNITO_USER_POOL_ID: !Ref UserPool
           COGNITO_CLIENT_ID: !Ref UserPoolClient
+          PROJECTS_TABLE: !Ref ProjectsTable
+          MEDIA_BUCKET: !Ref MediaBucket
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref ReviewsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ProjectsTable
+        - S3CrudPolicy:
+            BucketName: !Ref MediaBucket
       Events:
         Any:
           Type: HttpApi
@@ -144,3 +181,5 @@ Outputs:
     Value: !Ref UserPoolClient
   CognitoDomain:
     Value: !Sub 'https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com'
+  MediaBucketName:
+    Value: !Ref MediaBucket

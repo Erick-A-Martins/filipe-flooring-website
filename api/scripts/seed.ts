@@ -1,5 +1,5 @@
-import { createReview } from "../src/db/reviews";
-import { moderateReview } from "../src/db/moderation";
+import { createReview } from "../src/features/reviews/reviews.service";
+import { moderateReview } from "../src/features/reviews/admin.service";
 
 // seed inicial
 const reviews = [

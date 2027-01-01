@@ -194,8 +194,14 @@
     "validationMessage": "프로젝트 내용을 조금 더 알려주세요."
   },
   "admin": {
-    "title": "후기 관리",
+    "reviewsTitle": "후기 관리",
+    "projectsTitle": "프로젝트 관리",
     "admin": "관리자",
+    "sections": "관리자 메뉴",
+    "nav": {
+      "reviews": "후기",
+      "projects": "프로젝트"
+    },
     "signedIn": "Cognito 로그인됨",
     "signOut": "로그아웃",
     "filterStatus": "상태별 필터",

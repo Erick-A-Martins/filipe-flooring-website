@@ -1,5 +1,3 @@
-export { AdminGate } from "./AdminGate";
-export { AdminHeader } from "./AdminHeader";
 export { AdminSignIn } from "./AdminSignIn";
 export { BulkActionBar } from "./BulkActionBar";
 export { ModerationCard } from "./ModerationCard";

@@ -6,8 +6,6 @@ export const listQuery = z.object({
     cursor: z.string().max(1000).optional(),
 });
 
-export type ListQuery = z.infer<typeof listQuery>;
-
 export const createReviewBody = z.object({
     name: z.string().trim().min(2).max(60),
     rating: z.number().int().min(1).max(5),

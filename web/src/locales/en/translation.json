@@ -194,8 +194,14 @@
     "validationMessage": "Tell us a bit more about your project."
   },
   "admin": {
-    "title": "Review moderation",
+    "reviewsTitle": "Reviews moderation",
+    "projectsTitle": "Projects moderation",
     "admin": "Admin",
+    "sections": "Admin sections",
+    "nav": {
+      "reviews": "Reviews",
+      "projects": "Projects"
+    },
     "signedIn": "Signed in with Cognito",
     "signOut": "Sign out",
     "filterStatus": "Filter by status",
