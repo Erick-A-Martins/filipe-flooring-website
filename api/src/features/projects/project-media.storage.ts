@@ -1,6 +1,7 @@
 import { MEDIA_BUCKET, s3 } from "../../storage/s3";
-import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
 
 export async function putMedia(
     key: string,
@@ -35,4 +36,24 @@ export function getMediaUrl(key: string, expiresIn = 300) {
         }),
         { expiresIn },
     );
+}
+
+export function createUploadPost(key: string, contentType: string, maxBytes: number) {
+    return createPresignedPost(s3, {
+        Bucket: MEDIA_BUCKET,
+        Key: key,
+        Fields: { "Content-Type": contentType },
+        Conditions: [["content-length-range", 1, maxBytes]],
+        Expires: 900,
+    });
+}
+
+export async function mediaExists(key: string) {
+    try {
+        await s3.send(new HeadObjectCommand({ Bucket: MEDIA_BUCKET, Key: key }));
+        return true;
+    } catch (error) {
+        if (error instanceof Error && error.name === "NotFound") return false;
+        throw error;
+    }
 }

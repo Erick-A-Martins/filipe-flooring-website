@@ -19,6 +19,7 @@ import {
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { SortableMediaTile } from "@/pages/AdminProjects/components/SortableMediaTile.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { ACCEPTED_MEDIA, validateMediaFile } from "@/lib/projectMedia.ts";
 
 type AddProjectMedia = (
     projectId: string,
@@ -69,6 +70,7 @@ function ProjectEditorForm({
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [projectStatus, setProjectStatus] = useState(project.status);
+    const [uploadErrors, setUploadErrors] = useState<string[]>([]);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -134,17 +136,27 @@ function ProjectEditorForm({
         if (files.length === 0) return;
 
         setUploading(true);
+        setUploadErrors([]);
 
         try {
-            let updatedProject: Project | null = null;
-
             for (const file of files) {
-                updatedProject = await onAddMedia(project.projectId, file);
-            }
+                const invalid = validateMediaFile(file);
 
-            if (updatedProject) {
-                setMedia(updatedProject.media);
-                onProjectUpdated(updatedProject);
+                if (invalid) {
+                    setUploadErrors((current) => [...current, invalid]);
+                    continue;
+                }
+
+                try {
+                    const updatedProject = await onAddMedia(project.projectId, file);
+
+                    if (updatedProject) {
+                        setMedia(updatedProject.media);
+                        onProjectUpdated(updatedProject);
+                    }
+                } catch {
+                    setUploadErrors((current) => [...current, `${file.name}: upload failed. Please try again.`]);
+                }
             }
         } finally {
             setUploading(false);
@@ -226,7 +238,7 @@ function ProjectEditorForm({
                     className="h-11 rounded-xl bg-white dark:bg-brand-900"
                 />
 
-                <p className="text-xs text-brand-700/70 dark:text-brand-400/30">
+                <p className="text-xs text-brand-700/70 dark:text-brand-400">
                     Only you can see this name. Visitors see the photos and videos.
                 </p>
             </div>
@@ -239,7 +251,7 @@ function ProjectEditorForm({
                     Photos and videos
                 </h3>
 
-                <p className="mt-1 text-sm text-brand-700 dark:text-brand-400/40">
+                <p className="mt-1 text-sm text-brand-700 dark:text-brand-400">
                     {photoCount} photos, {videoCount} videos
                 </p>
 
@@ -276,7 +288,7 @@ function ProjectEditorForm({
                                 <Input
                                     id="project-media"
                                     type="file"
-                                    accept="image/webp,video/mp4"
+                                    accept={ACCEPTED_MEDIA}
                                     multiple
                                     disabled={uploading}
                                     className="sr-only"
@@ -291,7 +303,7 @@ function ProjectEditorForm({
                                             : "border-brand-300 bg-brand-100/60 text-brand-800 hover:border-brand-500 hover:bg-brand-100 dark:border-brand-600 dark:bg-brand-700/40 dark:text-brand-100 dark:hover:border-brand-400 dark:hover:bg-brand-700/70"
                                     }`}
                                 >
-                                    <span className="grid size-9 place-items-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-600/50 dark:text-brand-300">
+                                    <span className="grid size-9 place-items-center rounded-full bg-brand-300/30 text-brand-700 dark:bg-brand-600/50 dark:text-brand-300">
                                         <LuUpload aria-hidden="true" className="size-4" />
                                     </span>
 
@@ -305,12 +317,20 @@ function ProjectEditorForm({
                 </DndContext>
             </section>
 
+            {uploadErrors.length > 0 && (
+                <ul role="alert" className="mt-3 space-y-1 text-sm text-destructive">
+                    {uploadErrors.map((message, index) => (
+                        <li key={index}>{message}</li>
+                    ))}
+                </ul>
+            )}
+
             <div className="flex justify-between gap-3 pt-4">
                 <Button
                     type="button"
                     variant="outline"
                     onClick={() => setConfirmDelete(true)}
-                    className="text-red-700 hover:text-red-800 transition-colors duration-300"
+                    className="text-red-700 dark:text-brand-100 hover:text-red-800 transition-colors duration-300 dark:bg-red-800"
                 >
                     <LuTrash />
                     {deleting ? "Deleting..." : "Delete project"}
@@ -321,7 +341,7 @@ function ProjectEditorForm({
                         Close
                     </Button>
 
-                    <Button type="submit" disabled={saving || !title.trim()}>
+                    <Button type="submit" disabled={saving || uploading || !title.trim()}>
                         {saving ? "Saving..." : "Save changes"}
                     </Button>
                 </div>

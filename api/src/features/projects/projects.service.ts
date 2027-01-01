@@ -200,3 +200,59 @@ export async function reorderProjects(projectIds: string[]) {
 
     await repository.updateProjectsOrder(projectIds);
 }
+
+const MB = 1024 * 1024;
+
+const uploadRules = {
+    "image/webp": { type: "image", extension: "webp", maxBytes: 5 * MB },
+    "video/mp4": { type: "video", extension: "mp4", maxBytes: 100 * MB },
+} as const;
+
+type MediaContentType = keyof typeof uploadRules;
+
+const mediaKey = (projectId: string, mediaId: string, contentType: MediaContentType) =>
+    `projects/${projectId}/${mediaId}.${uploadRules[contentType].extension}`;
+
+export async function  requestUpload(projectId: string, contentType: MediaContentType, size: number) {
+    const { maxBytes } = uploadRules[contentType];
+
+    if (size > maxBytes) {
+        throw new UnsupportedProjectMediaError("File is too large");
+    }
+
+    if (!(await repository.getProjectById(projectId))) {
+        throw new ProjectNotFoundError("Project not found");
+    }
+
+    const mediaId = randomUUID();
+    const post = await mediaStorage.createUploadPost(
+        mediaKey(projectId, mediaId, contentType), contentType, maxBytes,
+    );
+
+    return { mediaId, ...post };
+}
+
+export async function confirmUpload(projectId: string, mediaId: string, contentType: MediaContentType) {
+    const project = await repository.getProjectById(projectId);
+    if (!project) throw new ProjectNotFoundError("Project not found");
+
+    const existing = project.media.find((item) => item.mediaId === mediaId);
+    if (existing) return existing;
+
+    const objectKey = mediaKey(projectId, mediaId, contentType);
+
+    if (!(await mediaStorage.mediaExists(objectKey))) {
+        throw new UnsupportedProjectMediaError("Upload file not found");
+    }
+
+    const media = await repository.appendProjectMedia(projectId, {
+        mediaId,
+        type: uploadRules[contentType].type,
+        objectKey,
+        contentType,
+    });
+
+    if (!media) throw new ProjectNotFoundError("Project not found");
+
+    return media;
+}

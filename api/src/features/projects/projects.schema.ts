@@ -19,3 +19,15 @@ export const updateProjectBody = z.object({
 export const reorderProjectsBody = z.object({
     projectIds: z.array(z.string().min(1)).min(1).max(100),
 });
+
+const mediaContentType = z.enum(["image/webp", "video/mp4"]);
+
+export const requestUploadBody = z.object({
+    contentType: mediaContentType,
+    size: z.number().int().positive(),
+});
+
+export const confirmUploadBody = z.object({
+    mediaId: z.uuid(),
+    contentType: mediaContentType,
+});

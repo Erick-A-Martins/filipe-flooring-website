@@ -1,6 +1,13 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
-import { createProjectBody, reorderProjectMediaBody, reorderProjectsBody, updateProjectBody } from "./projects.schema";
+import {
+    confirmUploadBody,
+    createProjectBody,
+    reorderProjectMediaBody,
+    reorderProjectsBody,
+    requestUploadBody,
+    updateProjectBody
+} from "./projects.schema";
 import * as projectsService from "./projects.service";
 import {
     InvalidProjectMediaOrderError,
@@ -135,5 +142,37 @@ projectsRoutes.patch(
         );
 
         return c.json(project);
+    },
+);
+
+projectsRoutes.post(
+    "/projects/:projectId/media/upload-url",
+    zValidator("json", requestUploadBody),
+    async (c) => {
+        const { contentType, size } = c.req.valid("json");
+
+        try {
+            return c.json(await projectsService.requestUpload(c.req.param("projectId"), contentType, size));
+        } catch (error) {
+            if (error instanceof UnsupportedProjectMediaError) return c.json({ error: error.message }, 400);
+            if (error instanceof ProjectNotFoundError) return c.json({ error: error.message }, 404);
+            throw error;
+        }
+    },
+);
+
+projectsRoutes.post(
+    "/projects/:projectId/media/confirm",
+    zValidator("json", confirmUploadBody),
+    async (c) => {
+        const { mediaId, contentType } = c.req.valid("json");
+
+        try {
+            return c.json(await projectsService.confirmUpload(c.req.param("projectId"), mediaId, contentType), 201);
+        } catch (error) {
+            if (error instanceof UnsupportedProjectMediaError) return c.json({ error: error.message }, 400);
+            if (error instanceof ProjectNotFoundError) return c.json({ error: error.message }, 404);
+            throw error;
+        }
     },
 );

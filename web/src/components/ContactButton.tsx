@@ -24,6 +24,7 @@ export function ContactButton() {
         <Button
             className="cursor-pointer shadow-md shadow-brand-700" size="lg"
             render={<NavLink to="/contact"/>}
+            nativeButton={false}
         >
             {t("contactButton.requestEstimate")}
             <FaLongArrowAltRight/>
