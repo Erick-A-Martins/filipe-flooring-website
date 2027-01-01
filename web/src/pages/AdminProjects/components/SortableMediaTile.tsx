@@ -65,11 +65,7 @@ export function SortableMediaTile({ media, onDelete, isCover }: SortableMediaTil
             <button
                 type="button"
                 aria-label="Delete media"
-                onClick={() => {
-                    if (window.confirm("Delete this media from the project?")) {
-                        onDelete(media.mediaId);
-                    }
-                }}
+                onClick={() => onDelete(media.mediaId)}
                 className="cursor-pointer absolute right-2 top-2 z-10 rounded-full bg-red-700 p-2 text-white hover:bg-red-800 transition-colors duration-300"
             >
                 <LuTrash />

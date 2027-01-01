@@ -1,4 +1,4 @@
-import type { Project } from "@/types/project.ts";
+import type { Project, ProjectMedia } from "@/types/project.ts";
 import { useMediaQuery } from "react-responsive";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -72,6 +72,8 @@ function ProjectEditorForm({
     const [deleting, setDeleting] = useState(false);
     const [projectStatus, setProjectStatus] = useState(project.status);
     const [uploadErrors, setUploadErrors] = useState<string[]>([]);
+    const [mediaToDelete, setMediaToDelete] = useState<ProjectMedia | null>(null);
+    const [deletingMedia, setDeletingMedia] = useState(false);
 
     const sensors = useSensors(
         useSensor(PointerSensor, {
@@ -177,6 +179,27 @@ function ProjectEditorForm({
         }
     }
 
+    async function handleDeleteMedia() {
+        if (!mediaToDelete) return;
+
+        setDeletingMedia(true);
+
+        try {
+            const updatedProject = await onDeleteMedia(
+                project.projectId,
+                mediaToDelete.mediaId,
+            );
+
+            if (updatedProject) {
+                setMedia(updatedProject.media);
+                onProjectUpdated(updatedProject);
+                setMediaToDelete(null);
+            }
+        } finally {
+            setDeletingMedia(false);
+        }
+    }
+
     const photoCount = project.media.filter((media) => media.type === "image",).length;
     const videoCount = project.media.filter((media) => media.type === "video",).length;
 
@@ -274,15 +297,11 @@ function ProjectEditorForm({
                                 <SortableMediaTile
                                     key={item.mediaId}
                                     media={item}
-                                    onDelete={async (mediaId) => {
-                                        const updatedProject = await onDeleteMedia(
-                                            project.projectId,
-                                            mediaId,
-                                        );
+                                    onDelete={(mediaId) => {
+                                        const selectedMedia = media.find((item) => item.mediaId === mediaId);
 
-                                        if (updatedProject) {
-                                            setMedia(updatedProject.media);
-                                            onProjectUpdated(updatedProject);
+                                        if (selectedMedia) {
+                                            setMediaToDelete(selectedMedia);
                                         }
                                     }}
                                     isCover={item.mediaId === coverMediaId}
@@ -353,6 +372,54 @@ function ProjectEditorForm({
             </div>
 
             <Dialog
+                open={mediaToDelete !== null}
+                onOpenChange={(open) => {
+                    if (!open && !deletingMedia) setMediaToDelete(null);
+                }}
+            >
+                <DialogContent
+                    showCloseButton={false}
+                    className="max-w-md rounded-3xl bg-paper shadow shadow-xl dark:bg-brand-900"
+                >
+                    <div className="mx-auto grid size-12 place-items-center rounded-full bg-red-100 text-red-700
+                                    dark:bg-red-950/50 dark:text-red-300">
+                        <LuTrash2 aria-hidden="true" className="size-5" />
+                    </div>
+
+                    <div className="space-y-2 text-center">
+                        <DialogTitle className="text-xl font-bold text-brand-900 dark:text-white">
+                            Delete this {mediaToDelete?.type}?
+                        </DialogTitle>
+
+                        <DialogDescription>
+                            This permanently removes this file from the project and gallery.
+                            This can’t be undone.
+                        </DialogDescription>
+                    </div>
+
+                    <DialogFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-center">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            disabled={deletingMedia}
+                            onClick={() => setMediaToDelete(null)}
+                        >
+                            Keep media
+                        </Button>
+
+                        <Button
+                            type="button"
+                            variant="destructive"
+                            disabled={deletingMedia}
+                            onClick={handleDeleteMedia}
+                        >
+                            {deletingMedia ? "Deleting..." : "Delete media"}
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog
                 open={confirmDelete}
                 onOpenChange={(open) => {
                     if (!deleting) setConfirmDelete(open);
@@ -360,7 +427,7 @@ function ProjectEditorForm({
             >
                 <DialogContent
                     showCloseButton={false}
-                    className="max-w-md rounded-3xl bg-white dark:bg-brand-800"
+                    className="max-w-md rounded-3xl bg-paper shadow shadow-xl dark:bg-brand-900"
                 >
                     <div
                         className="mx-auto grid size-12 place-items-center rounded-full bg-red-100 text-red-700

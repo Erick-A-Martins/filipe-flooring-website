@@ -25,7 +25,7 @@ const steps = [
 export function WebpTutorialDialog({ open, onOpenChange }: WebpTutorialDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-h-[90dvh] w-[calc(100vw-2rem)] max-w-5xl gap-0 overflow-y-auto rounded-3xl bg-white p-0 dark:bg-brand-900">
+            <DialogContent className="max-h-[90dvh] w-[calc(100vw-2rem)] max-w-5xl gap-0 overflow-y-auto rounded-3xl bg-paper shadow shadow-xl p-0 dark:bg-brand-900">
                 <div className="p-5 sm:p-7 lg:p-8">
                     <DialogHeader>
                         <DialogTitle className="text-xl sm:text-2xl">Convert an image to WebP</DialogTitle>
